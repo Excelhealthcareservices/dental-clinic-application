@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Dental MRD & Voice Scribe | NABH Clinical Documentation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --sapphire: #102A4C;
+      --teal: #0D7377;
+      --gold: #C59B27;
+      --pearl: #F7F9FB;
+    }
+    body {
+      font-family: 'Segoe UI', Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--pearl);
+      color: #1E293B;
+    }
+    .bg-sapphire { background-color: #102A4C; }
+    .text-sapphire { color: #102A4C; }
+    .bg-teal { background-color: #0D7377; }
+    .text-teal { color: #0D7377; }
+    .border-gold { border-color: #C59B27; }
+    .text-gold { color: #C59B27; }
+    .bg-gold { background-color: #C59B27; }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .recording-pulse {
+      animation: pulse-ring 1.5s infinite;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BRAND HEADER -->
+  <header class="bg-sapphire text-white border-b-4 border-gold shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Hexagon-E Shield SVG -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100">
+          <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="#102A4C" stroke="#C59B27" stroke-width="5"/>
+          <polygon points="50,13 84,32 84,68 50,87 16,68 16,32" fill="#0D7377" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="33" y="31" width="7" height="38" rx="3" fill="#FFFFFF"/>
+          <rect x="36" y="31" width="31" height="6.5" rx="3" fill="#FFFFFF"/>
+          <rect x="36" y="46.5" width="26" height="6.5" rx="3" fill="#C59B27"/>
+          <rect x="36" y="62.5" width="31" height="6.5" rx="3" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
+            <span class="hidden sm:inline-block text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">NABH Ready</span>
+          </div>
+          <p class="text-xs text-amber-200">Powered by Excel Healthcare Service • Clinical Quality & Accreditation Suite</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div id="db-status" class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
+          <span id="db-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="db-text">Connecting to Cloud...</span>
+        </div>
+        <button type="button" onclick="openNewPatientModal()" class="bg-gold hover:bg-amber-600 text-slate-950 font-bold text-xs md:text-sm px-3.5 py-2 rounded-lg shadow transition cursor-pointer">
+          + New Patient MRD
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- LEFT SIDEBAR: PATIENT MRD DIRECTORY -->
+    <aside class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col max-h-[84vh]">
+      <div class="p-3.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-bold text-sapphire text-sm uppercase tracking-wider">Patient MRD Queue</h2>
+          <span id="patient-count" class="text-xs font-bold bg-teal text-white px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <input
+          type="text"
+          id="patient-search"
+          oninput="renderPatientList()"
+          placeholder="Search Name, MRD No, Phone..."
+          class="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-teal"
+        />
+      </div>
+
+      <div id="patient-list" class="p-2.5 overflow-y-auto flex-1 space-y-2">
+        <div class="text-center text-xs text-slate-400 py-8">Loading patients from Supabase...</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANEL: CLINICAL MODULES -->
+    <main class="lg:col-span-9 flex flex-col gap-4">
+
+      <!-- ACTIVE PATIENT BANNER -->
+      <div id="active-patient-banner" class="bg-white rounded-xl shadow-sm border-l-4 border-teal p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="banner-mrd" class="text-xs font-mono font-bold bg-sapphire text-white px-2.5 py-0.5 rounded">NO PATIENT SELECTED</span>
+            <h2 id="banner-name" class="text-lg font-bold text-sapphire">Select or Register a Patient to Begin</h2>
+            <span id="banner-asa" class="hidden text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-300">ASA I</span>
+          </div>
+          <p id="banner-meta" class="text-xs text-slate-500 mt-1">Click "+ New Patient MRD" in the top right to register your first patient.</p>
+        </div>
+
+        <div id="allergy-badge" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+          ⚠️ Allergy: <span id="banner-allergy">None</span>
+        </div>
+      </div>
+
+      <!-- MODULE NAVIGATION TABS -->
+      <nav class="bg-white rounded-xl shadow-sm border border-slate-200 p-1.5 flex flex-wrap gap-1.5">
+        <button type="button" onclick="switchTab('scribe')" id="tab-scribe" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white transition cursor-pointer">
+          🎙️ Voice-to-SOAP
+        </button>
+        <button type="button" onclick="switchTab('odontogram')" id="tab-odontogram" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          🦷 FDI Tooth Chart
+        </button>
+        <button type="button" onclick="switchTab('consent')" id="tab-consent" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          ✍️ Digital Consent
+        </button>
+        <button type="button" onclick="switchTab('registers')" id="tab-registers" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          ♨️ Sterilization & BMW
+        </button>
+        <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          📊 NABH MRD Audit
+        </button>
+      </nav>
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: VOICE-TO-SOAP CLINICAL SCRIBE & PRESCRIPTION            -->
+      <!-- ============================================================== -->
+      <section id="view-scribe" class="space-y-4">
+        <!-- Voice Dictation Box -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-sapphire text-base">Chairside Voice Dictation (Indian English Supported)</h3>
+              <p class="text-xs text-slate-500">Speak naturally after oral examination. Click "Convert to SOAP & Rx" to auto-fill clinical fields.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="fillSampleDictation()" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer">
+                ✨ Load Sample Dictation
+              </button>
+              <button type="button" id="mic-btn" onclick="toggleVoiceRecording()" class="text-xs font-bold px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white shadow flex items-center gap-1.5 cursor-pointer">
+                <span id="mic-icon">🎙️</span> <span id="mic-label">Start Voice Recording</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="raw-transcript"
+            rows="3"
+            placeholder="Click 'Start Voice Recording' and speak (e.g., 'Patient complains of severe throbbing pain in lower left back tooth 36 for 3 days. Deep disto-occlusal caries with tenderness on vertical percussion. Diagnosis acute irreversible pulpitis in 36. Advised single sitting RCT followed by zirconia crown. Prescribe Amoxicillin 500mg, Zerodol SP, and Chlorhexidine mouthwash')..."
+            class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:outline-none focus:border-teal bg-slate-50"
+          ></textarea>
+
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span id="speech-status" class="text-xs text-slate-500">Microphone ready (works best in Google Chrome / Edge).</span>
+            <button type="button" onclick="parseTranscriptToSOAP()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow cursor-pointer">
+              ⚡ Convert Transcript to SOAP & Rx
+            </button>
+          </div>
+        </div>
+
+        <!-- Structured SOAP & Prescription Form -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
+            <h3 class="font-bold text-sapphire text-base">Structured NABH Clinical SOAP Note & E-Prescription</h3>
+            <span id="record-lock-badge" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">🔒 Locked & Signed</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-sapphire uppercase mb-1">S — Chief Complaint & History</label>
+              <textarea id="soap-complaint" rows="2" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sapphire uppercase mb-1">O — Clinical Findings & Tooth No. (FDI)</label>
+              <textarea id="soap-findings" rows="2" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sapphire uppercase mb-1">A — Provisional / Final Diagnosis</label>
+              <textarea id="soap-diagnosis" rows="2" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sapphire uppercase mb-1">P — Treatment Plan & Procedure Done</label>
+              <textarea id="soap-plan" rows="2" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-teal uppercase mb-1">Rx — Medications & Post-Op Instructions</label>
+              <textarea id="soap-rx" rows="3" placeholder="1. Tab. Amoxicillin 500mg - 1-0-1 x 5 days (After food)&#10;2. Tab. Aceclofenac + Paracetamol - 1-0-1 x 3 days (SOS for pain)&#10;3. Chlorhexidine 0.2% Mouthwash - Rinse twice daily" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal font-mono"></textarea>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveSOAPRecord(false)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs md:text-sm font-bold px-4 py-2 rounded-lg cursor-pointer">
+                💾 Save Draft
+              </button>
+              <button type="button" onclick="saveSOAPRecord(true)" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow cursor-pointer">
+                ✅ Approve, Lock & Sign MRD
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="printPrescription()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+                🖨️ Print / Save PDF Rx
+              </button>
+              <button type="button" onclick="shareWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                📲 Share on WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Clinical Visits History -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <h3 class="font-bold text-sapphire text-sm uppercase tracking-wider mb-3">Saved Clinical Visits & Immutable Audit Log</h3>
+          <div id="visit-history-list" class="space-y-3 text-sm text-slate-600">
+            <p class="text-xs text-slate-400">Select a patient to view saved SOAP records.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: INTERACTIVE 32-TOOTH FDI ODONTOGRAM                     -->
+      <!-- ============================================================== -->
+      <section id="view-odontogram" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="font-bold text-sapphire text-base">Interactive Adult FDI Odontogram (32 Teeth)</h3>
+            <p class="text-xs text-slate-500">Select a condition below, then click any tooth to save directly to the patient's cloud MRD.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="setToothBrush('Healthy')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-white border-slate-300 cursor-pointer">Healthy</button>
+            <button type="button" onclick="setToothBrush('Caries')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-red-100 text-red-800 border-red-300 cursor-pointer">Caries</button>
+            <button type="button" onclick="setToothBrush('RCT')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-amber-100 text-amber-800 border-amber-300 cursor-pointer">RCT</button>
+            <button type="button" onclick="setToothBrush('Crown')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-blue-100 text-blue-800 border-blue-300 cursor-pointer">Crown</button>
+            <button type="button" onclick="setToothBrush('Extraction')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-purple-100 text-purple-800 border-purple-300 cursor-pointer">Extraction</button>
+            <button type="button" onclick="setToothBrush('Implant')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-teal-100 text-teal-800 border-teal-300 cursor-pointer">Implant</button>
+          </div>
+        </div>
+
+        <div class="mb-3 text-xs font-semibold text-teal">
+          Active Marker Tool: <span id="active-brush-label" class="underline font-bold">Caries</span>
+        </div>
+
+        <!-- Upper Arch -->
+        <div class="mb-6">
+          <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Upper Arch (Maxillary — Right 18–11 | Left 21–28)</p>
+          <div id="upper-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+        </div>
+
+        <!-- Lower Arch -->
+        <div>
+          <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Lower Arch (Mandibular — Right 48–41 | Left 31–38)</p>
+          <div id="lower-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: NABH DIGITAL INFORMED CONSENT & E-SIGNATURE             -->
+      <!-- ============================================================== -->
+      <section id="view-consent" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <h3 class="font-bold text-sapphire text-base mb-1">NABH Digital Informed Consent & E-Signature Pad</h3>
+          <p class="text-xs text-slate-500 mb-4">Hand tablet/mouse to patient or guardian to sign digitally before invasive dental procedures.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-sapphire uppercase mb-1">Select Dental Procedure</label>
+              <select id="consent-procedure" onchange="updateConsentText()" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg bg-white">
+                <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
+                <option value="Surgical Tooth Extraction / Impaction">Surgical Tooth Extraction / Impaction</option>
+                <option value="Dental Implant Placement">Dental Implant Placement</option>
+                <option value="Periodontal Flap Surgery">Periodontal Flap Surgery</option>
+                <option value="Fixed Crown / Bridge Prosthesis">Fixed Crown / Bridge Prosthesis</option>
+                <option value="Orthodontic / Clear Aligner Therapy">Orthodontic / Clear Aligner Therapy</option>
+              </select>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-950">
+              <strong>NABH Standard COP.6 Compliance:</strong> Informed consent includes explanation of diagnosis, proposed procedure, potential risks/complications, alternative treatments, and estimated cost prior to starting treatment.
+            </div>
+          </div>
+
+          <div id="consent-legal-text" class="p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed mb-4">
+            I hereby authorize the dental surgeon at Excel Dental Clinic to perform <strong>Root Canal Treatment (RCT)</strong>. The nature of the procedure, possible risks (including post-operative sensitivity, instrument separation, root fracture, or need for retreatment/crown placement), and alternative options (such as extraction) have been explained to me in a language I understand.
+          </div>
+
+          <div class="mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-sapphire uppercase">Patient / Guardian Signature (Draw Below)</label>
+              <button type="button" onclick="clearSignature()" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Clear Signature</button>
+            </div>
+            <canvas id="sig-canvas" width="600" height="150" class="w-full h-36 border-2 border-dashed border-slate-300 rounded-lg bg-white touch-none cursor-crosshair"></canvas>
+          </div>
+
+          <button type="button" onclick="saveDigitalConsent()" class="bg-teal hover:bg-teal-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+            ✍️ Save & Lock Signed Digital Consent
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Signed Consents for Active Patient</h4>
+          <div id="saved-consents-list" class="space-y-2 text-xs text-slate-600">
+            <p class="text-slate-400">No consents loaded yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 4: NABH HIC REGISTERS (AUTOCLAVE & BIOMEDICAL WASTE)       -->
+      <!-- ============================================================== -->
+      <section id="view-registers" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Autoclave Sterilization Register -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h3 class="font-bold text-sapphire text-base mb-1">♨️ Autoclave Sterilization Cycle Log</h3>
+            <p class="text-xs text-slate-500 mb-3">Mandatory NABH Hospital Infection Control (HIC) daily register.</p>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600">Date</label>
+                  <input type="date" id="auto-date" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600">Cycle No.</label>
+                  <input type="text" id="auto-cycle" value="Cycle #1" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600">Load / Instrument Pouches</label>
+                <input type="text" id="auto-load" placeholder="e.g., Extraction Forceps, Endo Files, Handpieces" class="w-full p-2 border rounded-lg text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600">Temp / Pressure</label>
+                  <select id="auto-temp" class="w-full p-2 border rounded-lg text-xs bg-white">
+                    <option value="121°C / 15 psi (20 min)">121°C / 15 psi (20 min)</option>
+                    <option value="134°C / 30 psi (10 min)">134°C / 30 psi (10 min)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600">Chemical Strip</label>
+                  <select id="auto-strip" class="w-full p-2 border rounded-lg text-xs bg-white">
+                    <option value="PASS (Color Changed)">PASS (Color Changed)</option>
+                    <option value="FAIL (Re-sterilize)">FAIL (Re-sterilize)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600">Recorded By (Nurse / Assistant)</label>
+                <input type="text" id="auto-by" placeholder="Staff Name" class="w-full p-2 border rounded-lg text-xs" />
+              </div>
+              <button type="button" onclick="saveAutoclaveLog()" class="w-full bg-sapphire hover:bg-slate-900 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                + Log Sterilization Cycle
+              </button>
+            </div>
+          </div>
+
+          <!-- Biomedical Waste (BMW) Register -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h3 class="font-bold text-sapphire text-base mb-1">☣️ Biomedical Waste (BMW) Daily Log</h3>
+            <p class="text-xs text-slate-500 mb-3">4-Color segregation tracking per BMW Management Rules.</p>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600">Date</label>
+                  <input type="date" id="bmw-date" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-amber-700">Yellow Bag (kg)</label>
+                  <input type="number" step="0.01" id="bmw-yellow" value="0.35" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-red-700">Red Bag (kg)</label>
+                  <input type="number" step="0.01" id="bmw-red" value="0.25" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700">White Sharp (kg)</label>
+                  <input type="number" step="0.01" id="bmw-white" value="0.10" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-blue-700">Blue Glass (kg)</label>
+                  <input type="number" step="0.01" id="bmw-blue" value="0.15" class="w-full p-2 border rounded-lg text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600">CBWTF Collector / Staff Name</label>
+                <input type="text" id="bmw-by" placeholder="e.g., Medicare Environmental / Staff Name" class="w-full p-2 border rounded-lg text-xs" />
+              </div>
+              <button type="button" onclick="saveBMWLog()" class="w-full bg-teal hover:bg-teal-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                + Log Daily BMW Entry
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Registers Feed -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Recent Clinic Register Entries (Cloud Synced)</h4>
+          <div id="register-logs-list" class="space-y-2 text-xs">
+            <p class="text-slate-400">Loading register entries...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 5: 1-CLICK NABH MRD AUDIT READINESS DASHBOARD              -->
+      <!-- ============================================================== -->
+      <section id="view-audit" class="hidden space-y-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-semibold">Total MRD Patients</p>
+            <p id="kpi-patients" class="text-2xl font-bold text-sapphire mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-semibold">Locked SOAP Notes</p>
+            <p id="kpi-soap" class="text-2xl font-bold text-teal mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-semibold">Signed E-Consents</p>
+            <p id="kpi-consents" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-semibold">HIC Register Logs</p>
+            <p id="kpi-registers" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-bold text-sapphire text-base">1-Click NABH MRD Gap & Compliance Audit</h3>
+              <p class="text-xs text-slate-500">Automatically checks every patient file for missing locked SOAP notes or missing digital consents.</p>
+            </div>
+            <button type="button" onclick="runMRDAudit()" class="bg-sapphire text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+              🔄 Refresh Live Audit
+            </button>
+          </div>
+          <div id="audit-findings-list" class="space-y-2 text-xs">
+            <p class="text-slate-400">Running audit checks...</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: REGISTER NEW PATIENT MRD                                -->
+  <!-- ============================================================== -->
+  <div id="new-patient-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-t-4 border-gold">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-sapphire text-lg">Register New Dental MRD</h3>
+        <button type="button" onclick="closeNewPatientModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Patient Name *</label>
+          <input type="text" id="np-name" placeholder="e.g., Rajeshbhai Patel" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Age (Years) *</label>
+            <input type="number" id="np-age" placeholder="38" class="w-full p-2.5 border rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Gender</label>
+            <select id="np-gender" class="w-full p-2.5 border rounded-lg bg-white">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp Phone *</label>
+            <input type="tel" id="np-phone" placeholder="9879518106" class="w-full p-2.5 border rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">ASA Physical Grade</label>
+            <select id="np-asa" class="w-full p-2.5 border rounded-lg bg-white">
+              <option value="ASA I">ASA I (Healthy)</option>
+              <option value="ASA II">ASA II (Mild Systemic)</option>
+              <option value="ASA III">ASA III (Severe Systemic)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-red-700 mb-1">Known Drug / Latex Allergies</label>
+          <input type="text" id="np-allergies" value="None" placeholder="e.g., Penicillin, NSAIDs, or None" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="np-dpdp" checked class="mt-1" />
+          <label for="np-dpdp" class="text-xs text-slate-600">Patient consents to digital MRD storage & WhatsApp clinical summary under DPDP Act 2023.</label>
+        </div>
+
+        <button type="button" onclick="createNewPatient()" class="w-full bg-teal hover:bg-teal-800 text-white font-bold py-2.5 rounded-lg shadow mt-2 cursor-pointer">
+          Create MRD & Open Chart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT TEMPLATE FOR OFFICIAL PRESCRIPTION -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- ============================================================== -->
+  <!-- JAVASCRIPT: SUPABASE CONNECTION, VOICE AI & CLINICAL LOGIC     -->
+  <!-- ============================================================== -->
+  <script>
+    // 1. LIVE SUPABASE CREDENTIALS (PRE-CONFIGURED FOR EXCEL DENTAL MRD)
+    const SUPABASE_URL = "https://exeehuianlyfxbyjbhwf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Rh9DkofdUaKXjvG6Vl5UFw_JdIZC3CK";
+    let db = null;
+
+    // Global State
+    let patients = [];
+    let activePatient = null;
+    let activeBrush = "Caries";
+    let toothMap = {};
+    let recognition = null;
+    let isRecording = false;
+
+    // Initialize Dates & App on Load
+    window.addEventListener("DOMContentLoaded", async () => {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("auto-date").value = today;
+      document.getElementById("bmw-date").value = today;
+      initSignaturePad();
+      initSpeechRecognition();
+
+      try {
+        if (!window.supabase) {
+          throw new Error("Supabase library failed to load. Check internet connection.");
+        }
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        await loadPatients();
+        await loadRegisterLogs();
+      } catch (err) {
+        document.getElementById("db-dot").className = "w-2.5 h-2.5 rounded-full bg-red-500";
+        document.getElementById("db-text").textContent = "Connection Notice";
+        console.error(err);
+      }
+    });
+
+    // --------------------------------------------------------------
+    // PATIENT MRD DIRECTORY & REGISTRATION
+    // --------------------------------------------------------------
+    async function loadPatients() {
+      const { data, error } = await db
+        .from("patients")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const dot = document.getElementById("db-dot");
+      const txt = document.getElementById("db-text");
+
+      if (error) {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
+        txt.textContent = "DB Error: " + error.message;
+        document.getElementById("patient-list").innerHTML =
+          `<div class="text-center text-xs text-red-600 p-4">Database Error: ${error.message}</div>`;
+        return;
+      }
+
+      dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+      txt.textContent = "Supabase Cloud Synced";
+      patients = data || [];
+      document.getElementById("patient-count").textContent = patients.length;
+      renderPatientList();
+
+      if (patients.length > 0 && !activePatient) {
+        selectPatient(patients[0].id);
+      }
+    }
+
+    function renderPatientList() {
+      const q = document.getElementById("patient-search").value.toLowerCase();
+      const container = document.getElementById("patient-list");
+      const filtered = patients.filter(p =>
+        p.full_name.toLowerCase().includes(q) ||
+        p.mrd_number.toLowerCase().includes(q) ||
+        (p.phone && p.phone.includes(q))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">No matching patients. Click "+ New Patient MRD" above.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isSelected = activePatient && activePatient.id === p.id;
+        return `
+          <div onclick="selectPatient('${p.id}')" class="p-3 rounded-lg border cursor-pointer transition ${isSelected ? 'bg-teal/10 border-teal shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-bold text-sapphire">${p.mrd_number}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${p.asa_grade || 'ASA I'}</span>
+            </div>
+            <p class="font-bold text-sm text-slate-900 mt-0.5">${p.full_name}</p>
+            <p class="text-xs text-slate-500">${p.age || '-'} yrs • ${p.gender || '-'} • ${p.phone || 'No Phone'}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function selectPatient(patientId) {
+      activePatient = patients.find(p => p.id === patientId);
+      if (!activePatient) return;
+
+      renderPatientList();
+
+      document.getElementById("banner-mrd").textContent = activePatient.mrd_number;
+      document.getElementById("banner-name").textContent = activePatient.full_name;
+      const asaEl = document.getElementById("banner-asa");
+      asaEl.textContent = activePatient.asa_grade || "ASA I";
+      asaEl.classList.remove("hidden");
+
+      document.getElementById("banner-meta").textContent =
+        `Age/Gender: ${activePatient.age || '-'} Y / ${activePatient.gender || '-'}  |  Phone: ${activePatient.phone || 'N/A'}  |  Registered: ${new Date(activePatient.created_at).toLocaleDateString('en-IN')}`;
+
+      const allergyBadge = document.getElementById("allergy-badge");
+      if (activePatient.allergies && activePatient.allergies.toLowerCase() !== "none") {
+        allergyBadge.classList.remove("hidden");
+        document.getElementById("banner-allergy").textContent = activePatient.allergies;
+      } else {
+        allergyBadge.classList.add("hidden");
+      }
+
+      document.getElementById("raw-transcript").value = "";
+      document.getElementById("soap-complaint").value = "";
+      document.getElementById("soap-findings").value = "";
+      document.getElementById("soap-diagnosis").value = "";
+      document.getElementById("soap-plan").value = "";
+      document.getElementById("soap-rx").value = "";
+      document.getElementById("record-lock-badge").classList.add("hidden");
+
+      await loadVisitHistory();
+      await loadOdontogram();
+      await loadSavedConsents();
+    }
+
+    function openNewPatientModal() {
+      const modal = document.getElementById("new-patient-modal");
+      modal.classList.remove("hidden");
+      setTimeout(() => document.getElementById("np-name").focus(), 50);
+    }
+
+    function closeNewPatientModal() {
+      document.getElementById("new-patient-modal").classList.add("hidden");
+    }
+
+    async function createNewPatient() {
+      if (!db) {
+        alert("Database connection is not ready yet. Please refresh the page.");
+        return;
+      }
+      const name = document.getElementById("np-name").value.trim();
+      const age = parseInt(document.getElementById("np-age").value) || null;
+      const gender = document.getElementById("np-gender").value;
+      const phone = document.getElementById("np-phone").value.trim();
+      const asa = document.getElementById("np-asa").value;
+      const allergies = document.getElementById("np-allergies").value.trim() || "None";
+
+      if (!name) {
+        alert("Please enter the patient's full name.");
+        return;
+      }
+
+      const year = new Date().getFullYear();
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const mrdNumber = `MRD-${year}-${randomNum}`;
+
+      const { data, error } = await db
+        .from("patients")
+        .insert([{ mrd_number: mrdNumber, full_name: name, age, gender, phone, allergies, asa_grade: asa }])
+        .select()
+        .single();
+
+      if (error) {
+        alert("Error saving patient: " + error.message);
+        return;
+      }
+
+      closeNewPatientModal();
+      document.getElementById("np-name").value = "";
+      document.getElementById("np-age").value = "";
+      document.getElementById("np-phone").value = "";
+      await loadPatients();
+      if (data) selectPatient(data.id);
+    }
+
+    // --------------------------------------------------------------
+    // TAB NAVIGATION
+    // --------------------------------------------------------------
+    function switchTab(tabName) {
+      const tabs = ["scribe", "odontogram", "consent", "registers", "audit"];
+      tabs.forEach(t => {
+        document.getElementById("view-" + t).classList.add("hidden");
+        const btn = document.getElementById("tab-" + t);
+        btn.className = "tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer";
+      });
+      document.getElementById("view-" + tabName).classList.remove("hidden");
+      const activeBtn = document.getElementById("tab-" + tabName);
+      activeBtn.className = "tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white transition cursor-pointer";
+
+      if (tabName === "audit") runMRDAudit();
+      if (tabName === "odontogram") renderOdontogramGrid();
+    }
+
+    // --------------------------------------------------------------
+    // VOICE-TO-SOAP AI SCRIBE (WEB SPEECH API + CLINICAL PARSER)
+    // --------------------------------------------------------------
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("speech-status").textContent =
+          "Live mic not supported in this browser. Use Google Chrome or click 'Load Sample Dictation'.";
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-IN";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        let finalTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript + " ";
+          }
+        }
+        if (finalTranscript) {
+          const box = document.getElementById("raw-transcript");
+          box.value = (box.value + " " + finalTranscript).trim();
+        }
+      };
+
+      recognition.onerror = (e) => {
+        document.getElementById("speech-status").textContent = "Mic notice: " + e.error + " (You can type or use Sample Dictation).";
+        stopRecordingUI();
+      };
+
+      recognition.onend = () => {
+        if (isRecording) recognition.start();
+      };
+    }
+
+    function toggleVoiceRecording() {
+      if (!recognition) {
+        alert("Please open this app in Google Chrome or Microsoft Edge for live microphone dictation, or click 'Load Sample Dictation' to test.");
+        return;
+      }
+      if (!isRecording) {
+        isRecording = true;
+        recognition.start();
+        const btn = document.getElementById("mic-btn");
+        btn.classList.add("recording-pulse");
+        document.getElementById("mic-label").textContent = "Stop Recording";
+        document.getElementById("speech-status").textContent = "🔴 Listening chairside... Speak clearly into your microphone.";
+      } else {
+        isRecording = false;
+        recognition.stop();
+        stopRecordingUI();
+      }
+    }
+
+    function stopRecordingUI() {
+      isRecording = false;
+      const btn = document.getElementById("mic-btn");
+      btn.classList.remove("recording-pulse");
+      document.getElementById("mic-label").textContent = "Start Voice Recording";
+      document.getElementById("speech-status").textContent = "Recording stopped. Click 'Convert Transcript to SOAP & Rx'.";
+    }
+
+    function fillSampleDictation() {
+      document.getElementById("raw-transcript").value =
+        "Patient complains of severe throbbing pain and sensitivity to hot liquids in lower left back tooth 36 for the past 3 days. On clinical examination, deep disto-occlusal carious lesion noted in 36, tender on vertical percussion, no mobility. Diagnosis is acute irreversible pulpitis with apical periodontitis wrt 36. Advised single sitting root canal treatment followed by full coverage zirconia crown. Prescribe Amoxicillin 500mg twice daily for 5 days, Zerodol SP twice daily for 3 days, and Chlorhexidine mouthwash.";
+    }
+
+    function parseTranscriptToSOAP() {
+      const text = document.getElementById("raw-transcript").value.trim();
+      if (!text) {
+        alert("Please dictate or type clinical notes in the box first.");
+        return;
+      }
+
+      const toothMatches = text.match(/\b([1-4][1-8])\b/g) || [];
+      const uniqueTeeth = [...new Set(toothMatches)];
+      const toothTag = uniqueTeeth.length ? ` [Affected FDI Tooth: ${uniqueTeeth.join(", ")}]` : "";
+
+      const sentences = text.split(/(?<=[.?!])\s+/);
+      let complaint = [], findings = [], diagnosis = [], plan = [], rx = [];
+
+      sentences.forEach(s => {
+        const low = s.toLowerCase();
+        if (low.includes("complain") || low.includes("pain") || low.includes("swelling") || low.includes("bleeding") || low.includes("sensitivity")) {
+          complaint.push(s);
+        } else if (low.includes("exam") || low.includes("caries") || low.includes("percussion") || low.includes("mobility") || low.includes("calculus") || low.includes("pocket")) {
+          findings.push(s);
+        } else if (low.includes("diagnos") || low.includes("pulpitis") || low.includes("periodontitis") || low.includes("impaction") || low.includes("gingivitis")) {
+          diagnosis.push(s);
+        } else if (low.includes("advis") || low.includes("plan") || low.includes("rct") || low.includes("root canal") || low.includes("extraction") || low.includes("crown") || low.includes("scaling") || low.includes("implant")) {
+          plan.push(s);
+        } else if (low.includes("prescri") || low.includes("amoxicillin") || low.includes("zerodol") || low.includes("paracetamol") || low.includes("mouthwash") || low.includes("tab")) {
+          rx.push(s);
+        } else {
+          findings.push(s);
+        }
+      });
+
+      document.getElementById("soap-complaint").value = complaint.join(" ") || sentences[0] || text;
+      document.getElementById("soap-findings").value = (findings.join(" ") || "Intraoral examination performed.") + toothTag;
+      document.getElementById("soap-diagnosis").value = diagnosis.join(" ") || ("Clinical dental condition" + toothTag);
+      document.getElementById("soap-plan").value = plan.join(" ") || "Definitive restorative / endodontic management explained to patient.";
+
+      if (rx.length > 0) {
+        document.getElementById("soap-rx").value = rx.join("\n") + "\n• Warm saline rinses 3 times daily\n• Review after 3 days";
+      } else {
+        document.getElementById("soap-rx").value =
+          "1. Tab. Amoxicillin 500mg — 1-0-1 x 5 days (After meals)\n2. Tab. Aceclofenac 100mg + Paracetamol 325mg — 1-0-1 x 3 days (SOS)\n3. Chlorhexidine 0.2% Mouthwash — 10ml rinse twice daily";
+      }
+    }
+
+    async function saveSOAPRecord(lockRecord) {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return;
+      }
+
+      const payload = {
+        patient_id: activePatient.id,
+        raw_transcript: document.getElementById("raw-transcript").value.trim(),
+        chief_complaint: document.getElementById("soap-complaint").value.trim(),
+        clinical_findings: document.getElementById("soap-findings").value.trim(),
+        diagnosis: document.getElementById("soap-diagnosis").value.trim(),
+        treatment_plan: document.getElementById("soap-plan").value.trim(),
+        prescription: document.getElementById("soap-rx").value.trim(),
+        is_locked: lockRecord
+      };
+
+      if (!payload.chief_complaint && !payload.diagnosis) {
+        alert("Please fill in at least the Chief Complaint or Diagnosis before saving.");
+        return;
+      }
+
+      const { error } = await db.from("mrd_records").insert([payload]);
+      if (error) {
+        alert("Error saving MRD record: " + error.message);
+        return;
+      }
+
+      if (lockRecord) {
+        document.getElementById("record-lock-badge").classList.remove("hidden");
+        alert("✅ Clinical SOAP Note Approved, Locked & Signed in Supabase MRD!");
+      } else {
+        alert("💾 Draft SOAP Note saved to Supabase.");
+      }
+
+      await loadVisitHistory();
+    }
+
+    async function loadVisitHistory() {
+      if (!activePatient) return;
+      const { data, error } = await db
+        .from("mrd_records")
+        .select("*")
+        .eq("patient_id", activePatient.id)
+        .order("created_at", { ascending: false });
+
+      const list = document.getElementById("visit-history-list");
+      if (error || !data || data.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400">No clinical notes recorded for this patient yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = data.map(rec => `
+        <div class="p-3.5 rounded-lg border ${rec.is_locked ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/30'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold text-sapphire">${new Date(rec.created_at).toLocaleString('en-IN')}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${rec.is_locked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${rec.is_locked ? '🔒 Locked & Signed (NABH Compliant)' : '📝 Draft Note'}
+            </span>
+          </div>
+          <p class="text-xs"><strong>Complaint:</strong> ${rec.chief_complaint || '-'}</p>
+          <p class="text-xs"><strong>Diagnosis:</strong> ${rec.diagnosis || '-'}</p>
+          <p class="text-xs"><strong>Plan:</strong> ${rec.treatment_plan || '-'}</p>
+          ${rec.addendum_notes ? `<div class="mt-2 p-2 bg-white rounded border border-slate-200 text-xs text-slate-700"><strong>Immutable Addendum:</strong> ${rec.addendum_notes}</div>` : ''}
+          ${rec.is_locked ? `
+            <div class="mt-2 flex gap-2">
+              <input type="text" id="addendum-input-${rec.id}" placeholder="Add post-op follow-up addendum..." class="flex-1 text-xs p-1.5 border rounded bg-white" />
+              <button type="button" onclick="saveAddendum('${rec.id}', \`${(rec.addendum_notes || '').replace(/`/g, '')}\`)" class="text-xs bg-sapphire text-white px-2.5 py-1 rounded font-semibold cursor-pointer">+ Append Addendum</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join("");
+    }
+
+    async function saveAddendum(recordId, existingNotes) {
+      const input = document.getElementById("addendum-input-" + recordId);
+      const newText = input.value.trim();
+      if (!newText) return;
+
+      const stamp = new Date().toLocaleString("en-IN");
+      const combined = (existingNotes ? existingNotes + " | " : "") + `[${stamp}]: ${newText}`;
+
+      const { error } = await db
+        .from("mrd_records")
+        .update({ addendum_notes: combined })
+        .eq("id", recordId);
+
+      if (error) {
+        alert("Error adding addendum: " + error.message);
+        return;
+      }
+      await loadVisitHistory();
+    }
+
+    // --------------------------------------------------------------
+    // PRINT / PDF PRESCRIPTION & WHATSAPP SHARE
+    // --------------------------------------------------------------
+    function printPrescription() {
+      if (!activePatient) {
+        alert("Select a patient first.");
+        return;
+      }
+      const complaint = document.getElementById("soap-complaint").value;
+      const diagnosis = document.getElementById("soap-diagnosis").value;
+      const plan = document.getElementById("soap-plan").value;
+      const rx = document.getElementById("soap-rx").value.replace(/\n/g, "<br/>");
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <div style="border-bottom: 3px solid #102A4C; padding-bottom: 10px; margin-bottom: 15px; display: flex; justify-content: space-between;">
+          <div>
+            <h1 style="margin:0; color:#102A4C; font-size:22px;">EXCEL HEALTHCARE SERVICE — DENTAL CLINIC</h1>
+            <p style="margin:2px 0 0; color:#0D7377; font-size:12px;">B-1/502, Neha Appt., Nr. Sola Bridge, Ahmedabad-380061 | quality.excelhealthcareservices@gmail.com</p>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <strong>Date:</strong> ${new Date().toLocaleDateString('en-IN')}<br/>
+            <strong>MRD No:</strong> ${activePatient.mrd_number}
+          </div>
+        </div>
+        <div style="background:#F7F9FB; padding:10px; border:1px solid #CBD5E1; margin-bottom:15px; font-size:13px;">
+          <strong>Patient Name:</strong> ${activePatient.full_name} &nbsp;|&nbsp;
+          <strong>Age/Gender:</strong> ${activePatient.age || '-'} Y / ${activePatient.gender || '-'} &nbsp;|&nbsp;
+          <strong>Allergies:</strong> ${activePatient.allergies || 'None'}
+        </div>
+        <p style="font-size:13px;"><strong>Chief Complaint:</strong> ${complaint}</p>
+        <p style="font-size:13px;"><strong>Diagnosis:</strong> ${diagnosis}</p>
+        <p style="font-size:13px;"><strong>Treatment Plan:</strong> ${plan}</p>
+        <hr style="border-top: 1px solid #C59B27; margin: 15px 0;"/>
+        <h3 style="color:#102A4C; margin-bottom:8px;">Rx (Prescription & Post-Op Care):</h3>
+        <div style="font-size:14px; line-height:1.6;">${rx}</div>
+        <div style="margin-top:50px; text-align:right; font-size:13px;">
+          <strong>Authorized Dental Surgeon</strong><br/>
+          Excel Healthcare Service
+        </div>
+      `;
+      printArea.classList.remove("hidden");
+      window.print();
+      printArea.classList.add("hidden");
+    }
+
+    function shareWhatsApp() {
+      if (!activePatient) {
+        alert("Select a patient first.");
+        return;
+      }
+      const phone = (activePatient.phone || "").replace(/\D/g, "");
+      const formattedPhone = phone.length === 10 ? "91" + phone : phone;
+      const diag = document.getElementById("soap-diagnosis").value || "Dental Consultation";
+      const rx = document.getElementById("soap-rx").value || "";
+
+      const msg = `*EXCEL DENTAL CLINIC - CLINICAL SUMMARY*\n` +
+        `MRD No: ${activePatient.mrd_number}\n` +
+        `Patient: ${activePatient.full_name}\n` +
+        `Diagnosis: ${diag}\n\n` +
+        `*Prescription:*\n${rx}\n\n` +
+        `_Powered by Excel Healthcare Service_`;
+
+      const url = formattedPhone
+        ? `https://wa.me/${formattedPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    // --------------------------------------------------------------
+    // INTERACTIVE FDI ODONTOGRAM
+    // --------------------------------------------------------------
+    const UPPER_FDI = ["18","17","16","15","14","13","12","11","21","22","23","24","25","26","27","28"];
+    const LOWER_FDI = ["48","47","46","45","44","43","42","41","31","32","33","34","35","36","37","38"];
+
+    const CONDITION_STYLES = {
+      "Healthy": "bg-white text-slate-800 border-slate-300",
+      "Caries": "bg-red-500 text-white border-red-700",
+      "RCT": "bg-amber-400 text-slate-950 border-amber-600",
+      "Crown": "bg-blue-600 text-white border-blue-800",
+      "Extraction": "bg-purple-600 text-white border-purple-800",
+      "Implant": "bg-teal text-white border-slate-900"
+    };
+
+    function setToothBrush(condition) {
+      activeBrush = condition;
+      document.getElementById("active-brush-label").textContent = condition;
+    }
+
+    async function loadOdontogram() {
+      toothMap = {};
+      if (!activePatient) return;
+      const { data } = await db
+        .from("odontogram")
+        .select("*")
+        .eq("patient_id", activePatient.id);
+
+      if (data) {
+        data.forEach(row => { toothMap[row.tooth_fdi] = row.condition_status; });
+      }
+      renderOdontogramGrid();
+    }
+
+    function renderOdontogramGrid() {
+      const renderRow = (list, containerId) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = list.map(fdi => {
+          const status = toothMap[fdi] || "Healthy";
+          const cls = CONDITION_STYLES[status] || CONDITION_STYLES["Healthy"];
+          return `
+            <button type="button" onclick="toggleTooth('${fdi}')" class="p-2 rounded-lg border text-center transition shadow-xs hover:scale-105 cursor-pointer ${cls}">
+              <div class="text-xs font-bold">${fdi}</div>
+              <div class="text-[9px] truncate mt-0.5">${status}</div>
+            </button>
+          `;
+        }).join("");
+      };
+      renderRow(UPPER_FDI, "upper-arch");
+      renderRow(LOWER_FDI, "lower-arch");
+    }
+
+    async function toggleTooth(fdi) {
+      if (!activePatient) {
+        alert("Please select a patient first.");
+        return;
+      }
+      toothMap[fdi] = activeBrush;
+      renderOdontogramGrid();
+
+      const { error } = await db
+        .from("odontogram")
+        .upsert(
+          { patient_id: activePatient.id, tooth_fdi: fdi, condition_status: activeBrush, updated_at: new Date().toISOString() },
+          { onConflict: "patient_id,tooth_fdi" }
+        );
+
+      if (error) alert("Tooth chart sync error: " + error.message);
+    }
+
+    // --------------------------------------------------------------
+    // DIGITAL INFORMED CONSENT & HTML5 SIGNATURE PAD
+    // --------------------------------------------------------------
+    let canvas, ctx, drawing = false;
+
+    function initSignaturePad() {
+      canvas = document.getElementById("sig-canvas");
+      ctx = canvas.getContext("2d");
+      ctx.strokeStyle = "#102A4C";
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+    }
+
+    function clearSignature() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function updateConsentText() {
+      const proc = document.getElementById("consent-procedure").value;
+      document.getElementById("consent-legal-text").innerHTML =
+        `I hereby authorize the dental surgeon at Excel Dental Clinic to perform <strong>${proc}</strong>. The nature of the procedure, expected benefits, potential risks/complications, and alternative treatment options have been explained to me in a language I understand, and all my questions have been answered.`;
+    }
+
+    async function saveDigitalConsent() {
+      if (!activePatient) {
+        alert("Please select a patient first.");
+        return;
+      }
+      const proc = document.getElementById("consent-procedure").value;
+      const sigData = canvas.toDataURL("image/png");
+
+      const { error } = await db
+        .from("consents")
+        .insert([{ patient_id: activePatient.id, procedure_name: proc, patient_signature_data: sigData }]);
+
+      if (error) {
+        alert("Error saving consent: " + error.message);
+        return;
+      }
+
+      alert("✅ Digital Informed Consent & Signature saved to Supabase MRD!");
+      clearSignature();
+      await loadSavedConsents();
+    }
+
+    async function loadSavedConsents() {
+      if (!activePatient) return;
+      const { data } = await db
+        .from("consents")
+        .select("*")
+        .eq("patient_id", activePatient.id)
+        .order("signed_at", { ascending: false });
+
+      const container = document.getElementById("saved-consents-list");
+      if (!data || data.length === 0) {
+        container.innerHTML = `<p class="text-slate-400">No digital consents signed for this patient yet.</p>`;
+        return;
+      }
+      container.innerHTML = data.map(c => `
+        <div class="p-3 border border-slate-200 rounded-lg flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <p class="font-bold text-sapphire">${c.procedure_name}</p>
+            <p class="text-[11px] text-slate-500">Signed at: ${new Date(c.signed_at).toLocaleString('en-IN')}</p>
+          </div>
+          ${c.patient_signature_data ? `<img src="${c.patient_signature_data}" alt="Patient Signature" class="h-12 border bg-white rounded px-2"/>` : ''}
+        </div>
+      `).join("");
+    }
+
+    // --------------------------------------------------------------
+    // NABH HIC CLINIC REGISTERS (AUTOCLAVE & BMW)
+    // --------------------------------------------------------------
+    async function saveAutoclaveLog() {
+      const logDate = document.getElementById("auto-date").value;
+      const details = {
+        cycle: document.getElementById("auto-cycle").value,
+        load: document.getElementById("auto-load").value || "Routine Dental Instruments",
+        temp_pressure: document.getElementById("auto-temp").value,
+        chemical_indicator: document.getElementById("auto-strip").value
+      };
+      const by = document.getElementById("auto-by").value || "Clinic Staff";
+
+      const { error } = await db
+        .from("clinic_registers")
+        .insert([{ log_type: "AUTOCLAVE", log_date: logDate, details_json: details, recorded_by: by }]);
+
+      if (error) { alert("Error: " + error.message); return; }
+      alert("✅ Autoclave Sterilization Cycle logged!");
+      await loadRegisterLogs();
+    }
+
+    async function saveBMWLog() {
+      const logDate = document.getElementById("bmw-date").value;
+      const details = {
+        yellow_kg: document.getElementById("bmw-yellow").value,
+        red_kg: document.getElementById("bmw-red").value,
+        white_kg: document.getElementById("bmw-white").value,
+        blue_kg: document.getElementById("bmw-blue").value
+      };
+      const by = document.getElementById("bmw-by").value || "Clinic Staff";
+
+      const { error } = await db
+        .from("clinic_registers")
+        .insert([{ log_type: "BMW", log_date: logDate, details_json: details, recorded_by: by }]);
+
+      if (error) { alert("Error: " + error.message); return; }
+      alert("✅ Biomedical Waste (BMW) log saved!");
+      await loadRegisterLogs();
+    }
+
+    async function loadRegisterLogs() {
+      const { data } = await db
+        .from("clinic_registers")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(10);
+
+      const container = document.getElementById("register-logs-list");
+      if (!data || data.length === 0) {
+        container.innerHTML = `<p class="text-slate-400">No autoclave or BMW logs entered yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = data.map(r => {
+        const isAuto = r.log_type === "AUTOCLAVE";
+        const summary = isAuto
+          ? `${r.details_json.cycle} • ${r.details_json.temp_pressure} • Strip: ${r.details_json.chemical_indicator} (${r.details_json.load})`
+          : `Yellow: ${r.details_json.yellow_kg}kg | Red: ${r.details_json.red_kg}kg | White: ${r.details_json.white_kg}kg | Blue: ${r.details_json.blue_kg}kg`;
+        return `
+          <div class="p-2.5 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+            <div>
+              <span class="font-bold px-2 py-0.5 rounded text-[10px] ${isAuto ? 'bg-sapphire text-white' : 'bg-teal text-white'}">${r.log_type}</span>
+              <span class="font-semibold text-slate-800 ml-1.5">${r.log_date}</span>
+              <span class="text-slate-600 ml-2">${summary}</span>
+            </div>
+            <span class="text-[11px] text-slate-500">By: ${r.recorded_by || '-'}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --------------------------------------------------------------
+    // 1-CLICK NABH MRD AUDIT DASHBOARD
+    // --------------------------------------------------------------
+    async function runMRDAudit() {
+      const [pRes, mRes, cRes, rRes] = await Promise.all([
+        db.from("patients").select("*"),
+        db.from("mrd_records").select("*"),
+        db.from("consents").select("*"),
+        db.from("clinic_registers").select("*")
+      ]);
+
+      const allP = pRes.data || [];
+      const allM = mRes.data || [];
+      const allC = cRes.data || [];
+      const allR = rRes.data || [];
+
+      const lockedM = allM.filter(m => m.is_locked);
+
+      document.getElementById("kpi-patients").textContent = allP.length;
+      document.getElementById("kpi-soap").textContent = lockedM.length;
+      document.getElementById("kpi-consents").textContent = allC.length;
+      document.getElementById("kpi-registers").textContent = allR.length;
+
+      const findings = [];
+      allP.forEach(p => {
+        const hasLockedNote = lockedM.some(m => m.patient_id === p.id);
+        const hasConsent = allC.some(c => c.patient_id === p.id);
+        if (!hasLockedNote) {
+          findings.push({
+            patientId: p.id,
+            level: "HIGH",
+            msg: `${p.mrd_number} (${p.full_name}): Missing approved & locked clinical SOAP note.`
+          });
+        }
+        if (!hasConsent) {
+          findings.push({
+            patientId: p.id,
+            level: "MEDIUM",
+            msg: `${p.mrd_number} (${p.full_name}): Missing signed digital informed consent.`
+          });
+        }
+      });
+
+      const list = document.getElementById("audit-findings-list");
+      if (allP.length === 0) {
+        list.innerHTML = `<p class="text-slate-500">Register your first patient to run live NABH MRD compliance checks.</p>`;
+        return;
+      }
+      if (findings.length === 0) {
+        list.innerHTML = `<div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg font-bold">✅ 100% MRD Compliance! Every registered patient has a locked SOAP note and signed digital consent.</div>`;
+        return;
+      }
+
+      list.innerHTML = findings.map(f => `
+        <div class="p-3 rounded-lg border ${f.level === 'HIGH' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-amber-50 border-amber-200 text-amber-900'} flex items-center justify-between gap-2">
+          <span>⚠️ <strong>[${f.level}]</strong> ${f.msg}</span>
+          <button type="button" onclick="selectPatient('${f.patientId}'); switchTab('${f.level === 'HIGH' ? 'scribe' : 'consent'}')" class="bg-white border border-slate-300 px-2.5 py-1 rounded font-bold text-xs shadow-xs cursor-pointer">
+            Fix Now →
+          </button>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
