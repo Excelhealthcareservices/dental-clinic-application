@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Excel Dental MRD & Voice Scribe v3.0 | Secure NABH Clinic Suite</title>
+  <title>Excel Dental MRD & Voice Scribe v6.0 | Complete Trilingual NABH Suite</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -14,7 +14,7 @@
       --pearl: #F7F9FB;
     }
     body {
-      font-family: 'Segoe UI', Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Segoe UI', 'Noto Sans Gujarati', 'Noto Sans Devanagari', Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--pearl);
       color: #1E293B;
       margin: 0;
@@ -45,7 +45,7 @@
         top: 0;
         width: 100%;
         background: white !important;
-        padding: 20px;
+        padding: 18px;
       }
     }
   </style>
@@ -69,7 +69,7 @@
           <rect x="36" y="46.5" width="26" height="6.5" rx="3" fill="#C59B27"/>
           <rect x="36" y="62.5" width="31" height="6.5" rx="3" fill="#FFFFFF"/>
         </svg>
-        <span class="text-[11px] uppercase tracking-widest font-bold text-teal bg-teal/10 px-3 py-1 rounded-full mb-2">NABH & DPDP 2023 Protected</span>
+        <span class="text-[11px] uppercase tracking-widest font-bold text-teal bg-teal/10 px-3 py-1 rounded-full mb-2">NABH Dental Standards & DPDP 2023</span>
         <h1 class="text-xl font-bold text-sapphire">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
         <p class="text-xs text-slate-500 mt-1">Sign in with your authorized dental clinic credentials</p>
       </div>
@@ -92,7 +92,7 @@
 
       <div class="mt-6 pt-4 border-t border-slate-200 text-center text-[11px] text-slate-500">
         Powered by <strong class="text-sapphire">Excel Healthcare Service</strong> • Ahmedabad<br/>
-        Need clinic onboarding? Contact quality.excelhealthcareservices@gmail.com
+        Need clinic onboarding? quality.excelhealthcareservices@gmail.com
       </div>
     </div>
   </div>
@@ -116,19 +116,22 @@
           </svg>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-lg md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
-              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v3.0 • Secure</span>
+              <h1 class="text-base md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
+              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v6.0 • EN / હિन्दी / ગુજરાતી</span>
             </div>
-            <p class="text-xs text-amber-200">Powered by Excel Healthcare Service • Clinical Quality & Accreditation Suite</p>
+            <p class="text-xs text-amber-200">Powered by Excel Healthcare Service • Trilingual NABH Dental Accreditation Suite</p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <div id="db-status" class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
             <span id="db-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             <span id="db-text">Cloud Synced</span>
           </div>
-          <button type="button" onclick="exportPatientsCSV()" title="Download CSV Backup" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-2 rounded-lg border border-white/20 transition cursor-pointer">
+          <button type="button" onclick="openClinicSettingsModal()" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-2 rounded-lg border border-white/20 transition cursor-pointer">
+            🩺 Doctor / Clinic Profile
+          </button>
+          <button type="button" onclick="exportPatientsCSV()" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-2 rounded-lg border border-white/20 transition cursor-pointer">
             📥 Backup CSV
           </button>
           <button type="button" id="btn-open-new-patient" onclick="openNewPatientModal()" class="bg-gold hover:bg-amber-600 text-slate-950 font-bold text-xs md:text-sm px-3.5 py-2 rounded-lg shadow transition cursor-pointer">
@@ -145,7 +148,7 @@
     <div class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
       <!-- LEFT SIDEBAR: PATIENT MRD DIRECTORY -->
-      <aside class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col max-h-[84vh]">
+      <aside class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col max-h-[86vh]">
         <div class="p-3.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
           <div class="flex items-center justify-between mb-2">
             <h2 class="font-bold text-sapphire text-sm uppercase tracking-wider">Patient MRD Queue</h2>
@@ -166,7 +169,7 @@
         </div>
       </aside>
 
-      <!-- RIGHT MAIN PANEL: CLINICAL MODULES -->
+      <!-- RIGHT MAIN PANEL: ALL 11 NABH DENTAL MRD MODULES -->
       <main class="lg:col-span-9 flex flex-col gap-4">
 
         <!-- ACTIVE PATIENT BANNER -->
@@ -176,40 +179,403 @@
               <span id="banner-mrd" class="text-xs font-mono font-bold bg-sapphire text-white px-2.5 py-0.5 rounded">NO PATIENT SELECTED</span>
               <h2 id="banner-name" class="text-lg font-bold text-sapphire">Select or Register a Patient to Begin</h2>
               <span id="banner-asa" class="hidden text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-300">ASA I</span>
+              <span id="banner-lang" class="hidden text-xs font-semibold bg-teal/10 text-teal px-2 py-0.5 rounded border border-teal/30">EN</span>
+              <span id="banner-vuln" class="hidden text-xs font-semibold bg-purple-100 text-purple-800 px-2 py-0.5 rounded border border-purple-300">Standard</span>
+              <span id="banner-mlc" class="hidden text-xs font-bold bg-red-600 text-white px-2 py-0.5 rounded">MLC</span>
             </div>
-            <p id="banner-meta" class="text-xs text-slate-500 mt-1">Click "+ New Patient MRD" in the top right to register your first patient.</p>
+            <p id="banner-meta" class="text-xs text-slate-500 mt-1">Click "+ New Patient MRD" in the top right to register your first patient with patient signature.</p>
           </div>
 
-          <div id="allergy-badge" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-700 border border-red-200">
-            ⚠️ Allergy: <span id="banner-allergy">None</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="allergy-badge" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+              ⚠️ Allergy: <span id="banner-allergy">None</span>
+            </div>
+            <button type="button" onclick="printFullMRDDossier()" class="bg-sapphire hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg shadow cursor-pointer">
+              🖨️ Print Full MRD File
+            </button>
           </div>
         </div>
 
-        <!-- MODULE NAVIGATION TABS -->
+        <!-- 11-MODULE NABH MRD NAVIGATION BAR -->
         <nav class="bg-white rounded-xl shadow-sm border border-slate-200 p-1.5 flex flex-wrap gap-1.5">
-          <button type="button" onclick="switchTab('scribe')" id="tab-scribe" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white transition cursor-pointer">
-            🎙️ Voice-to-SOAP
+          <button type="button" onclick="switchTab('assessment')" id="tab-assessment" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-sapphire text-white transition cursor-pointer">
+            📋 1. Initial Assessment
           </button>
-          <button type="button" onclick="switchTab('odontogram')" id="tab-odontogram" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            🦷 FDI Tooth Chart
+          <button type="button" onclick="switchTab('estimate')" id="tab-estimate" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            💰 2. Treatment Estimate
           </button>
-          <button type="button" onclick="switchTab('consent')" id="tab-consent" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            ✍️ Digital Consent
+          <button type="button" onclick="switchTab('subsequent')" id="tab-subsequent" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            🗓️ 3. Subsequent Visits
           </button>
-          <button type="button" onclick="switchTab('registers')" id="tab-registers" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            ♨️ Sterilization & BMW
+          <button type="button" onclick="switchTab('scribe')" id="tab-scribe" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            🎙️ 4. Voice SOAP & Rx
           </button>
-          <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            📊 NABH MRD Audit
+          <button type="button" onclick="switchTab('odontogram')" id="tab-odontogram" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            🦷 5. FDI Chart
+          </button>
+          <button type="button" onclick="switchTab('consent')" id="tab-consent" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            ✍️ 6. Informed Consent
+          </button>
+          <button type="button" onclick="switchTab('safety')" id="tab-safety" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            🛡️ 7. Surgical & LA
+          </button>
+          <button type="button" onclick="switchTab('radiology')" id="tab-radiology" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            ☢️ 8. X-Ray / AERB
+          </button>
+          <button type="button" onclick="switchTab('discharge')" id="tab-discharge" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            📄 9. Discharge / Referral
+          </button>
+          <button type="button" onclick="switchTab('registers')" id="tab-registers" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            ♨️ 10. HIC & Incident
+          </button>
+          <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            📊 11. MRD Audit
           </button>
         </nav>
 
-        <!-- TAB 1: VOICE-TO-SOAP CLINICAL SCRIBE & PRESCRIPTION -->
-        <section id="view-scribe" class="space-y-4">
+        <!-- ============================================================== -->
+        <!-- TAB 1: NABH INITIAL DENTAL ASSESSMENT (FORM MRD-02)            -->
+        <!-- ============================================================== -->
+        <section id="view-assessment" class="space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-02: Comprehensive Initial Dental Assessment & Medical Screening</h3>
+                <p class="text-xs text-slate-500">NABH Standards AAC.2, COP.1 & PRE.4 • Systemic history, vitals, pain score & oral screening.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/02</span>
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-sapphire uppercase mb-2">1. Systemic Medical History & High-Risk Conditions</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Diabetes Mellitus" /> Diabetes Mellitus</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Hypertension" /> Hypertension</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Cardiac / Pacemaker" /> Cardiac / Pacemaker</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Bleeding Disorder" /> Bleeding Disorder</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="On Blood Thinners" /> On Blood Thinners</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Asthma / Respiratory" /> Asthma / Respiratory</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Thyroid / Endocrine" /> Thyroid / Endocrine</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Pregnant / Lactating" /> Pregnant / Lactating</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Epilepsy / Seizures" /> Epilepsy / Seizures</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Bisphosphonates" /> Bisphosphonates</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Hepatitis / HIV" /> Hepatitis / HIV</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="med-hist-cb" value="Nil Significant" checked /> Nil Significant</label>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-sapphire uppercase mb-2">2. Baseline Vital Signs & Pain Score (COP.1)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">BP (mmHg)</label>
+                  <input type="text" id="ia-bp" placeholder="120/80" class="w-full p-2 border rounded-lg" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Pulse (/min)</label>
+                  <input type="text" id="ia-pulse" placeholder="76" class="w-full p-2 border rounded-lg" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">SpO2 (%)</label>
+                  <input type="text" id="ia-spo2" placeholder="99%" class="w-full p-2 border rounded-lg" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Random Blood Sugar</label>
+                  <input type="text" id="ia-rbs" placeholder="112 mg/dL" class="w-full p-2 border rounded-lg" />
+                </div>
+                <div>
+                  <label class="block font-bold text-red-700 mb-1">Pain Score (0–10)</label>
+                  <select id="ia-pain" class="w-full p-2 border rounded-lg bg-white font-bold">
+                    <option value="0 - No Pain">0 — No Pain</option>
+                    <option value="2 - Mild Pain">2 — Mild Pain</option>
+                    <option value="4 - Moderate Pain">4 — Moderate Pain</option>
+                    <option value="6 - Distressing Pain" selected>6 — Distressing Pain</option>
+                    <option value="8 - Severe Pain">8 — Severe Pain</option>
+                    <option value="10 - Unbearable Pain">10 — Unbearable Pain</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">3. Extra-Oral & Soft Tissue / Oral Cancer Screening</label>
+                <textarea id="ia-soft-tissue" rows="2" class="w-full p-2.5 border rounded-lg text-sm">TMJ normal, no lymphadenopathy, oral mucosa healthy with no suspicious lesions.</textarea>
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">4. Hard Tissue, Periodontal Status & Habits</label>
+                <textarea id="ia-hard-tissue" rows="2" class="w-full p-2.5 border rounded-lg text-sm">Mild supragingival calculus. Habits: No tobacco/betel nut/alcohol use.</textarea>
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">5. Provisional Diagnosis & ICD-10 Dental Code</label>
+                <input type="text" id="ia-diagnosis" placeholder="e.g., K04.0 Acute Irreversible Pulpitis wrt 36" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-teal uppercase mb-1">6. Proposed Treatment Plan</label>
+                <input type="text" id="ia-care-plan" placeholder="e.g., Single-sitting RCT + Zirconia Crown" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+              <button type="button" onclick="switchTab('estimate')" class="text-xs font-bold text-teal hover:underline cursor-pointer">
+                Next: Create Itemized Treatment Estimate →
+              </button>
+              <button type="button" onclick="saveInitialAssessment()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+                ✅ Save & Sign Initial Assessment
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Initial Assessments & Signed Registration Consent</h4>
+            <div id="list-REGISTRATION_CONSENT" class="space-y-2 text-xs text-slate-600 mb-3"></div>
+            <div id="list-INITIAL_ASSESSMENT" class="space-y-2 text-xs text-slate-600">
+              <p class="text-slate-400">Select a patient to view initial assessment records.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: TREATMENT ESTIMATE & FINANCIAL COUNSELING (PRE.4)       -->
+        <!-- ============================================================== -->
+        <section id="view-estimate" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 id="est-heading" class="font-bold text-sapphire text-base">Form MRD-02A: Dental Treatment Estimate & Financial Counseling</h3>
+                <p class="text-xs text-slate-500">NABH Standard PRE.4 • Transparent itemized treatment cost explained & signed by patient prior to therapy.</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border">
+                <span class="text-[11px] font-bold text-slate-600 px-1.5">Language:</span>
+                <button type="button" onclick="setEstimateLang('en')" id="est-lang-en" class="px-2.5 py-1 rounded text-xs font-bold bg-sapphire text-white cursor-pointer">English</button>
+                <button type="button" onclick="setEstimateLang('hi')" id="est-lang-hi" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">हिन्दी</button>
+                <button type="button" onclick="setEstimateLang('gu')" id="est-lang-gu" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">ગુજરાતી</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-end gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-4 text-xs">
+              <div class="flex-1 min-w-[200px]">
+                <label class="block font-bold text-sapphire mb-1">Quick Add Standard Dental Procedure</label>
+                <select id="est-preset" class="w-full p-2 border rounded bg-white text-sm">
+                  <option value="Consultation & Digital RVG X-Ray|500">Consultation & Digital RVG X-Ray (₹500)</option>
+                  <option value="Single-Sitting Root Canal Treatment (RCT)|4500">Single-Sitting Root Canal Treatment (RCT) (₹4,500)</option>
+                  <option value="Multi-Visit Root Canal Treatment (RCT)|5500">Multi-Visit Root Canal Treatment (RCT) (₹5,500)</option>
+                  <option value="Full-Coverage Zirconia Crown|7000">Full-Coverage Zirconia Crown (₹7,000)</option>
+                  <option value="PFM (Porcelain Fused to Metal) Crown|3500">PFM (Porcelain Fused to Metal) Crown (₹3,500)</option>
+                  <option value="Composite Tooth-Colored Restoration|1800">Composite Tooth-Colored Restoration (₹1,800)</option>
+                  <option value="Ultrasonic Scaling & Polishing|1500">Ultrasonic Scaling & Polishing (₹1,500)</option>
+                  <option value="Simple Tooth Extraction|1200">Simple Tooth Extraction (₹1,200)</option>
+                  <option value="Surgical Wisdom Tooth Impaction|4500">Surgical Wisdom Tooth Impaction (₹4,500)</option>
+                  <option value="Titanium Dental Implant + Prosthesis|28000">Titanium Dental Implant + Prosthesis (₹28,000)</option>
+                  <option value="Custom Procedure|0">+ Custom Procedure Line</option>
+                </select>
+              </div>
+              <div class="w-24">
+                <label class="block font-bold text-slate-600 mb-1">Tooth FDI</label>
+                <input type="text" id="est-preset-tooth" placeholder="e.g. 36" class="w-full p-2 border rounded bg-white text-sm" />
+              </div>
+              <button type="button" onclick="addEstimateItemFromPreset()" class="bg-teal hover:bg-teal-800 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm cursor-pointer">
+                + Add Item
+              </button>
+            </div>
+
+            <div class="overflow-x-auto mb-4 border border-slate-200 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-sapphire text-white">
+                  <tr>
+                    <th class="p-2.5">#</th>
+                    <th class="p-2.5" id="th-est-proc">Treatment / Procedure</th>
+                    <th class="p-2.5" id="th-est-tooth">Tooth FDI</th>
+                    <th class="p-2.5 w-20" id="th-est-qty">Qty</th>
+                    <th class="p-2.5 w-28" id="th-est-fee">Unit Fee (₹)</th>
+                    <th class="p-2.5 w-28 text-right" id="th-est-amt">Total (₹)</th>
+                    <th class="p-2.5 w-12 text-center">✕</th>
+                  </tr>
+                </thead>
+                <tbody id="est-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-xs">
+              <div class="space-y-2.5 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+                <div>
+                  <label class="block font-bold text-sapphire mb-1" id="lbl-est-duration">Estimated Treatment Duration / Visits</label>
+                  <input type="text" id="est-duration" value="2–3 Visits (Approx. 7–10 Days)" class="w-full p-2 border rounded bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block font-bold text-sapphire mb-1" id="lbl-est-notes">Payment Schedule & Clinical Notes</label>
+                  <input type="text" id="est-notes" value="50% advance at treatment initiation; balance upon crown cementation." class="w-full p-2 border rounded bg-white text-sm" />
+                </div>
+              </div>
+
+              <div class="bg-amber-50/70 p-3.5 rounded-lg border border-amber-200 space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-semibold text-slate-700" id="lbl-est-sub">Subtotal:</span>
+                  <span class="font-bold text-slate-900">₹ <span id="est-subtotal">0</span></span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-700" id="lbl-est-disc">Discount (₹):</span>
+                  <input type="number" id="est-discount" value="0" min="0" oninput="recalcEstimate()" class="w-28 p-1.5 border rounded bg-white text-right font-bold" />
+                </div>
+                <div class="flex justify-between text-base pt-2 border-t border-amber-300 text-sapphire">
+                  <span class="font-bold" id="lbl-est-grand">Net Estimated Cost:</span>
+                  <span class="font-extrabold text-teal">₹ <span id="est-grandtotal">0</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="est-declaration-box" class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed mb-4"></div>
+
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-1">
+                <label id="lbl-est-sig" class="text-xs font-bold text-sapphire uppercase">Patient / Guardian Signature Approving Estimate *</label>
+                <button type="button" onclick="clearCanvasById('est-sig-canvas')" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Clear Pad</button>
+              </div>
+              <canvas id="est-sig-canvas" width="600" height="120" class="w-full h-28 border-2 border-dashed border-slate-300 rounded-lg bg-white touch-none cursor-crosshair"></canvas>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="saveTreatmentEstimate()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+                ✅ Save & Lock Signed Estimate
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="printTreatmentEstimate()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+                  🖨️ Print / Save PDF Estimate
+                </button>
+                <button type="button" onclick="shareEstimateWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                  📲 Share Estimate on WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Signed Treatment Estimates</h4>
+            <div id="list-FINANCIAL_ESTIMATE" class="space-y-2 text-xs text-slate-600">
+              <p class="text-slate-400">No saved estimates for this patient yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: SUBSEQUENT VISITS, TREATMENT PROVIDED & CONSENTS        -->
+        <!-- ============================================================== -->
+        <section id="view-subsequent" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-03A: Subsequent Visit, Treatment Provided & Consent Log</h3>
+                <p class="text-xs text-slate-500">NABH Standards AAC.2, COP.2 & COP.6 • Record multi-sitting follow-up visits, clinical procedures performed & applicable consents.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/03A</span>
+            </div>
+
+            <!-- Live Consent Status Banner for Active Patient -->
+            <div id="sv-consent-status-bar" class="mb-4 p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-bold text-sapphire">Signed Consents on File:</span>
+                <span id="sv-existing-consents-summary" class="text-slate-600 ml-1">Select a patient to view signed consents.</span>
+              </div>
+              <button type="button" onclick="goToApplicableConsent()" class="bg-teal hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                ✍️ Sign New Procedure Consent →
+              </button>
+            </div>
+
+            <!-- Visit Header Details -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Visit / Sitting No. *</label>
+                <input type="text" id="sv-visit-no" value="Visit #2 (Follow-Up)" class="w-full p-2.5 border rounded-lg text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Visit Date *</label>
+                <input type="date" id="sv-date" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Tooth No. (FDI)</label>
+                <input type="text" id="sv-tooth" placeholder="e.g., 36" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-red-700 mb-1">Current Pain Score (0–10)</label>
+                <select id="sv-pain" class="w-full p-2.5 border rounded-lg bg-white text-sm font-semibold">
+                  <option value="0 - No Pain">0 — No Pain</option>
+                  <option value="2 - Mild Pain" selected>2 — Mild Pain</option>
+                  <option value="4 - Moderate Pain">4 — Moderate Pain</option>
+                  <option value="6 - Distressing Pain">6 — Distressing Pain</option>
+                  <option value="8 - Severe Pain">8 — Severe Pain</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Interval History & Quick Sitting Templates -->
+            <div class="mb-3 text-xs">
+              <label class="block font-bold text-sapphire uppercase mb-1">1. Interval History / Patient Status Since Last Visit</label>
+              <input type="text" id="sv-interval" placeholder="e.g., Patient reports significant pain relief; no swelling or tenderness on biting." class="w-full p-2.5 border rounded-lg text-sm" />
+            </div>
+
+            <div class="mb-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="font-bold text-sapphire uppercase">2. Treatment Provided Today & Materials Used *</label>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <button type="button" onclick="fillSubsequentTemplate('rct_bmp')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ RCT Sitting 2 (BMP)</button>
+                  <button type="button" onclick="fillSubsequentTemplate('rct_obt')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ RCT Sitting 3 (Obturation)</button>
+                  <button type="button" onclick="fillSubsequentTemplate('crown_prep')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Crown Prep & Scan</button>
+                  <button type="button" onclick="fillSubsequentTemplate('crown_cem')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Crown Cementation</button>
+                  <button type="button" onclick="fillSubsequentTemplate('suture_rem')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Suture Removal</button>
+                </div>
+              </div>
+              <textarea id="sv-treatment" rows="3" placeholder="Describe exact procedure performed today, root canal files/irrigants/medicaments used, crown shade, local anesthesia (if given), and post-op condition..." class="w-full p-2.5 border border-slate-300 rounded-lg text-sm focus:border-teal"></textarea>
+            </div>
+
+            <!-- Consent Applicability & Next Visit Plan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4 text-xs bg-amber-50/50 p-3.5 rounded-lg border border-amber-200">
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">3. Consent Status for Today's Procedure (NABH COP.6) *</label>
+                <select id="sv-consent-status" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Not Applicable (Routine Follow-Up / Non-Invasive)">Not Applicable (Routine Follow-Up / Non-Invasive)</option>
+                  <option value="Applicable — Covered by Signed Consent on File">Applicable — Covered by Signed Consent on File</option>
+                  <option value="Applicable — New Procedure Consent Signed Today">Applicable — New Procedure Consent Signed Today</option>
+                </select>
+                <input type="text" id="sv-consent-ref" placeholder="Specify procedure consent name (if applicable, e.g., RCT / Crown)" class="w-full p-2 border rounded-lg bg-white text-xs mt-2" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-teal uppercase mb-1">4. Plan for Next Visit & Follow-Up Date</label>
+                <input type="text" id="sv-next-plan" placeholder="e.g., Crown preparation & shade selection" class="w-full p-2.5 border rounded-lg bg-white text-sm" />
+                <div class="flex items-center gap-2 mt-2">
+                  <span class="font-semibold text-slate-600 shrink-0">Next Appt Date:</span>
+                  <input type="date" id="sv-next-date" class="flex-1 p-1.5 border rounded-lg bg-white text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="saveSubsequentVisit()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+                ✅ Save & Sign Subsequent Visit Record
+              </button>
+              <button type="button" onclick="switchTab('scribe')" class="text-xs font-bold text-teal hover:underline cursor-pointer">
+                Need new medications (Rx) for this visit? Open Voice SOAP & Rx →
+              </button>
+            </div>
+          </div>
+
+          <!-- Chronological Subsequent Visits History -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Chronological Subsequent Visits & Treatment Log</h4>
+            <div id="list-SUBSEQUENT_VISIT" class="space-y-2.5 text-xs text-slate-600">
+              <p class="text-slate-400">Select a patient to view subsequent visit details.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: VOICE-TO-SOAP & TRILINGUAL MEDICATIONS (FORM MRD-03)    -->
+        <!-- ============================================================== -->
+        <section id="view-scribe" class="hidden space-y-4">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="font-bold text-sapphire text-base">Chairside Voice Dictation (Indian English Supported)</h3>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-03: Chairside Voice-to-SOAP Progress Notes</h3>
                 <p class="text-xs text-slate-500">Speak naturally after oral examination. Click "Convert to SOAP & Rx" to auto-fill clinical fields.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -238,8 +604,8 @@
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
-              <h3 class="font-bold text-sapphire text-base">Structured NABH Clinical SOAP Note & E-Prescription</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+              <h3 class="font-bold text-sapphire text-base">Structured NABH Clinical SOAP Note & Trilingual E-Prescription</h3>
               <span id="record-lock-badge" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">🔒 Locked & Signed</span>
             </div>
 
@@ -260,9 +626,29 @@
                 <label class="block text-xs font-bold text-sapphire uppercase mb-1">P — Treatment Plan & Procedure Done</label>
                 <textarea id="soap-plan" rows="2" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal"></textarea>
               </div>
-              <div class="md:col-span-2">
-                <label class="block text-xs font-bold text-teal uppercase mb-1">Rx — Medications & Post-Op Instructions</label>
-                <textarea id="soap-rx" rows="3" placeholder="1. Tab. Amoxicillin 500mg - 1-0-1 x 5 days (After food)&#10;2. Tab. Aceclofenac + Paracetamol - 1-0-1 x 3 days (SOS for pain)&#10;3. Chlorhexidine 0.2% Mouthwash - Rinse twice daily" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal font-mono"></textarea>
+
+              <div class="md:col-span-2 bg-teal/5 p-3.5 rounded-xl border border-teal/25">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <label class="text-xs font-bold text-teal uppercase">Rx — Medications & Post-Op Instructions (English / हिन्दी / ગુજરાતી)</label>
+                  <div class="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-300">
+                    <span class="text-[11px] font-bold text-slate-600 px-1">Rx Language:</span>
+                    <button type="button" onclick="setRxLang('en')" id="rx-lang-en" class="px-2.5 py-0.5 rounded text-xs font-bold bg-sapphire text-white cursor-pointer">English</button>
+                    <button type="button" onclick="setRxLang('hi')" id="rx-lang-hi" class="px-2.5 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">हिन्दी</button>
+                    <button type="button" onclick="setRxLang('gu')" id="rx-lang-gu" class="px-2.5 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">ગુજરાતી</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-2.5 text-[11px]">
+                  <button type="button" onclick="insertTrilingualRxItem('antibiotic')" class="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Amoxicillin 500mg</button>
+                  <button type="button" onclick="insertTrilingualRxItem('analgesic')" class="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Aceclofenac + Paracetamol</button>
+                  <button type="button" onclick="insertTrilingualRxItem('antacid')" class="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Pantoprazole 40mg</button>
+                  <button type="button" onclick="insertTrilingualRxItem('mouthwash')" class="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-sapphire cursor-pointer">+ Chlorhexidine Mouthwash</button>
+                  <button type="button" onclick="insertTrilingualRxItem('post_ext')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 font-semibold text-amber-950 cursor-pointer">+ Post-Extraction Care</button>
+                  <button type="button" onclick="insertTrilingualRxItem('post_rct')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 font-semibold text-amber-950 cursor-pointer">+ Post-RCT Care</button>
+                  <button type="button" onclick="document.getElementById('soap-rx').value=''" class="px-2 py-1 rounded-full text-red-600 hover:underline font-semibold cursor-pointer">Clear Rx</button>
+                </div>
+
+                <textarea id="soap-rx" rows="4" placeholder="Click a medicine chip above or dictate notes to generate trilingual dosage instructions..." class="w-full text-sm p-2.5 border border-slate-300 rounded-lg focus:border-teal bg-white"></textarea>
               </div>
             </div>
 
@@ -287,18 +673,20 @@
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <h3 class="font-bold text-sapphire text-sm uppercase tracking-wider mb-3">Saved Clinical Visits & Immutable Audit Log</h3>
+            <h3 class="font-bold text-sapphire text-sm uppercase tracking-wider mb-3">Saved Clinical Progress Notes & Immutable Audit Log</h3>
             <div id="visit-history-list" class="space-y-3 text-sm text-slate-600">
               <p class="text-xs text-slate-400">Select a patient to view saved SOAP records.</p>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: INTERACTIVE 32-TOOTH FDI ODONTOGRAM -->
+        <!-- ============================================================== -->
+        <!-- TAB 5: INTERACTIVE 32-TOOTH FDI ODONTOGRAM                     -->
+        <!-- ============================================================== -->
         <section id="view-odontogram" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
             <div>
-              <h3 class="font-bold text-sapphire text-base">Interactive Adult FDI Odontogram (32 Teeth)</h3>
+              <h3 class="font-bold text-sapphire text-base">Form MRD-04: Interactive Adult FDI Odontogram (32 Teeth)</h3>
               <p class="text-xs text-slate-500">Select a condition below, then click any tooth to save directly to the patient's cloud MRD.</p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-xs">
@@ -326,176 +714,391 @@
           </div>
         </section>
 
-        <!-- TAB 3: NABH DIGITAL INFORMED CONSENT & E-SIGNATURE -->
+        <!-- ============================================================== -->
+        <!-- TAB 6: TRILINGUAL PROCEDURE INFORMED CONSENT (FORM MRD-05)     -->
+        <!-- ============================================================== -->
         <section id="view-consent" class="hidden space-y-4">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-            <h3 class="font-bold text-sapphire text-base mb-1">NABH Digital Informed Consent & E-Signature Pad</h3>
-            <p class="text-xs text-slate-500 mb-4">Hand tablet/mouse to patient or guardian to sign digitally before invasive dental procedures.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
               <div>
-                <label class="block text-xs font-bold text-sapphire uppercase mb-1">Select Dental Procedure</label>
+                <h3 id="consent-form-heading" class="font-bold text-sapphire text-base">Form MRD-05: NABH Procedure-Specific Informed Consent (Triple-Signature)</h3>
+                <p class="text-xs text-slate-500">NABH Standards COP.6 & PRE.3 • Select language below to display & sign consent in English, Hindi, or Gujarati.</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border">
+                <span class="text-[11px] font-bold text-slate-600 px-1.5">Consent Language:</span>
+                <button type="button" onclick="setConsentLang('en')" id="con-lang-en" class="px-2.5 py-1 rounded text-xs font-bold bg-sapphire text-white cursor-pointer">English</button>
+                <button type="button" onclick="setConsentLang('hi')" id="con-lang-hi" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">हिन्दी</button>
+                <button type="button" onclick="setConsentLang('gu')" id="con-lang-gu" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">ગુજરાતી</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1" id="lbl-con-proc">Select Dental Procedure</label>
                 <select id="consent-procedure" onchange="updateConsentText()" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg bg-white">
                   <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
                   <option value="Surgical Tooth Extraction / Impaction">Surgical Tooth Extraction / Impaction</option>
                   <option value="Dental Implant Placement">Dental Implant Placement</option>
+                  <option value="Local Anesthesia / Nerve Block">Local Anesthesia / Nerve Block</option>
                   <option value="Periodontal Flap Surgery">Periodontal Flap Surgery</option>
                   <option value="Fixed Crown / Bridge Prosthesis">Fixed Crown / Bridge Prosthesis</option>
                   <option value="Orthodontic / Clear Aligner Therapy">Orthodontic / Clear Aligner Therapy</option>
                 </select>
               </div>
-              <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-950">
-                <strong>NABH Standard COP.6 Compliance:</strong> Informed consent includes explanation of diagnosis, proposed procedure, potential risks/complications, alternative treatments, and estimated cost prior to starting treatment.
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1" id="lbl-con-cost">Tooth No. (FDI) & Estimated Cost</label>
+                <input type="text" id="consent-tooth-cost" placeholder="e.g., Tooth 36 • Est. ₹8,500" class="w-full text-sm p-2.5 border border-slate-300 rounded-lg" />
               </div>
             </div>
 
-            <div id="consent-legal-text" class="p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed mb-4">
-              I hereby authorize the dental surgeon at Excel Dental Clinic to perform <strong>Root Canal Treatment (RCT)</strong>. The nature of the procedure, possible risks (including post-operative sensitivity, instrument separation, root fracture, or need for retreatment/crown placement), and alternative options (such as extraction) have been explained to me in a language I understand.
-            </div>
+            <div id="consent-legal-text" class="p-4 bg-slate-50 border border-slate-200 rounded-lg text-xs md:text-sm text-slate-800 leading-relaxed mb-4"></div>
 
-            <div class="mb-3">
-              <div class="flex items-center justify-between mb-1">
-                <label class="text-xs font-bold text-sapphire uppercase">Patient / Guardian Signature (Draw Below)</label>
-                <button type="button" onclick="clearSignature()" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Clear Signature</button>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+              <div class="md:col-span-2">
+                <div class="flex items-center justify-between mb-1">
+                  <label id="lbl-con-sig" class="text-xs font-bold text-sapphire uppercase">1. Patient / Legal Guardian Signature *</label>
+                  <button type="button" onclick="clearCanvasById('sig-canvas')" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Clear Pad</button>
+                </div>
+                <canvas id="sig-canvas" width="520" height="130" class="w-full h-32 border-2 border-dashed border-slate-300 rounded-lg bg-white touch-none cursor-crosshair"></canvas>
               </div>
-              <canvas id="sig-canvas" width="600" height="150" class="w-full h-36 border-2 border-dashed border-slate-300 rounded-lg bg-white touch-none cursor-crosshair"></canvas>
+
+              <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div>
+                  <label class="block font-bold text-sapphire uppercase mb-1" id="lbl-con-wit">2. Independent Witness Name *</label>
+                  <input type="text" id="consent-witness" placeholder="e.g., Clinic Nurse / Relative Name" class="w-full p-2 border rounded bg-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-sapphire uppercase mb-1" id="lbl-con-doc">3. Doctor Explaining Consent</label>
+                  <input type="text" id="consent-doctor" placeholder="Auto-filled from Doctor Profile" class="w-full p-2 border rounded bg-white" />
+                </div>
+                <p class="text-[11px] text-slate-500">Attests that consent was explained in the patient's chosen language and signed voluntarily.</p>
+              </div>
             </div>
 
             <button type="button" onclick="saveDigitalConsent()" class="bg-teal hover:bg-teal-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
-              ✍️ Save & Lock Signed Digital Consent
+              ✍️ Save & Lock Triple-Signed Informed Consent
             </button>
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Signed Consents for Active Patient</h4>
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Signed Procedure Consents for Active Patient</h4>
             <div id="saved-consents-list" class="space-y-2 text-xs text-slate-600">
               <p class="text-slate-400">No consents loaded yet.</p>
             </div>
           </div>
         </section>
 
-        <!-- TAB 4: NABH HIC REGISTERS (AUTOCLAVE & BIOMEDICAL WASTE) -->
-        <section id="view-registers" class="hidden space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-              <h3 class="font-bold text-sapphire text-base mb-1">♨️ Autoclave Sterilization Cycle Log</h3>
-              <p class="text-xs text-slate-500 mb-3">Mandatory NABH Hospital Infection Control (HIC) daily register.</p>
+        <!-- ============================================================== -->
+        <!-- TAB 7: SURGICAL SAFETY CHECKLIST & LA LOG (FORM MRD-06)        -->
+        <!-- ============================================================== -->
+        <section id="view-safety" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-06: WHO / NABH Dental Surgical Safety Checklist & Local Anesthesia Record</h3>
+                <p class="text-xs text-slate-500">NABH Standards COP.7, COP.8 & PSQ • Mandatory for RCT, Extractions, Implants & Periodontal Surgery.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/06</span>
+            </div>
 
-              <div class="space-y-2.5 text-sm">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-xs font-bold text-slate-600">Date</label>
-                    <input type="date" id="auto-date" class="w-full p-2 border rounded-lg text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-slate-600">Cycle No.</label>
-                    <input type="text" id="auto-cycle" value="Cycle #1" class="w-full p-2 border rounded-lg text-xs" />
-                  </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-xs">
+              <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200 space-y-2">
+                <p class="font-bold text-sapphire uppercase">Phase 1: Sign-In (Before LA)</p>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Patient Identity & MRD No. Verified</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Tooth FDI Site & Quadrant Confirmed</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Signed Informed Consent Checked</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Allergies, BP & RBS Checked</label>
+              </div>
+
+              <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 space-y-2">
+                <p class="font-bold text-amber-950 uppercase">Phase 2: Time-Out (Before Start)</p>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Team Confirms Patient & Tooth No.</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Autoclave Pouch Strip Verified PASS</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Diagnostic X-Ray / RVG Displayed</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Emergency Kit & Oxygen Available</label>
+              </div>
+
+              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <p class="font-bold text-emerald-950 uppercase">Phase 3: Sign-Out (Post-Procedure)</p>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Gauze, Burs & Endo Files Counted</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Hemostasis & Post-Op Vitals Stable</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Biopsy/Specimen Labeled (or N/A)</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="ssc-cb" checked /> Written Post-Op Care Explained</label>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-lg border border-slate-200 mb-4 text-xs">
+              <p class="font-bold text-sapphire uppercase mb-2">Local Anesthesia & Intra-Operative Drug Log (COP.8)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Procedure & Tooth FDI</label>
+                  <input type="text" id="la-proc" placeholder="e.g., Extraction Tooth 46" class="w-full p-2 border rounded bg-white" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600">Load / Instrument Pouches</label>
-                  <input type="text" id="auto-load" placeholder="e.g., Extraction Forceps, Endo Files, Handpieces" class="w-full p-2 border rounded-lg text-xs" />
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-xs font-bold text-slate-600">Temp / Pressure</label>
-                    <select id="auto-temp" class="w-full p-2 border rounded-lg text-xs bg-white">
-                      <option value="121°C / 15 psi (20 min)">121°C / 15 psi (20 min)</option>
-                      <option value="134°C / 30 psi (10 min)">134°C / 30 psi (10 min)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-slate-600">Chemical Strip</label>
-                    <select id="auto-strip" class="w-full p-2 border rounded-lg text-xs bg-white">
-                      <option value="PASS (Color Changed)">PASS (Color Changed)</option>
-                      <option value="FAIL (Re-sterilize)">FAIL (Re-sterilize)</option>
-                    </select>
-                  </div>
+                  <label class="block font-semibold text-slate-600 mb-1">Anesthetic Agent & Adrenaline</label>
+                  <input type="text" id="la-agent" value="Lignocaine 2% with 1:80,000 Adrenaline" class="w-full p-2 border rounded bg-white" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600">Recorded By (Nurse / Assistant)</label>
-                  <input type="text" id="auto-by" placeholder="Staff Name" class="w-full p-2 border rounded-lg text-xs" />
+                  <label class="block font-semibold text-slate-600 mb-1">Batch No. & Expiry</label>
+                  <input type="text" id="la-batch" placeholder="e.g., B-4092 / Exp 08-2028" class="w-full p-2 border rounded bg-white" />
                 </div>
-                <button type="button" onclick="saveAutoclaveLog()" class="w-full bg-sapphire hover:bg-slate-900 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
-                  + Log Sterilization Cycle
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Volume & Intra-Op Event</label>
+                  <input type="text" id="la-volume" value="1.8 ml • Uneventful" class="w-full p-2 border rounded bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveSurgicalChecklist()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              🛡️ Save & Lock Surgical Safety & LA Record
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Surgical Checklists & LA Records</h4>
+            <div id="list-SURGICAL_CHECKLIST" class="space-y-2 text-xs text-slate-600">
+              <p class="text-slate-400">No surgical safety records for this patient yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 8: DENTAL RADIOLOGY & AERB SAFETY LOG (FORM MRD-07)        -->
+        <!-- ============================================================== -->
+        <section id="view-radiology" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-07: Dental Radiology Exposure & AERB Radiation Safety Log</h3>
+                <p class="text-xs text-slate-500">NABH Standards AAC.3 & FMS • Tracks radiation justification, lead apron/thyroid collar & pregnancy screening.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/07</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Imaging Modality</label>
+                <select id="rad-modality" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Digital RVG / IOPA">Digital RVG / IOPA</option>
+                  <option value="OPG (Orthopantomogram)">OPG (Orthopantomogram)</option>
+                  <option value="CBCT (3D Dental Scan)">CBCT (3D Dental Scan)</option>
+                  <option value="Lateral Cephalogram">Lateral Cephalogram</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Tooth FDI / Anatomical Region *</label>
+                <input type="text" id="rad-region" placeholder="e.g., Tooth 36 (Periapical)" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Clinical Justification</label>
+                <input type="text" id="rad-indication" placeholder="e.g., Pre-op RCT working length" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-teal mb-1">Lead Apron & Thyroid Collar</label>
+                <select id="rad-shield" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Yes — Lead Apron + Thyroid Collar Used">Yes — Lead Apron + Thyroid Collar Used</option>
+                  <option value="Yes — Lead Apron Used">Yes — Lead Apron Used</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Pregnancy Screening (Female)</label>
+                <select id="rad-preg" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Not Applicable">Not Applicable</option>
+                  <option value="Negative / Non-Pregnant Confirmed">Negative / Non-Pregnant Confirmed</option>
+                  <option value="Pregnant — Deferred / Double Shielded">Pregnant — Deferred / Double Shielded</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Radiographic Findings</label>
+                <input type="text" id="rad-findings" placeholder="e.g., Deep radiolucency involving pulp" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+            </div>
+
+            <button type="button" onclick="saveRadiologyLog()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              ☢️ Log Dental X-Ray & Radiation Protection
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Patient Radiology Exposure History</h4>
+            <div id="list-RADIOLOGY_LOG" class="space-y-2 text-xs text-slate-600">
+              <p class="text-slate-400">No X-ray logs recorded for this patient yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 9: DISCHARGE / REFERRAL SUMMARY (FORM MRD-08)              -->
+        <!-- ============================================================== -->
+        <section id="view-discharge" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-08: Treatment Completion / Discharge Summary & Referral Note</h3>
+                <p class="text-xs text-slate-500">NABH Standards AAC.4 & AAC.5 • Standardized summary handed to patient upon completion or referral.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/08</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">Document Type</label>
+                <select id="dis-type" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Treatment Completion / Day-Care Discharge Summary">Treatment Completion / Day-Care Discharge Summary</option>
+                  <option value="External Specialist / Hospital Referral Note">External Specialist / Hospital Referral Note</option>
+                  <option value="Discharge Against Medical Advice (DAMA)">Discharge Against Medical Advice (DAMA)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">Final Diagnosis & ICD-10 Code</label>
+                <input type="text" id="dis-diag" placeholder="e.g., K04.0 Acute Irreversible Pulpitis (Tooth 36)" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">Procedures Completed & Condition at Discharge</label>
+                <textarea id="dis-proc" rows="2" placeholder="Single-sitting RCT completed in 36 under LA. Hemodynamically stable, pain-free." class="w-full p-2.5 border rounded-lg text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire uppercase mb-1">Referral Facility / Follow-Up & Red-Flag Instructions</label>
+                <textarea id="dis-followup" rows="2" class="w-full p-2.5 border rounded-lg text-sm">Follow up in 5 days for definitive restoration. Contact clinic immediately in case of fever, facial swelling, or active bleeding.</textarea>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveDischargeNote()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              📄 Save & Sign Discharge / Referral Summary
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Discharge & Referral Summaries</h4>
+            <div id="list-DISCHARGE_REFERRAL" class="space-y-2 text-xs text-slate-600">
+              <p class="text-slate-400">No discharge or referral notes recorded yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 10: HIC REGISTERS & INCIDENT / NSI REPORT                  -->
+        <!-- ============================================================== -->
+        <section id="view-registers" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+              <h3 class="font-bold text-sapphire text-sm mb-1">♨️ Autoclave Sterilization Log</h3>
+              <p class="text-[11px] text-slate-500 mb-3">NABH HIC CSSD cycle & indicator register.</p>
+
+              <div class="space-y-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="date" id="auto-date" class="w-full p-2 border rounded-lg" />
+                  <input type="text" id="auto-cycle" value="Cycle #1" class="w-full p-2 border rounded-lg" />
+                </div>
+                <input type="text" id="auto-load" placeholder="Load: Forceps, Endo Files, Handpieces" class="w-full p-2 border rounded-lg" />
+                <select id="auto-temp" class="w-full p-2 border rounded-lg bg-white">
+                  <option value="121°C / 15 psi (20 min)">121°C / 15 psi (20 min)</option>
+                  <option value="134°C / 30 psi (10 min)">134°C / 30 psi (10 min)</option>
+                </select>
+                <select id="auto-strip" class="w-full p-2 border rounded-lg bg-white">
+                  <option value="Chemical Strip: PASS | Spore Test: PASS">Chemical Strip: PASS | Spore: PASS</option>
+                  <option value="Chemical Strip: PASS">Chemical Strip: PASS</option>
+                  <option value="FAIL (Re-sterilize)">FAIL (Re-sterilize)</option>
+                </select>
+                <input type="text" id="auto-by" placeholder="Recorded By (Staff Name)" class="w-full p-2 border rounded-lg" />
+                <button type="button" onclick="saveAutoclaveLog()" class="w-full bg-sapphire hover:bg-slate-900 text-white font-bold py-2 rounded-lg cursor-pointer">
+                  + Log Autoclave Cycle
                 </button>
               </div>
             </div>
 
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-              <h3 class="font-bold text-sapphire text-base mb-1">☣️ Biomedical Waste (BMW) Daily Log</h3>
-              <p class="text-xs text-slate-500 mb-3">4-Color segregation tracking per BMW Management Rules.</p>
+              <h3 class="font-bold text-sapphire text-sm mb-1">☣️ Biomedical Waste (BMW) Log</h3>
+              <p class="text-[11px] text-slate-500 mb-3">4-Color daily segregation & CBWTF handover.</p>
 
-              <div class="space-y-2.5 text-sm">
+              <div class="space-y-2 text-xs">
+                <input type="date" id="bmw-date" class="w-full p-2 border rounded-lg" />
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-bold text-slate-600">Date</label>
-                    <input type="date" id="bmw-date" class="w-full p-2 border rounded-lg text-xs" />
+                    <label class="text-[10px] font-bold text-amber-700">Yellow (kg)</label>
+                    <input type="number" step="0.01" id="bmw-yellow" value="0.35" class="w-full p-1.5 border rounded" />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-amber-700">Yellow Bag (kg)</label>
-                    <input type="number" step="0.01" id="bmw-yellow" value="0.35" class="w-full p-2 border rounded-lg text-xs" />
+                    <label class="text-[10px] font-bold text-red-700">Red (kg)</label>
+                    <input type="number" step="0.01" id="bmw-red" value="0.25" class="w-full p-1.5 border rounded" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-700">White Sharp (kg)</label>
+                    <input type="number" step="0.01" id="bmw-white" value="0.10" class="w-full p-1.5 border rounded" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-blue-700">Blue Glass (kg)</label>
+                    <input type="number" step="0.01" id="bmw-blue" value="0.15" class="w-full p-1.5 border rounded" />
                   </div>
                 </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <div>
-                    <label class="block text-xs font-bold text-red-700">Red Bag (kg)</label>
-                    <input type="number" step="0.01" id="bmw-red" value="0.25" class="w-full p-2 border rounded-lg text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-slate-700">White Sharp (kg)</label>
-                    <input type="number" step="0.01" id="bmw-white" value="0.10" class="w-full p-2 border rounded-lg text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-blue-700">Blue Glass (kg)</label>
-                    <input type="number" step="0.01" id="bmw-blue" value="0.15" class="w-full p-2 border rounded-lg text-xs" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600">CBWTF Collector / Staff Name</label>
-                  <input type="text" id="bmw-by" placeholder="e.g., Medicare Environmental / Staff Name" class="w-full p-2 border rounded-lg text-xs" />
-                </div>
-                <button type="button" onclick="saveBMWLog()" class="w-full bg-teal hover:bg-teal-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                <input type="text" id="bmw-by" placeholder="CBWTF Collector / Staff Name" class="w-full p-2 border rounded-lg" />
+                <button type="button" onclick="saveBMWLog()" class="w-full bg-teal hover:bg-teal-800 text-white font-bold py-2 rounded-lg cursor-pointer">
                   + Log Daily BMW Entry
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+              <h3 class="font-bold text-red-800 text-sm mb-1">🚨 Incident / NSI / ADR Report (PSQ)</h3>
+              <p class="text-[11px] text-slate-500 mb-3">NABH PSQ.3 & HIC adverse event & CAPA log.</p>
+
+              <div class="space-y-2 text-xs">
+                <select id="inc-type" class="w-full p-2 border rounded-lg bg-white">
+                  <option value="Needle Stick Injury (NSI)">Needle Stick Injury (NSI)</option>
+                  <option value="Vasovagal Syncope / Medical Emergency">Vasovagal Syncope / Medical Emergency</option>
+                  <option value="Adverse Drug / LA Reaction (ADR)">Adverse Drug / LA Reaction (ADR)</option>
+                  <option value="Endodontic Instrument Separation">Endodontic Instrument Separation</option>
+                  <option value="Patient Fall / Near Miss">Patient Fall / Near Miss</option>
+                </select>
+                <input type="text" id="inc-person" placeholder="Affected Patient / Staff Name" class="w-full p-2 border rounded-lg" />
+                <textarea id="inc-capa" rows="2" placeholder="Immediate Action & CAPA" class="w-full p-2 border rounded-lg"></textarea>
+                <button type="button" onclick="saveIncidentLog()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg cursor-pointer">
+                  + Log Incident & CAPA
                 </button>
               </div>
             </div>
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Recent Clinic Register Entries (Cloud Synced)</h4>
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Recent Clinic Registers & Incident Logs (Cloud Synced)</h4>
             <div id="register-logs-list" class="space-y-2 text-xs">
               <p class="text-slate-400">Loading register entries...</p>
             </div>
           </div>
         </section>
 
-        <!-- TAB 5: 1-CLICK NABH MRD AUDIT READINESS DASHBOARD -->
+        <!-- ============================================================== -->
+        <!-- TAB 11: NABH CLOSED-FILE MRD COMPLETENESS AUDIT                -->
+        <!-- ============================================================== -->
         <section id="view-audit" class="hidden space-y-4">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500 font-semibold">Total MRD Patients</p>
+              <p class="text-xs text-slate-500 font-semibold">Total MRD Files</p>
               <p id="kpi-patients" class="text-2xl font-bold text-sapphire mt-1">0</p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500 font-semibold">Locked SOAP Notes</p>
-              <p id="kpi-soap" class="text-2xl font-bold text-teal mt-1">0</p>
+              <p class="text-xs text-slate-500 font-semibold">Initial Assessments</p>
+              <p id="kpi-assessments" class="text-2xl font-bold text-teal mt-1">0</p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500 font-semibold">Signed E-Consents</p>
-              <p id="kpi-consents" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+              <p class="text-xs text-slate-500 font-semibold">Signed Estimates</p>
+              <p id="kpi-estimates" class="text-2xl font-bold text-amber-600 mt-1">0</p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500 font-semibold">HIC Register Logs</p>
-              <p id="kpi-registers" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+              <p class="text-xs text-slate-500 font-semibold">Signed Consents</p>
+              <p id="kpi-consents" class="text-2xl font-bold text-sapphire mt-1">0</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-2 md:col-span-1">
+              <p class="text-xs text-slate-500 font-semibold">NABH MRD Score</p>
+              <p id="kpi-score" class="text-2xl font-bold text-emerald-700 mt-1">0%</p>
             </div>
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="font-bold text-sapphire text-base">1-Click NABH MRD Gap & Compliance Audit</h3>
-                <p class="text-xs text-slate-500">Automatically checks every patient file for missing locked SOAP notes or missing digital consents.</p>
+                <h3 class="font-bold text-sapphire text-base">NABH IMS.3 Closed-File MRD Completeness Audit & Quality Indicator</h3>
+                <p class="text-xs text-slate-500">Audits every patient MRD for Initial Assessment, Signed Financial Estimate, Locked SOAP Note, Signed Consent & Discharge Summary.</p>
               </div>
               <button type="button" onclick="runMRDAudit()" class="bg-sapphire text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
                 🔄 Refresh Live Audit
@@ -511,42 +1114,52 @@
     </div>
   </div>
 
-  <!-- MODAL: REGISTER NEW PATIENT MRD -->
-  <div id="new-patient-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#ffffff; max-width:440px; width:100%; border-radius:16px; padding:20px; border-top:4px solid #C59B27; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-sapphire text-lg">Register New Dental MRD</h3>
-        <button type="button" onclick="closeNewPatientModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
+  <!-- ============================================================== -->
+  <!-- MODAL 1: TRILINGUAL PATIENT REGISTRATION WITH PATIENT SIGNATURE-->
+  <!-- ============================================================== -->
+  <div id="new-patient-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:12px;">
+    <div style="background:#ffffff; max-width:520px; width:100%; border-radius:16px; padding:20px; border-top:4px solid #C59B27; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2); max-height:94vh; overflow-y:auto;">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+        <div>
+          <h3 id="reg-modal-title" class="font-bold text-sapphire text-base md:text-lg">Form MRD-01: Patient Registration</h3>
+          <p id="reg-modal-sub" class="text-[11px] text-slate-500">NABH AAC.1 & PRE.1 • Trilingual Intake & Patient Signature</p>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border">
+          <button type="button" onclick="setRegLang('en')" id="reg-lang-en" class="px-2 py-0.5 rounded text-xs font-bold bg-sapphire text-white cursor-pointer">English</button>
+          <button type="button" onclick="setRegLang('hi')" id="reg-lang-hi" class="px-2 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">हिन्दी</button>
+          <button type="button" onclick="setRegLang('gu')" id="reg-lang-gu" class="px-2 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer">ગુજરાતી</button>
+          <button type="button" onclick="closeNewPatientModal()" class="ml-1 text-slate-400 hover:text-slate-700 font-bold text-base px-1 cursor-pointer">✕</button>
+        </div>
       </div>
 
       <div id="modal-feedback" style="display:none;" class="mb-3 p-2.5 rounded-lg text-xs font-semibold"></div>
 
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Full Patient Name *</label>
+          <label id="lbl-reg-name" class="block text-xs font-bold text-slate-600 mb-1">Full Patient Name *</label>
           <input type="text" id="np-name" placeholder="e.g., Rajeshbhai Patel" class="w-full p-2.5 border rounded-lg" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Age (Years) *</label>
+            <label id="lbl-reg-age" class="block text-xs font-bold text-slate-600 mb-1">Age (Years) *</label>
             <input type="number" id="np-age" placeholder="38" class="w-full p-2.5 border rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Gender</label>
+            <label id="lbl-reg-gender" class="block text-xs font-bold text-slate-600 mb-1">Gender</label>
             <select id="np-gender" class="w-full p-2.5 border rounded-lg bg-white">
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
+              <option value="Male">Male / पुरुष / પુરુષ</option>
+              <option value="Female">Female / महिला / સ્ત્રી</option>
+              <option value="Other">Other / अन्य / અન્ય</option>
             </select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp Phone *</label>
+            <label id="lbl-reg-phone" class="block text-xs font-bold text-slate-600 mb-1">WhatsApp Phone *</label>
             <input type="tel" id="np-phone" placeholder="9879518106" class="w-full p-2.5 border rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">ASA Physical Grade</label>
+            <label id="lbl-reg-asa" class="block text-xs font-bold text-slate-600 mb-1">ASA Physical Grade</label>
             <select id="np-asa" class="w-full p-2.5 border rounded-lg bg-white">
               <option value="ASA I">ASA I (Healthy)</option>
               <option value="ASA II">ASA II (Mild Systemic)</option>
@@ -554,13 +1167,48 @@
             </select>
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label id="lbl-reg-vuln" class="block text-xs font-bold text-purple-800 mb-1">Vulnerability Screening</label>
+            <select id="np-vuln" class="w-full p-2.5 border rounded-lg bg-white text-xs">
+              <option value="Non-Vulnerable Adult">Non-Vulnerable Adult</option>
+              <option value="Pediatric (<12 yrs)">Pediatric (&lt;12 yrs)</option>
+              <option value="Geriatric (>65 yrs)">Geriatric (&gt;65 yrs)</option>
+              <option value="Pregnant / Lactating">Pregnant / Lactating</option>
+              <option value="Differently-Abled / Medically Compromised">Differently-Abled / Compromised</option>
+            </select>
+          </div>
+          <div>
+            <label id="lbl-reg-mlc" class="block text-xs font-bold text-slate-600 mb-1">Medico-Legal Case (MLC)</label>
+            <select id="np-mlc" class="w-full p-2.5 border rounded-lg bg-white text-xs">
+              <option value="false">No (Routine Dental)</option>
+              <option value="true">Yes — Trauma / Assault MLC</option>
+            </select>
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-bold text-red-700 mb-1">Known Drug / Latex Allergies</label>
+          <label id="lbl-reg-allergy" class="block text-xs font-bold text-red-700 mb-1">Known Drug / Latex Allergies</label>
           <input type="text" id="np-allergies" value="None" placeholder="e.g., Penicillin, NSAIDs, or None" class="w-full p-2.5 border rounded-lg" />
         </div>
-        <div class="flex items-start gap-2 pt-1">
-          <input type="checkbox" id="np-dpdp" checked class="mt-1" />
-          <label for="np-dpdp" class="text-xs text-slate-600">Patient consents to digital MRD storage & WhatsApp clinical summary under DPDP Act 2023.</label>
+        <div>
+          <label id="lbl-reg-emerg" class="block text-xs font-bold text-slate-600 mb-1">Emergency Contact Name & Number</label>
+          <input type="text" id="np-emergency" placeholder="e.g., Meenaben Patel — 98250XXXXX" class="w-full p-2.5 border rounded-lg" />
+        </div>
+
+        <!-- Trilingual General Consent & DPDP Declaration -->
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div class="flex items-start gap-2 mb-2">
+            <input type="checkbox" id="np-dpdp" checked class="mt-1" />
+            <label for="np-dpdp" id="lbl-reg-consent" class="text-xs text-slate-800 leading-relaxed"></label>
+          </div>
+
+          <div class="mt-2 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-1">
+              <label id="lbl-reg-sig" class="text-xs font-bold text-sapphire uppercase">Patient / Guardian Signature *</label>
+              <button type="button" onclick="clearCanvasById('reg-sig-canvas')" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Clear Pad</button>
+            </div>
+            <canvas id="reg-sig-canvas" width="460" height="105" class="w-full h-24 border-2 border-dashed border-slate-300 rounded-lg bg-white touch-none cursor-crosshair"></canvas>
+          </div>
         </div>
 
         <button type="button" id="save-patient-btn" onclick="createNewPatient()" class="w-full bg-teal hover:bg-teal-800 text-white font-bold py-2.5 rounded-lg shadow mt-2 cursor-pointer">
@@ -570,9 +1218,45 @@
     </div>
   </div>
 
+  <!-- ============================================================== -->
+  <!-- MODAL 2: DOCTOR & CLINIC PROFILE                               -->
+  <!-- ============================================================== -->
+  <div id="clinic-profile-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; max-width:440px; width:100%; border-radius:16px; padding:20px; border-top:4px solid #0D7377; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-sapphire text-lg">Clinic & Treating Dentist Profile</h3>
+        <button type="button" onclick="closeClinicSettingsModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">NABH requires the treating dentist's full name and State Dental Council Registration No. on all prescriptions, estimates, consents, and MRD notes.</p>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Dental Clinic Name</label>
+          <input type="text" id="cfg-clinic" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Clinic Address & Phone</label>
+          <input type="text" id="cfg-address" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Treating Dental Surgeon Name & Qualification</label>
+          <input type="text" id="cfg-doctor" placeholder="e.g., Dr. Rohan Shah, MDS (Endodontics)" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">State Dental Council / DCI Reg. No.</label>
+          <input type="text" id="cfg-regno" placeholder="e.g., GDC-A-14892" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <button type="button" onclick="saveClinicProfile()" class="w-full bg-sapphire hover:bg-slate-900 text-white font-bold py-2.5 rounded-lg cursor-pointer">
+          Save Profile for Print & MRD Stamps
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="print-area" class="hidden"></div>
 
-  <!-- SCRIPT 1: INSTANT UI CONTROLS & ERROR HANDLER -->
+  <!-- ============================================================== -->
+  <!-- SCRIPT 1: TRILINGUAL DICTIONARIES (EN / HI / GU), ESTIMATE & UI-->
+  <!-- ============================================================== -->
   <script>
     window.onerror = function(msg, url, line) {
       var bar = document.getElementById("global-error-bar");
@@ -582,10 +1266,563 @@
       }
     };
 
+    var regLang = "en";
+    var estLang = "en";
+    var conLang = "en";
+    var rxLang = "en";
+
+    var LANG_NAMES = {
+      en: "English",
+      hi: "हिन्दी (Hindi)",
+      gu: "ગુજરાતી (Gujarati)"
+    };
+
+    var REG_I18N = {
+      en: {
+        title: "Form MRD-01: Patient Registration",
+        sub: "NABH AAC.1 & PRE.1 • Trilingual Intake & Patient Signature",
+        name: "Full Patient Name *",
+        age: "Age (Years) *",
+        gender: "Gender",
+        phone: "WhatsApp Phone *",
+        asa: "ASA Physical Grade",
+        vuln: "Vulnerability Screening",
+        mlc: "Medico-Legal Case (MLC)",
+        allergy: "Known Drug / Latex Allergies",
+        emerg: "Emergency Contact Name & Number",
+        consent: "General Consent (NABH PRE.1 & DPDP Act 2023): I voluntarily consent to routine dental examination, diagnostic X-rays/RVG, clinical photography, and secure digital storage of my Medical Record (MRD) at this clinic. The information provided above is true and accurate.",
+        sig: "Patient / Guardian Signature (Sign Below) *",
+        btn: "Create MRD & Open Chart"
+      },
+      hi: {
+        title: "फॉर्म MRD-01: रोगी पंजीकरण (Patient Registration)",
+        sub: "NABH AAC.1 और PRE.1 • हिन्दी पंजीकरण और रोगी के हस्ताक्षर",
+        name: "रोगी का पूरा नाम (Full Name) *",
+        age: "आयु / वर्ष (Age) *",
+        gender: "लिंग (Gender)",
+        phone: "व्हाट्सएप मोबाइल नंबर *",
+        asa: "ASA शारीरिक स्थिति ग्रेड",
+        vuln: "विशेष देखभाल श्रेणी (Vulnerability)",
+        mlc: "मेडिको-लीगल केस (MLC)",
+        allergy: "किसी दवा या लेटेक्स से एलर्जी",
+        emerg: "आपातकालीन संपर्क नाम और फोन नंबर",
+        consent: "सामान्य सहमति (NABH PRE.1 एवं DPDP Act 2023): मैं अपनी स्वेच्छा से इस क्लिनिक में दंत परीक्षण, आवश्यक डायग्नोस्टिक एक्स-रे (RVG/OPG), क्लिनिकल फोटोग्राफी और अपने मेडिकल रिकॉर्ड (MRD) के सुरक्षित डिजिटल भंडारण की सहमति देता/देती हूँ। मेरे द्वारा दी गई सभी जानकारी सत्य है।",
+        sig: "रोगी / अभिभावक के हस्ताक्षर (यहाँ हस्ताक्षर करें) *",
+        btn: "पंजीकरण सुरक्षित करें और चार्ट खोलें"
+      },
+      gu: {
+        title: "ફોર્મ MRD-01: દર્દી નોંધણી (Patient Registration)",
+        sub: "NABH AAC.1 અને PRE.1 • ગુજરાતી નોંધણી અને દર્દીની સહી",
+        name: "દર્દીનું પૂરું નામ (Full Name) *",
+        age: "ઉંમર / વર્ષ (Age) *",
+        gender: "જાતિ (Gender)",
+        phone: "વોટ્સએપ મોબાઇલ નંબર *",
+        asa: "ASA શારીરિક સ્થિતિ ગ્રેડ",
+        vuln: "વિશેષ સંભાળ શ્રેણી (Vulnerability)",
+        mlc: "મેડિકો-લીગલ કેસ (MLC)",
+        allergy: "કોઈ દવા કે લેટેક્સની એલર્જી",
+        emerg: "કટોકટી સંપર્ક નામ અને ફોન નંબર",
+        consent: "સામાન્ય સંમતિ (NABH PRE.1 અને DPDP Act 2023): હું મારી સ્વૈચ્છિક સંમતિથી આ ક્લિનિકમાં દાંતની તપાસ, જરૂરી ડાયગ્નોસ્ટિક એક્સ-રે (RVG/OPG), ક્લિનિકલ ફોટોગ્રાફી અને મારા મેડિકલ રેકોર્ડ (MRD) ના સુરક્ષિત ડિજિટલ સંગ્રહ માટે સંમતિ આપું છું. ઉપર આપેલી તમામ માહિતી સાચી છે.",
+        sig: "દર્દી / વાલીની સહી (અહીં સહી કરો) *",
+        btn: "નોંધણી સેવ કરો અને ચાર્ટ ખોલો"
+      }
+    };
+
+    function setRegLang(lang) {
+      regLang = lang;
+      ["en", "hi", "gu"].forEach(function(l) {
+        var b = document.getElementById("reg-lang-" + l);
+        if (b) {
+          b.className = (l === lang)
+            ? "px-2 py-0.5 rounded text-xs font-bold bg-sapphire text-white cursor-pointer"
+            : "px-2 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer";
+        }
+      });
+      var d = REG_I18N[lang] || REG_I18N.en;
+      document.getElementById("reg-modal-title").textContent = d.title;
+      document.getElementById("reg-modal-sub").textContent = d.sub;
+      document.getElementById("lbl-reg-name").textContent = d.name;
+      document.getElementById("lbl-reg-age").textContent = d.age;
+      document.getElementById("lbl-reg-gender").textContent = d.gender;
+      document.getElementById("lbl-reg-phone").textContent = d.phone;
+      document.getElementById("lbl-reg-asa").textContent = d.asa;
+      document.getElementById("lbl-reg-vuln").textContent = d.vuln;
+      document.getElementById("lbl-reg-mlc").textContent = d.mlc;
+      document.getElementById("lbl-reg-allergy").textContent = d.allergy;
+      document.getElementById("lbl-reg-emerg").textContent = d.emerg;
+      document.getElementById("lbl-reg-consent").textContent = d.consent;
+      document.getElementById("lbl-reg-sig").textContent = d.sig;
+      document.getElementById("save-patient-btn").textContent = d.btn;
+    }
+
+    var estimateItems = [
+      { proc: "Consultation & Digital RVG X-Ray", tooth: "36", qty: 1, fee: 500 },
+      { proc: "Single-Sitting Root Canal Treatment (RCT)", tooth: "36", qty: 1, fee: 4500 },
+      { proc: "Full-Coverage Zirconia Crown", tooth: "36", qty: 1, fee: 7000 }
+    ];
+
+    var EST_I18N = {
+      en: {
+        heading: "Form MRD-02A: Dental Treatment Estimate & Financial Counseling",
+        thProc: "Treatment / Procedure",
+        thTooth: "Tooth FDI",
+        thQty: "Qty",
+        thFee: "Unit Fee (₹)",
+        thAmt: "Total (₹)",
+        dur: "Estimated Treatment Duration / Visits",
+        notes: "Payment Schedule & Clinical Notes",
+        sub: "Subtotal:",
+        disc: "Discount (₹):",
+        grand: "Net Estimated Cost:",
+        sig: "Patient / Guardian Signature Approving Estimate *",
+        decl: "Financial Counseling Declaration (NABH PRE.4): The proposed dental treatment plan, number of visits, and itemized estimated charges shown above have been explained to me in English prior to starting treatment. I understand that final charges may vary slightly if additional clinical procedures are required during treatment."
+      },
+      hi: {
+        heading: "फॉर्म MRD-02A: दंत उपचार अनुमान और वित्तीय परामर्श (Treatment Estimate)",
+        thProc: "उपचार / प्रक्रिया (Procedure)",
+        thTooth: "दांत नं. (FDI)",
+        thQty: "मात्रा",
+        thFee: "शुल्क (₹)",
+        thAmt: "कुल राशि (₹)",
+        dur: "अनुमानित उपचार अवधि / विज़िट",
+        notes: "भुगतान शर्तें और विशेष निर्देश",
+        sub: "उप-योग (Subtotal):",
+        disc: "छूट / डिस्काउंट (₹):",
+        grand: "कुल अनुमानित खर्च (Net Total):",
+        sig: "अनुमान स्वीकृति हेतु रोगी / अभिभावक के हस्ताक्षर *",
+        decl: "वित्तीय परामर्श घोषणा (NABH PRE.4): प्रस्तावित दंत उपचार योजना, अनुमानित समय और ऊपर दर्शाए गए विस्तृत खर्च के बारे में मुझे हिन्दी भाषा में उपचार शुरू होने से पहले पूरी तरह समझा दिया गया है और मैं इससे सहमत हूँ।"
+      },
+      gu: {
+        heading: "ફોર્મ MRD-02A: દંત સારવાર અંદાજપત્ર અને નાણાકીય પરામર્શ (Treatment Estimate)",
+        thProc: "સારવાર / પ્રક્રિયા (Procedure)",
+        thTooth: "દાંત નં. (FDI)",
+        thQty: "સંખ્યા",
+        thFee: "ફી (₹)",
+        thAmt: "કુલ રકમ (₹)",
+        dur: "અંદાજિત સારવાર સમય / મુલાકાત",
+        notes: "ચુકવણીની શરતો અને નોંધ",
+        sub: "પેટા સરવાળો (Subtotal):",
+        disc: "વળતર / ડિસ્કાઉન્ટ (₹):",
+        grand: "કુલ અંદાજિત ખર્ચ (Net Total):",
+        sig: "અંદાજપત્રની મંજૂરી માટે દર્દી / વાલીની સહી *",
+        decl: "નાણાકીય પરામર્શ જાહેરાત (NABH PRE.4): સૂચિત દંત સારવાર યોજના, અંદાજિત મુલાકાતો અને ઉપર દર્શાવેલ વિગતવાર અંદાજિત ખર્ચ વિશે મને સારવાર શરૂ કરતા પહેલા ગુજરાતી ભાષામાં સંપૂર્ણ સમજાવવામાં આવ્યું છે અને હું આ અંદાજ સાથે સંમત છું."
+      }
+    };
+
+    function setEstimateLang(lang) {
+      estLang = lang;
+      ["en", "hi", "gu"].forEach(function(l) {
+        var b = document.getElementById("est-lang-" + l);
+        if (b) {
+          b.className = (l === lang)
+            ? "px-2.5 py-1 rounded text-xs font-bold bg-sapphire text-white cursor-pointer"
+            : "px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer";
+        }
+      });
+      var d = EST_I18N[lang] || EST_I18N.en;
+      document.getElementById("est-heading").textContent = d.heading;
+      document.getElementById("th-est-proc").textContent = d.thProc;
+      document.getElementById("th-est-tooth").textContent = d.thTooth;
+      document.getElementById("th-est-qty").textContent = d.thQty;
+      document.getElementById("th-est-fee").textContent = d.thFee;
+      document.getElementById("th-est-amt").textContent = d.thAmt;
+      document.getElementById("lbl-est-duration").textContent = d.dur;
+      document.getElementById("lbl-est-notes").textContent = d.notes;
+      document.getElementById("lbl-est-sub").textContent = d.sub;
+      document.getElementById("lbl-est-disc").textContent = d.disc;
+      document.getElementById("lbl-est-grand").textContent = d.grand;
+      document.getElementById("lbl-est-sig").textContent = d.sig;
+      document.getElementById("est-declaration-box").textContent = d.decl;
+    }
+
+    function renderEstimateTable() {
+      var tbody = document.getElementById("est-table-body");
+      if (!tbody) return;
+      tbody.innerHTML = estimateItems.map(function(item, idx) {
+        var rowTotal = (Number(item.qty) || 0) * (Number(item.fee) || 0);
+        return `
+          <tr>
+            <td class="p-2 font-bold text-slate-500">${idx + 1}</td>
+            <td class="p-2"><input type="text" value="${item.proc.replace(/"/g, '&quot;')}" oninput="updateEstRow(${idx}, 'proc', this.value)" class="w-full p-1.5 border rounded text-xs" /></td>
+            <td class="p-2 w-24"><input type="text" value="${item.tooth}" oninput="updateEstRow(${idx}, 'tooth', this.value)" class="w-full p-1.5 border rounded text-xs" /></td>
+            <td class="p-2"><input type="number" min="1" value="${item.qty}" oninput="updateEstRow(${idx}, 'qty', this.value)" class="w-full p-1.5 border rounded text-xs" /></td>
+            <td class="p-2"><input type="number" min="0" value="${item.fee}" oninput="updateEstRow(${idx}, 'fee', this.value)" class="w-full p-1.5 border rounded text-xs" /></td>
+            <td class="p-2 text-right font-bold text-sapphire" id="est-row-tot-${idx}">₹ ${rowTotal.toLocaleString('en-IN')}</td>
+            <td class="p-2 text-center"><button type="button" onclick="removeEstimateRow(${idx})" class="text-red-600 font-bold hover:underline cursor-pointer">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+      recalcEstimate();
+    }
+
+    function updateEstRow(idx, field, val) {
+      if (field === "qty" || field === "fee") {
+        estimateItems[idx][field] = Number(val) || 0;
+        var rowTot = estimateItems[idx].qty * estimateItems[idx].fee;
+        var cell = document.getElementById("est-row-tot-" + idx);
+        if (cell) cell.textContent = "₹ " + rowTot.toLocaleString("en-IN");
+        recalcEstimate();
+      } else {
+        estimateItems[idx][field] = val;
+      }
+    }
+
+    function addEstimateItemFromPreset() {
+      var raw = document.getElementById("est-preset").value.split("|");
+      var tooth = document.getElementById("est-preset-tooth").value.trim() || "-";
+      estimateItems.push({ proc: raw[0], tooth: tooth, qty: 1, fee: Number(raw[1]) || 0 });
+      document.getElementById("est-preset-tooth").value = "";
+      renderEstimateTable();
+    }
+
+    function removeEstimateRow(idx) {
+      estimateItems.splice(idx, 1);
+      renderEstimateTable();
+    }
+
+    function recalcEstimate() {
+      var sub = estimateItems.reduce(function(acc, it) { return acc + ((Number(it.qty) || 0) * (Number(it.fee) || 0)); }, 0);
+      var disc = Number(document.getElementById("est-discount").value) || 0;
+      var grand = Math.max(0, sub - disc);
+      document.getElementById("est-subtotal").textContent = sub.toLocaleString("en-IN");
+      document.getElementById("est-grandtotal").textContent = grand.toLocaleString("en-IN");
+      return { sub: sub, disc: disc, grand: grand };
+    }
+
+    var CONSENT_I18N = {
+      en: {
+        heading: "Form MRD-05: NABH Procedure-Specific Informed Consent (Triple-Signature)",
+        lblProc: "Select Dental Procedure",
+        lblCost: "Tooth No. (FDI) & Estimated Cost",
+        lblSig: "1. Patient / Legal Guardian Signature *",
+        lblWit: "2. Independent Witness Name *",
+        lblDoc: "3. Doctor Explaining Consent",
+        authPrefix: "I hereby authorize",
+        atClinic: "at",
+        toPerform: "to perform",
+        hNature: "1. Nature & Purpose:",
+        hRisks: "2. Potential Risks & Complications:",
+        hAlt: "3. Alternative Treatment Options:",
+        hDecl: "4. Patient Declaration:",
+        declBody: "The diagnosis, nature of the procedure, expected outcomes, possible risks, alternative treatments, and estimated costs have been explained to me in English. All my questions have been answered, and I voluntarily give my informed consent.",
+        procs: {
+          "Root Canal Treatment (RCT)": {
+            title: "Root Canal Treatment (RCT)",
+            nature: "Removal of infected/inflamed pulp tissue, biomechanical cleaning and shaping of root canals, and three-dimensional obturation.",
+            risks: "Post-operative pain/swelling, instrument separation inside curved/calcified canals, root perforation/fracture, missed accessory canals, or need for retreatment/apicoectomy and full-coverage crown.",
+            alternatives: "Tooth extraction followed by dental implant, fixed bridge, or removable prosthesis."
+          },
+          "Surgical Tooth Extraction / Impaction": {
+            title: "Surgical Tooth Extraction / Impaction",
+            nature: "Removal of a non-restorable, fractured, or impacted tooth under local anesthesia, which may involve gum flap reflection, bone removal, and suturing.",
+            risks: "Post-operative pain, facial swelling, bruising, restricted mouth opening (trismus), dry socket, adjacent tooth injury, maxillary sinus communication (upper posterior teeth), or temporary/permanent numbness of lip/tongue/chin.",
+            alternatives: "Root canal therapy, periodontal treatment, or observation (with risk of infection progression)."
+          },
+          "Dental Implant Placement": {
+            title: "Dental Implant Placement",
+            nature: "Surgical placement of a biocompatible titanium/zirconia root-form fixture into the jawbone, with or without bone grafting/sinus lift.",
+            risks: "Failure of bone integration, peri-implantitis, post-surgical bleeding/swelling, sinus perforation, nerve injury causing altered sensation, or prosthetic screw loosening.",
+            alternatives: "Fixed tooth-supported bridge, removable partial/complete denture, or no replacement."
+          },
+          "Local Anesthesia / Nerve Block": {
+            title: "Local Anesthesia / Nerve Block",
+            nature: "Administration of local anesthetic solution via infiltration or regional nerve block to eliminate pain during dental treatment.",
+            risks: "Temporary numbness of lip/tongue/cheek (risk of accidental lip biting), bruising, transient palpitations, trismus, or rare allergic/vasovagal reaction.",
+            alternatives: "Treatment without local anesthesia or referral for general anesthesia."
+          },
+          "Periodontal Flap Surgery": {
+            title: "Periodontal Flap Surgery",
+            nature: "Surgical reflection of gum tissue to remove deep subgingival calculus/infected tissue, contour bone, and place sutures.",
+            risks: "Post-operative tooth sensitivity to hot/cold, gum recession (longer-looking teeth), transient tooth mobility, bleeding, or swelling.",
+            alternatives: "Non-surgical deep scaling and root planing with regular maintenance."
+          },
+          "Fixed Crown / Bridge Prosthesis": {
+            title: "Fixed Crown / Bridge Prosthesis",
+            nature: "Tooth preparation/reduction, digital scan/impression, and cementation of a laboratory-fabricated fixed crown or bridge.",
+            risks: "Post-preparation sensitivity, possible need for root canal treatment on vital teeth, ceramic chipping, or decementation.",
+            alternatives: "Direct composite restoration, dental implant, or removable partial denture."
+          },
+          "Orthodontic / Clear Aligner Therapy": {
+            title: "Orthodontic / Clear Aligner Therapy",
+            nature: "Controlled alignment of teeth using fixed braces or removable clear aligners over an estimated treatment period.",
+            risks: "Root shortening (resorption), white spots/decay if oral hygiene is not maintained, gum inflammation, or relapse if retainers are not worn.",
+            alternatives: "No orthodontic treatment, cosmetic veneers/crowns, or selective extractions."
+          }
+        }
+      },
+      hi: {
+        heading: "फॉर्म MRD-05: प्रक्रिया-विशिष्ट सूचित सहमति पत्र (Informed Consent — हिन्दी)",
+        lblProc: "दंत प्रक्रिया चुनें (Procedure)",
+        lblCost: "दांत नं. (FDI) और अनुमानित खर्च",
+        lblSig: "1. रोगी / कानूनी अभिभावक के हस्ताक्षर *",
+        lblWit: "2. स्वतंत्र गवाह का नाम (Witness) *",
+        lblDoc: "3. समझाने वाले डॉक्टर का नाम",
+        authPrefix: "मैं एतद्द्वारा",
+        atClinic: "क्लिनिक",
+        toPerform: "में निम्नलिखित उपचार करने की अनुमति देता/देती हूँ:",
+        hNature: "1. उपचार की प्रकृति और उद्देश्य:",
+        hRisks: "2. संभावित जोखिम और जटिलताएं (Risks):",
+        hAlt: "3. वैकल्पिक उपचार विकल्प (Alternatives):",
+        hDecl: "4. रोगी की घोषणा (Declaration):",
+        declBody: "उपचार की आवश्यकता, प्रक्रिया, संभावित जोखिम, वैकल्पिक विकल्प और अनुमानित खर्च मुझे हिन्दी भाषा में स्पष्ट रूप से समझा दिए गए हैं। मेरे सभी प्रश्नों का संतोषजनक उत्तर दिया गया है और मैं अपनी स्वेच्छा से इस उपचार की सहमति देता/देती हूँ।",
+        procs: {
+          "Root Canal Treatment (RCT)": {
+            title: "रूट कैनाल उपचार (Root Canal Treatment - RCT)",
+            nature: "दांत की संक्रमित नस (पल्प) को निकालना, जड़ों की सफाई और आकार देना, तथा विशेष सामग्री से जड़ों को सील करना।",
+            risks: "उपचार के बाद हल्का दर्द या सूजन, टेढ़ी या संकरी जड़ों में बारीक उपकरण का टूटना, जड़ में छेद या फ्रैक्चर, अतिरिक्त कैनाल छूट जाना, या भविष्य में पुनः उपचार और कैप (Crown) लगाने की आवश्यकता।",
+            alternatives: "दांत निकलवाना (Extraction) और उसके स्थान पर इम्प्लांट, फिक्स्ड ब्रिज या नकली दांत लगवाना।"
+          },
+          "Surgical Tooth Extraction / Impaction": {
+            title: "सर्जिकल दांत निकालना / अक्ल दाढ़ की सर्जरी (Extraction / Impaction)",
+            nature: "लोकल एनेस्थीसिया देकर खराब, टूटे हुए या हड्डी में फंसे दांत (अक्ल दाढ़) को निकालना, जिसमें मसूड़े खोलना, हड्डी को थोड़ा घिसना और टांके लगाना शामिल हो सकता है।",
+            risks: "ऑपरेशन के बाद दर्द, चेहरे पर सूजन, मुंह खुलने में अस्थायी कठिनाई, ड्राई सॉकेट (Dry Socket), पास के दांत को क्षति, ऊपरी दांतों में साइनस से संपर्क, या होंठ/जीभ/ठोड़ी में अस्थायी या स्थायी सुन्नपन।",
+            alternatives: "रूट कैनाल उपचार, मसूड़ों का इलाज, या बिना उपचार के निगरानी (जिसमें संक्रमण बढ़ने का जोखिम रहता है)।"
+          },
+          "Dental Implant Placement": {
+            title: "डेंटल इम्प्लांट प्रत्यारोपण (Dental Implant Placement)",
+            nature: "जबड़े की हड्डी में टाइटेनियम/ज़िरकोनिया इम्प्लांट फिक्सचर लगाना, तथा आवश्यकतानुसार बोन ग्राफ्ट या साइनस लिफ्ट करना।",
+            risks: "हड्डी के साथ इम्प्लांट न जुड़ना, मसूड़ों में संक्रमण (Peri-implantitis), सर्जरी के बाद रक्तस्राव या सूजन, साइनस में प्रवेश, नस पर दबाव से संवेदना में बदलाव, या स्क्रू ढीला होना।",
+            alternatives: "फिक्स्ड ब्रिज, निकलने वाला डेंचर, या दांत न लगवाना।"
+          },
+          "Local Anesthesia / Nerve Block": {
+            title: "लोकल एनेस्थीसिया / नर्व ब्लॉक (सुन्न करने का इंजेक्शन)",
+            nature: "दंत उपचार के दौरान दर्द को रोकने के लिए मसूड़ों या नस के पास सुन्न करने की दवा देना।",
+            risks: "होंठ, जीभ या गाल में कुछ घंटों तक सुन्नपन (गलती से होंठ कटने का जोखिम), नील पड़ना, अस्थायी घबराहट/धड़कन बढ़ना, या दुर्लभ एलर्जी प्रतिक्रिया।",
+            alternatives: "बिना लोकल एनेस्थीसिया के उपचार या जनरल एनेस्थीसिया हेतु अस्पताल रेफरल।"
+          },
+          "Periodontal Flap Surgery": {
+            title: "मसूड़ों की फ्लैप सर्जरी (Periodontal Flap Surgery)",
+            nature: "मसूड़ों को खोलकर दांतों की जड़ों के नीचे जमी गहरी गंदगी और संक्रमण को साफ करना, हड्डी को समतल करना और टांके लगाना।",
+            risks: "ठंडा-गरम लगना (Sensitivity), मसूड़ों का थोड़ा नीचे खिसकना (दांत लंबे दिखना), अस्थायी रूप से दांत हिलना, रक्तस्राव या सूजन।",
+            alternatives: "बिना सर्जरी के डीप स्केलिंग और रूट प्लानिंग तथा नियमित देखभाल।"
+          },
+          "Fixed Crown / Bridge Prosthesis": {
+            title: "फिक्स्ड क्राउन / ब्रिज (दांत पर कैप या ब्रिज लगाना)",
+            nature: "दांत को आकार देना, डिजिटल स्कैन या नाप लेना, और लैब में बने क्राउन या ब्रिज को सीमेंट से स्थायी रूप से लगाना।",
+            risks: "दांत घिसने के बाद ठंडा-गरम लगना, जीवित दांत में भविष्य में रूट कैनाल की आवश्यकता, सिरेमिक टूटना, या कैप का ढीला होना।",
+            alternatives: "कम्पोजिट फिलिंग, डेंटल इम्प्लांट, या निकलने वाला आंशिक डेंचर।"
+          },
+          "Orthodontic / Clear Aligner Therapy": {
+            title: "ऑर्थोडॉन्टिक ब्रेसेस / क्लियर एलाइनर उपचार",
+            nature: "निर्धारित समय अवधि में फिक्स्ड ब्रेसेस या पारदर्शी एलाइनर द्वारा टेढ़े-मेढ़े दांतों को सही स्थान पर लाना।",
+            risks: "दांतों की जड़ों का थोड़ा छोटा होना, सफाई न रखने पर सफेद दाग या सड़न, मसूड़ों में सूजन, या रिटेनर न पहनने पर दांतों का पुनः टेढ़ा होना।",
+            alternatives: "बिना ब्रेसेस के रहना, कॉस्मेटिक विनियर/क्राउन, या चुनिंदा दांत निकलवाना।"
+          }
+        }
+      },
+      gu: {
+        heading: "ફોર્મ MRD-05: પ્રક્રિયા-વિશિષ્ટ જાણકાર સંમતિ પત્ર (Informed Consent — ગુજરાતી)",
+        lblProc: "દંત પ્રક્રિયા પસંદ કરો (Procedure)",
+        lblCost: "દાંત નં. (FDI) અને અંદાજિત ખર્ચ",
+        lblSig: "1. દર્દી / કાયદેસર વાલીની સહી *",
+        lblWit: "2. સ્વતંત્ર સાક્ષીનું નામ (Witness) *",
+        lblDoc: "3. સમજાવનાર ડૉક્ટરનું નામ",
+        authPrefix: "હું આથી",
+        atClinic: "ક્લિનિક ખાતે",
+        toPerform: "નીચે મુજબની સારવાર કરવાની સંમતિ આપું છું:",
+        hNature: "1. સારવારની પ્રકૃતિ અને હેતુ:",
+        hRisks: "2. સંભવિત જોખમો અને જટિલતાઓ (Risks):",
+        hAlt: "3. વૈકલ્પિક સારવાર વિકલ્પો (Alternatives):",
+        hDecl: "4. દર્દીની જાહેરાત (Declaration):",
+        declBody: "નિદાન, સારવારની પ્રક્રિયા, સંભવિત જોખમો, વૈકલ્પિક વિકલ્પો અને અંદાજિત ખર્ચ વિશે મને ગુજરાતી ભાષામાં સંપૂર્ણ સમજાવવામાં આવ્યું છે. મારા તમામ પ્રશ્નોના સંતોષકારક જવાબ આપવામાં આવ્યા છે અને હું મારી સ્વૈચ્છિક સંમતિ આપું છું.",
+        procs: {
+          "Root Canal Treatment (RCT)": {
+            title: "રૂટ કેનાલ સારવાર (Root Canal Treatment - RCT)",
+            nature: "દાંતની ચેપગ્રસ્ત નસ (પલ્પ) દૂર કરવી, મૂળની સફાઈ અને આકાર આપવો, તથા ખાસ સામગ્રી વડે મૂળને સીલ કરવા.",
+            risks: "સારવાર પછી હળવો દુખાવો કે સોજો, વાંકા કે સાંકડા મૂળમાં બારીક સાધન તૂટવું, મૂળમાં છિદ્ર કે ફ્રેક્ચર, વધારાની કેનાલ રહી જવી, અથવા ભવિષ્યમાં ફરી સારવાર અને કેપ (Crown) લગાવવાની જરૂરિયાત.",
+            alternatives: "દાંત કઢાવવો (Extraction) અને તેની જગ્યાએ ઇમ્પ્લાન્ટ, ફિક્સ્ડ બ્રિજ અથવા ચોકઠું લગાવવું."
+          },
+          "Surgical Tooth Extraction / Impaction": {
+            title: "સર્જિકલ દાંત કઢાવવો / ડહાપણની દાઢની સર્જરી (Extraction / Impaction)",
+            nature: "લોકલ એનેસ્થેસિયા આપીને ખરાબ, તૂટેલા કે હાડકામાં ફસાયેલા દાંત (ડહાપણની દાઢ) ને દૂર કરવો, જેમાં પેઢા ખોલવા, હાડકું થોડું ઘસવું અને ટાંકા લેવા સામેલ હોઈ શકે છે.",
+            risks: "ઓપરેશન પછી દુખાવો, ચહેરા પર સોજો, મોં ખોલવામાં અસ્થાયી તકલીફ, ડ્રાય સોકેટ, બાજુના દાંતને ઈજા, ઉપરના દાંતમાં સાયનસ સાથે સંપર્ક, અથવા હોઠ/જીભ/હડપચીમાં અસ્થાયી કે કાયમી બહેરાશ (સુન્નપણું).",
+            alternatives: "રૂટ કેનાલ સારવાર, પેઢાની સારવાર, અથવા સારવાર વિના દેખરેખ (જેમાં ચેપ વધવાનું જોખમ રહે છે)."
+          },
+          "Dental Implant Placement": {
+            title: "ડેન્ટલ ઇમ્પ્લાન્ટ પ્રત્યારોપણ (Dental Implant Placement)",
+            nature: "જડબાના હાડકામાં ટાઇટેનિયમ/ઝિર્કોનિયા ઇમ્પ્લાન્ટ મૂકવું, અને જરૂર મુજબ બોન ગ્રાફ્ટ અથવા સાયનસ લિફ્ટ કરવું.",
+            risks: "હાડકા સાથે ઇમ્પ્લાન્ટ ન જોડાવું, પેઢામાં ચેપ (Peri-implantitis), સર્જરી પછી રક્તસ્રાવ કે સોજો, સાયનસમાં પ્રવેશ, નસ પર દબાણથી સંવેદનામાં ફેરફાર, અથવા સ્ક્રૂ ઢીલો થવો.",
+            alternatives: "ફિક્સ્ડ બ્રિજ, કાઢી શકાય તેવું ચોકઠું, અથવા દાંત ન લગાવવો."
+          },
+          "Local Anesthesia / Nerve Block": {
+            title: "લોકલ એનેસ્થેસિયા / નર્વ બ્લોક (સુન્ન કરવાનું ઇન્જેક્શન)",
+            nature: "દાંતની સારવાર દરમિયાન દુખાવો અટકાવવા માટે પેઢા કે નસ પાસે સુન્ન કરવાની દવા આપવી.",
+            risks: "હોઠ, જીભ કે ગાલમાં થોડા કલાકો સુધી બહેરાશ (ભૂલથી હોઠ કરડાઈ જવાનું જોખમ), ઉઝરડા, અસ્થાયી ગભરાટ/ધબકારા વધવા, અથવા દુર્લભ એલર્જી પ્રતિક્રિયા.",
+            alternatives: "લોકલ એનેસ્થેસિયા વિના સારવાર અથવા જનરલ એનેસ્થેસિયા માટે હોસ્પિટલ રિફરલ."
+          },
+          "Periodontal Flap Surgery": {
+            title: "પેઢાની ફ્લેપ સર્જરી (Periodontal Flap Surgery)",
+            nature: "પેઢાને ખોલીને દાંતના મૂળ નીચે જામેલી ઊંડી છારી અને ચેપ સાફ કરવો, હાડકાને સમતલ કરવું અને ટાંકા લેવા.",
+            risks: "ઠંડું-ગરમ લાગવું (Sensitivity), પેઢા થોડા નીચે ઉતરવા (દાંત લાંબા દેખાવા), અસ્થાયી રીતે દાંત હલવા, રક્તસ્રાવ કે સોજો.",
+            alternatives: "સર્જરી વિના ડીપ સ્કેલિંગ અને રૂટ પ્લાનિંગ તથા નિયમિત સારસંભાળ."
+          },
+          "Fixed Crown / Bridge Prosthesis": {
+            title: "ફિક્સ્ડ ક્રાઉન / બ્રિજ (દાંત પર કેપ કે બ્રિજ લગાવવો)",
+            nature: "દાંતને આકાર આપવો, ડિજિટલ સ્કેન કે માપ લેવું, અને લેબમાં બનેલ ક્રાઉન કે બ્રિજને સિમેન્ટથી કાયમી લગાવવો.",
+            risks: "દાંત ઘસ્યા પછી ઠંડું-ગરમ લાગવું, જીવંત દાંતમાં ભવિષ્યમાં રૂટ કેનાલની જરૂરિયાત, સિરામિક તૂટવું, અથવા કેપ ઢીલી થવી.",
+            alternatives: "કમ્પોઝિટ ફિલિંગ, ડેન્ટલ ઇમ્પ્લાન્ટ, અથવા કાઢી શકાય તેવું આંશિક ચોકઠું."
+          },
+          "Orthodontic / Clear Aligner Therapy": {
+            title: "ઓર્થોડોન્ટિક બ્રેસીસ / ક્લિયર અલાઇનર સારવાર",
+            nature: "નક્કી કરેલ સમયગાળા દરમિયાન ફિક્સ્ડ બ્રેસીસ અથવા પારદર્શક અલાઇનર વડે વાંકાચૂકા દાંતને યોગ્ય સ્થાને લાવવા.",
+            risks: "દાંતના મૂળ થોડા ટૂંકા થવા, સફાઈ ન રાખવાથી સફેદ ડાઘ કે સડો થવો, પેઢામાં સોજો, અથવા રિટેનર ન પહેરવાથી દાંત ફરી વાંકા થવા.",
+            alternatives: "બ્રેસીસ વિના રહેવું, કોસ્મેટિક વિનિયર/ક્રાઉન, અથવા પસંદગીના દાંત કઢાવવા."
+          }
+        }
+      }
+    };
+
+    function setConsentLang(lang) {
+      conLang = lang;
+      ["en", "hi", "gu"].forEach(function(l) {
+        var b = document.getElementById("con-lang-" + l);
+        if (b) {
+          b.className = (l === lang)
+            ? "px-2.5 py-1 rounded text-xs font-bold bg-sapphire text-white cursor-pointer"
+            : "px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:bg-white cursor-pointer";
+        }
+      });
+      var d = CONSENT_I18N[lang] || CONSENT_I18N.en;
+      document.getElementById("consent-form-heading").textContent = d.heading;
+      document.getElementById("lbl-con-proc").textContent = d.lblProc;
+      document.getElementById("lbl-con-cost").textContent = d.lblCost;
+      document.getElementById("lbl-con-sig").textContent = d.lblSig;
+      document.getElementById("lbl-con-wit").textContent = d.lblWit;
+      document.getElementById("lbl-con-doc").textContent = d.lblDoc;
+      updateConsentText();
+    }
+
+    function updateConsentText() {
+      var procKey = document.getElementById("consent-procedure").value;
+      var d = CONSENT_I18N[conLang] || CONSENT_I18N.en;
+      var tpl = d.procs[procKey] || d.procs["Root Canal Treatment (RCT)"];
+      var p = getClinicProfile();
+
+      document.getElementById("consent-legal-text").innerHTML =
+        "<p class='mb-2 font-semibold text-sapphire'>" + d.authPrefix + " <strong>" + p.doctor + " (" + p.regno + ")</strong> — <strong>" + p.clinic + "</strong> " + d.atClinic + " " + d.toPerform + " <strong>" + tpl.title + "</strong>.</p>" +
+        "<p class='mb-1.5'><strong>" + d.hNature + "</strong> " + tpl.nature + "</p>" +
+        "<p class='mb-1.5'><strong>" + d.hRisks + "</strong> " + tpl.risks + "</p>" +
+        "<p class='mb-1.5'><strong>" + d.hAlt + "</strong> " + tpl.alternatives + "</p>" +
+        "<p class='pt-1.5 border-t border-slate-200'><strong>" + d.hDecl + "</strong> " + d.declBody + "</p>";
+    }
+
+    var RX_TEMPLATES = {
+      antibiotic: {
+        en: "• Tab. AMOXICILLIN 500mg — Oral — 1 Morning - 0 Afternoon - 1 Night (After meals) x 5 days",
+        hi: "• टेबलेट एमोक्सिसिलिन (AMOXICILLIN 500mg) — 1 गोली सुबह - 0 दोपहर - 1 गोली रात (खाना खाने के बाद) x 5 दिन",
+        gu: "• ગોળી એમોક્સિસિલિન (AMOXICILLIN 500mg) — ૧ ગોળી સવારે - ૦ બપોરે - ૧ ગોળી રાત્રે (જમ્યા પછી) x ૫ દિવસ"
+      },
+      analgesic: {
+        en: "• Tab. ACECLOFENAC 100mg + PARACETAMOL 325mg — Oral — 1 Morning - 0 Afternoon - 1 Night (After meals, SOS for pain) x 3 days",
+        hi: "• टेबलेट एसेक्लोफेनाक + पैरासिटामोल (दर्द व सूजन हेतु) — 1 गोली सुबह - 0 दोपहर - 1 गोली रात (खाना खाने के बाद) x 3 दिन",
+        gu: "• ગોળી એસેક્લોફેનાક + પેરાસીટામોલ (દુખાવા અને સોજા માટે) — ૧ ગોળી સવારે - ૦ બપોરે - ૧ ગોળી રાત્રે (જમ્યા પછી) x ૩ દિવસ"
+      },
+      antacid: {
+        en: "• Cap. PANTOPRAZOLE 40mg — Oral — 1 Capsule Morning (30 mins before breakfast) x 5 days",
+        hi: "• कैप्सूल पैंटोप्राज़ोल (PANTOPRAZOLE 40mg) — 1 कैप्सूल सुबह खाली पेट (नाश्ते से 30 मिनट पहले) x 5 दिन",
+        gu: "• કેપ્સ્યુલ પેન્ટોપ્રાઝોલ (PANTOPRAZOLE 40mg) — ૧ કેપ્સ્યુલ સવારે ખાલી પેટે (નાસ્તાના ૩૦ મિનિટ પહેલા) x ૫ દિવસ"
+      },
+      mouthwash: {
+        en: "• CHLORHEXIDINE 0.2% Mouthwash — Rinse with 10ml undiluted for 30 seconds twice daily (30 mins after brushing) x 7 days",
+        hi: "• क्लोरहेक्सिडिन (CHLORHEXIDINE 0.2%) माउथवॉश — 10ml दवा से सुबह-रात 30 सेकंड कुल्ला करें (ब्रश करने के 30 मिनट बाद) x 7 दिन",
+        gu: "• ક્લોરહેક્સિડિન (CHLORHEXIDINE 0.2%) માઉથવોશ — ૧૦ મિલી પ્રવાહી વડે સવારે-રાત્રે ૩૦ સેકન્ડ કોગળા કરવા (બ્રશ કર્યાના ૩૦ મિનિટ પછી) x ૭ દિવસ"
+      },
+      post_ext: {
+        en: "Post-Extraction Care: Bite firmly on cotton gauze for 45 mins. Do not spit, rinse, or use straw for 24 hrs. Eat soft/cold food. Start warm saline rinses after 24 hrs.",
+        hi: "दांत निकालने के बाद निर्देश: 45 मिनट तक रुई दबाकर रखें। 24 घंटे तक थूकें नहीं, कुल्ला न करें और गर्म/तीखा भोजन न लें। 24 घंटे बाद गुनगुने नमक के पानी से कुल्ला करें।",
+        gu: "દાંત કઢાવ્યા પછીની સૂચનાઓ: ૪૫ મિનિટ સુધી રૂ દબાવી રાખવું. ૨૪ કલાક સુધી થૂંકવું નહીં, કોગળા કરવા નહીં અને ગરમ/તીખો ખોરાક લેવો નહીં. ૨૪ કલાક પછી નવશેકા મીઠાના પાણીથી કોગળા કરવા."
+      },
+      post_rct: {
+        en: "Post-RCT Care: Avoid chewing hard food on the treated tooth until final crown placement. Mild sensitivity for 2–3 days is normal. Report immediately if swelling occurs.",
+        hi: "रूट कैनाल के बाद निर्देश: जब तक स्थायी कैप (Crown) न लग जाए, इस तरफ से कठोर भोजन न चबाएं। 2-3 दिन हल्का दर्द सामान्य है। सूजन आने पर तुरंत संपर्क करें।",
+        gu: "રૂટ કેનાલ પછીની સૂચનાઓ: જ્યાં સુધી કાયમી કેપ (Crown) ન લાગે ત્યાં સુધી આ બાજુથી કઠણ ખોરાક ચાવવો નહીં. ૨-૩ દિવસ હળવો દુખાવો સામાન્ય છે. સોજો આવે તો તરત જ સંપર્ક કરવો."
+      }
+    };
+
+    function setRxLang(lang) {
+      rxLang = lang;
+      ["en", "hi", "gu"].forEach(function(l) {
+        var b = document.getElementById("rx-lang-" + l);
+        if (b) {
+          b.className = (l === lang)
+            ? "px-2.5 py-0.5 rounded text-xs font-bold bg-sapphire text-white cursor-pointer"
+            : "px-2.5 py-0.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer";
+        }
+      });
+    }
+
+    function insertTrilingualRxItem(key) {
+      var box = document.getElementById("soap-rx");
+      var line = (RX_TEMPLATES[key] && RX_TEMPLATES[key][rxLang]) ? RX_TEMPLATES[key][rxLang] : "";
+      if (!line) return;
+      box.value = box.value.trim() ? (box.value.trim() + "\n" + line) : line;
+    }
+
+    // Subsequent Visit Quick Sitting Templates
+    var SUBSEQUENT_TEMPLATES = {
+      rct_bmp: "Rubber dam isolation placed. Temporary restoration removed. Working length confirmed with electronic apex locator & digital RVG. Biomechanical preparation (BMP) completed using rotary NiTi files with 3% NaOCl & saline irrigation. Calcium hydroxide intracanal medicament placed and sealed with Cavit.",
+      rct_obt: "Patient asymptomatic. Canal dried with sterile paper points, master cone fit verified on RVG, and 3D obturation completed using gutta-percha & bioceramic/AH Plus sealer. Core build-up done with composite resin.",
+      crown_prep: "Tooth preparation completed with chamfer/shoulder finish line for full-coverage zirconia crown. Gingival retraction placed, digital intraoral scan / elastomeric impression taken, shade selected, and temporary acrylic crown cemented.",
+      crown_cem: "Temporary crown removed and tooth cleaned. Permanent zirconia crown tried-in; marginal fit, proximal contacts, and occlusion verified. Cemented permanently using dual-cure resin / GIC luting cement.",
+      suture_rem: "Surgical site inspected; satisfactory soft-tissue healing with no signs of infection or inflammation. Sutures removed atraumaticallly and irrigated with normal saline / chlorhexidine."
+    };
+
+    function fillSubsequentTemplate(key) {
+      var box = document.getElementById("sv-treatment");
+      var txt = SUBSEQUENT_TEMPLATES[key] || "";
+      if (!txt) return;
+      box.value = box.value.trim() ? (box.value.trim() + " " + txt) : txt;
+    }
+
+    function goToApplicableConsent() {
+      var tooth = document.getElementById("sv-tooth").value.trim();
+      var ref = document.getElementById("sv-consent-ref").value.trim();
+      if (tooth || ref) {
+        document.getElementById("consent-tooth-cost").value = (tooth ? "Tooth " + tooth + " " : "") + ref;
+      }
+      switchTab("consent");
+    }
+
+    function getClinicProfile() {
+      return {
+        clinic: localStorage.getItem("ehs_clinic_name") || "EXCEL HEALTHCARE SERVICE — DENTAL CLINIC",
+        address: localStorage.getItem("ehs_clinic_addr") || "B-1/502, Neha Appt., Nr. Sola Bridge, Ahmedabad-380061 | Ph: 9879518106",
+        doctor: localStorage.getItem("ehs_doctor_name") || "Authorized Dental Surgeon",
+        regno: localStorage.getItem("ehs_doctor_reg") || "Reg. No. Verified"
+      };
+    }
+
+    function openClinicSettingsModal() {
+      var p = getClinicProfile();
+      document.getElementById("cfg-clinic").value = p.clinic;
+      document.getElementById("cfg-address").value = p.address;
+      document.getElementById("cfg-doctor").value = p.doctor;
+      document.getElementById("cfg-regno").value = p.regno;
+      document.getElementById("clinic-profile-modal").style.display = "flex";
+    }
+
+    function closeClinicSettingsModal() {
+      document.getElementById("clinic-profile-modal").style.display = "none";
+    }
+
+    function saveClinicProfile() {
+      localStorage.setItem("ehs_clinic_name", document.getElementById("cfg-clinic").value.trim() || "EXCEL HEALTHCARE SERVICE — DENTAL CLINIC");
+      localStorage.setItem("ehs_clinic_addr", document.getElementById("cfg-address").value.trim() || "");
+      localStorage.setItem("ehs_doctor_name", document.getElementById("cfg-doctor").value.trim() || "Authorized Dental Surgeon");
+      localStorage.setItem("ehs_doctor_reg", document.getElementById("cfg-regno").value.trim() || "");
+      var docInput = document.getElementById("consent-doctor");
+      if (docInput) docInput.value = getClinicProfile().doctor + " (" + getClinicProfile().regno + ")";
+      updateConsentText();
+      closeClinicSettingsModal();
+      alert("✅ Clinic & Doctor Profile saved for all NABH MRD forms and printouts!");
+    }
+
     function openNewPatientModal() {
       var modal = document.getElementById("new-patient-modal");
       var fb = document.getElementById("modal-feedback");
       if (fb) fb.style.display = "none";
+      setRegLang(regLang);
+      clearCanvasById("reg-sig-canvas");
       if (modal) {
         modal.style.display = "flex";
         setTimeout(function() {
@@ -601,16 +1838,16 @@
     }
 
     function switchTab(tabName) {
-      var tabs = ["scribe", "odontogram", "consent", "registers", "audit"];
+      var tabs = ["assessment", "estimate", "subsequent", "scribe", "odontogram", "consent", "safety", "radiology", "discharge", "registers", "audit"];
       for (var i = 0; i < tabs.length; i++) {
         var t = tabs[i];
         document.getElementById("view-" + t).classList.add("hidden");
         var btn = document.getElementById("tab-" + t);
-        btn.className = "tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer";
+        btn.className = "tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer";
       }
       document.getElementById("view-" + tabName).classList.remove("hidden");
       var activeBtn = document.getElementById("tab-" + tabName);
-      activeBtn.className = "tab-btn flex-1 min-w-[135px] py-2 px-3 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white transition cursor-pointer";
+      activeBtn.className = "tab-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-sapphire text-white transition cursor-pointer";
 
       if (tabName === "audit" && typeof runMRDAudit === "function") runMRDAudit();
       if (tabName === "odontogram" && typeof renderOdontogramGrid === "function") renderOdontogramGrid();
@@ -633,7 +1870,7 @@
       var toothTag = uniqueTeeth.length ? " [Affected FDI Tooth: " + uniqueTeeth.join(", ") + "]" : "";
 
       var sentences = text.match(/[^.?!]+[.?!]*/g) || [text];
-      var complaint = [], findings = [], diagnosis = [], plan = [], rx = [];
+      var complaint = [], findings = [], diagnosis = [], plan = [];
 
       sentences.forEach(function(rawS) {
         var s = rawS.trim();
@@ -647,9 +1884,7 @@
           diagnosis.push(s);
         } else if (low.indexOf("advis") !== -1 || low.indexOf("plan") !== -1 || low.indexOf("rct") !== -1 || low.indexOf("root canal") !== -1 || low.indexOf("extraction") !== -1 || low.indexOf("crown") !== -1 || low.indexOf("scaling") !== -1 || low.indexOf("implant") !== -1) {
           plan.push(s);
-        } else if (low.indexOf("prescri") !== -1 || low.indexOf("amoxicillin") !== -1 || low.indexOf("zerodol") !== -1 || low.indexOf("paracetamol") !== -1 || low.indexOf("mouthwash") !== -1 || low.indexOf("tab") !== -1) {
-          rx.push(s);
-        } else {
+        } else if (low.indexOf("prescri") === -1 && low.indexOf("amoxicillin") === -1 && low.indexOf("zerodol") === -1 && low.indexOf("mouthwash") === -1) {
           findings.push(s);
         }
       });
@@ -659,16 +1894,19 @@
       document.getElementById("soap-diagnosis").value = diagnosis.join(" ") || ("Clinical dental condition" + toothTag);
       document.getElementById("soap-plan").value = plan.join(" ") || "Definitive restorative / endodontic management explained to patient.";
 
-      if (rx.length > 0) {
-        document.getElementById("soap-rx").value = rx.join("\n") + "\n• Warm saline rinses 3 times daily\n• Review after 3 days";
-      } else {
-        document.getElementById("soap-rx").value =
-          "1. Tab. Amoxicillin 500mg — 1-0-1 x 5 days (After meals)\n2. Tab. Aceclofenac 100mg + Paracetamol 325mg — 1-0-1 x 3 days (SOS)\n3. Chlorhexidine 0.2% Mouthwash — 10ml rinse twice daily";
-      }
+      document.getElementById("soap-rx").value = [
+        RX_TEMPLATES.antibiotic[rxLang],
+        RX_TEMPLATES.analgesic[rxLang],
+        RX_TEMPLATES.antacid[rxLang],
+        RX_TEMPLATES.mouthwash[rxLang],
+        RX_TEMPLATES.post_rct[rxLang]
+      ].join("\n");
     }
   </script>
 
-  <!-- SCRIPT 2: SUPABASE AUTH, CLOUD DATABASE, VOICE AI & CLINICAL MODULES -->
+  <!-- ============================================================== -->
+  <!-- SCRIPT 2: SUPABASE AUTH, CLOUD DATABASE, MULTI-PAD & MODULES   -->
+  <!-- ============================================================== -->
   <script>
     const SUPABASE_URL = "https://exeehuianlyfxbyjbhwf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Rh9DkofdUaKXjvG6Vl5UFw_JdIZC3CK";
@@ -676,6 +1914,8 @@
 
     let patients = [];
     let activePatient = null;
+    let activePatientForms = [];
+    let activePatientConsents = [];
     let activeBrush = "Caries";
     let toothMap = {};
     let recognition = null;
@@ -685,10 +1925,22 @@
       const today = new Date().toISOString().split("T")[0];
       const autoDate = document.getElementById("auto-date");
       const bmwDate = document.getElementById("bmw-date");
+      const svDate = document.getElementById("sv-date");
       if (autoDate) autoDate.value = today;
       if (bmwDate) bmwDate.value = today;
+      if (svDate) svDate.value = today;
 
-      initSignaturePad();
+      const prof = getClinicProfile();
+      const docInput = document.getElementById("consent-doctor");
+      if (docInput) docInput.value = prof.doctor + " (" + prof.regno + ")";
+
+      setRegLang("en");
+      setEstimateLang("en");
+      setConsentLang("en");
+      setRxLang("en");
+      renderEstimateTable();
+
+      initAllSignaturePads();
       initSpeechRecognition();
       renderOdontogramGrid();
 
@@ -767,7 +2019,65 @@
     }
 
     // --------------------------------------------------------------
-    // PATIENT MRD DIRECTORY & CSV BACKUP
+    // MULTI-CANVAS SIGNATURE PAD ENGINE
+    // --------------------------------------------------------------
+    function initAllSignaturePads() {
+      ["reg-sig-canvas", "est-sig-canvas", "sig-canvas"].forEach(function(id) {
+        bindSignatureCanvas(id);
+      });
+    }
+
+    function bindSignatureCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.strokeStyle = "#102A4C";
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      let drawing = false;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+    }
+
+    function clearCanvasById(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function isCanvasBlank(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return true;
+      const ctx = canvas.getContext("2d");
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] !== 0) return false;
+      }
+      return true;
+    }
+
+    // --------------------------------------------------------------
+    // PATIENT MRD DIRECTORY & SIGNED TRILINGUAL REGISTRATION
     // --------------------------------------------------------------
     async function loadPatients() {
       const { data, error } = await db
@@ -802,7 +2112,7 @@
         alert("No patient records available to export yet.");
         return;
       }
-      const headers = ["MRD_Number", "Full_Name", "Age", "Gender", "Phone", "ASA_Grade", "Allergies", "Created_At"];
+      const headers = ["MRD_Number", "Full_Name", "Age", "Gender", "Phone", "ASA_Grade", "Vulnerability", "MLC", "Allergies", "Created_At"];
       const rows = patients.map(p => [
         p.mrd_number,
         `"${(p.full_name || "").replace(/"/g, '""')}"`,
@@ -810,16 +2120,16 @@
         p.gender || "",
         p.phone || "",
         p.asa_grade || "",
+        `"${(p.vulnerability_status || "Non-Vulnerable Adult").replace(/"/g, '""')}"`,
+        p.is_mlc ? "YES" : "NO",
         `"${(p.allergies || "None").replace(/"/g, '""')}"`,
         p.created_at
       ].join(","));
 
       const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
-      const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
-      const today = new Date().toISOString().split("T")[0];
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `Excel_Dental_MRD_Backup_${today}.csv`);
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `Excel_NABH_Dental_MRD_Backup_${new Date().toISOString().split("T")[0]}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -866,9 +2176,6 @@
       asaEl.textContent = activePatient.asa_grade || "ASA I";
       asaEl.classList.remove("hidden");
 
-      document.getElementById("banner-meta").textContent =
-        `Age/Gender: ${activePatient.age || '-'} Y / ${activePatient.gender || '-'}  |  Phone: ${activePatient.phone || 'N/A'}  |  Registered: ${new Date(activePatient.created_at).toLocaleDateString('en-IN')}`;
-
       const allergyBadge = document.getElementById("allergy-badge");
       if (activePatient.allergies && activePatient.allergies.toLowerCase() !== "none") {
         allergyBadge.classList.remove("hidden");
@@ -885,6 +2192,7 @@
       document.getElementById("soap-rx").value = "";
       document.getElementById("record-lock-badge").classList.add("hidden");
 
+      await loadAllPatientNABHForms();
       await loadVisitHistory();
       await loadOdontogram();
       await loadSavedConsents();
@@ -905,10 +2213,18 @@
       const gender = document.getElementById("np-gender").value;
       const phone = document.getElementById("np-phone").value.trim();
       const asa = document.getElementById("np-asa").value;
+      const vuln = document.getElementById("np-vuln").value;
+      const isMlc = document.getElementById("np-mlc").value === "true";
       const allergies = document.getElementById("np-allergies").value.trim() || "None";
+      const emergency = document.getElementById("np-emergency").value.trim();
+      const genConsent = document.getElementById("np-dpdp").checked;
 
       if (!name) {
         showModalFeedback("Please enter the patient's full name.", true);
+        return;
+      }
+      if (isCanvasBlank("reg-sig-canvas")) {
+        showModalFeedback("Please ask the patient or guardian to sign inside the signature box before saving.", true);
         return;
       }
       if (!db) {
@@ -916,36 +2232,513 @@
         return;
       }
 
+      const regCanvas = document.getElementById("reg-sig-canvas");
+      const regSigData = regCanvas.toDataURL("image/png");
+      const chosenLang = regLang;
+
       const btn = document.getElementById("save-patient-btn");
-      btn.textContent = "Saving Patient to Cloud...";
+      btn.textContent = "Saving Patient & Signature...";
       btn.disabled = true;
 
       const year = new Date().getFullYear();
       const randomNum = Math.floor(1000 + Math.random() * 9000);
       const mrdNumber = `MRD-${year}-${randomNum}`;
 
-      const { data, error } = await db
+      let { data, error } = await db
         .from("patients")
-        .insert([{ mrd_number: mrdNumber, full_name: name, age, gender, phone, allergies, asa_grade: asa }])
+        .insert([{
+          mrd_number: mrdNumber,
+          full_name: name,
+          age,
+          gender,
+          phone,
+          allergies,
+          asa_grade: asa,
+          vulnerability_status: vuln,
+          is_mlc: isMlc,
+          emergency_contact: emergency,
+          general_consent_signed: genConsent
+        }])
         .select()
         .single();
 
-      btn.textContent = "Create MRD & Open Chart";
-      btn.disabled = false;
+      // Automatic fallback if extended columns are not yet in Supabase schema cache
+      if (error && (error.message.indexOf("schema cache") !== -1 || error.message.indexOf("column") !== -1)) {
+        const retry = await db
+          .from("patients")
+          .insert([{
+            mrd_number: mrdNumber,
+            full_name: name,
+            age,
+            gender,
+            phone,
+            allergies,
+            asa_grade: asa
+          }])
+          .select()
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
 
       if (error) {
+        btn.textContent = (REG_I18N[chosenLang] || REG_I18N.en).btn;
+        btn.disabled = false;
         showModalFeedback("Save error: " + error.message, true);
         return;
       }
+
+      // Archive signed trilingual registration & extended metadata in nabh_mrd_forms
+      if (data) {
+        const prof = getClinicProfile();
+        await db.from("nabh_mrd_forms").insert([{
+          patient_id: data.id,
+          form_type: "REGISTRATION_CONSENT",
+          form_title: "Form MRD-01: Signed Registration & General Consent (" + LANG_NAMES[chosenLang] + ")",
+          form_data: {
+            language: chosenLang,
+            language_label: LANG_NAMES[chosenLang],
+            vulnerability_status: vuln,
+            is_mlc: isMlc,
+            emergency_contact: emergency,
+            declaration: (REG_I18N[chosenLang] || REG_I18N.en).consent,
+            patient_signature_data: regSigData
+          },
+          dentist_name: prof.doctor,
+          dentist_reg_no: prof.regno,
+          is_locked: true
+        }]);
+      }
+
+      btn.textContent = (REG_I18N[chosenLang] || REG_I18N.en).btn;
+      btn.disabled = false;
+
+      setEstimateLang(chosenLang);
+      setConsentLang(chosenLang);
+      setRxLang(chosenLang);
 
       closeNewPatientModal();
       document.getElementById("np-name").value = "";
       document.getElementById("np-age").value = "";
       document.getElementById("np-phone").value = "";
+      document.getElementById("np-emergency").value = "";
+      clearCanvasById("reg-sig-canvas");
       await loadPatients();
       if (data) selectPatient(data.id);
     }
 
+    // --------------------------------------------------------------
+    // UNIFIED NABH MRD FORMS ENGINE
+    // --------------------------------------------------------------
+    async function saveNABHForm(formType, formTitle, formData) {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return false;
+      }
+      const prof = getClinicProfile();
+      const { error } = await db
+        .from("nabh_mrd_forms")
+        .insert([{
+          patient_id: activePatient.id,
+          form_type: formType,
+          form_title: formTitle,
+          form_data: formData,
+          dentist_name: prof.doctor,
+          dentist_reg_no: prof.regno,
+          is_locked: true
+        }]);
+
+      if (error) {
+        alert("Database error saving " + formTitle + ": " + error.message);
+        return false;
+      }
+      await loadAllPatientNABHForms();
+      return true;
+    }
+
+    async function loadAllPatientNABHForms() {
+      if (!activePatient) return;
+      const { data, error } = await db
+        .from("nabh_mrd_forms")
+        .select("*")
+        .eq("patient_id", activePatient.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        activePatientForms = [];
+      } else {
+        activePatientForms = data || [];
+      }
+
+      const regRec = activePatientForms.find(x => x.form_type === "REGISTRATION_CONSENT");
+      const regMeta = (regRec && regRec.form_data) ? regRec.form_data : {};
+
+      const langBadge = document.getElementById("banner-lang");
+      if (regMeta.language_label) {
+        langBadge.textContent = "🌐 " + regMeta.language_label;
+        langBadge.classList.remove("hidden");
+      } else {
+        langBadge.classList.add("hidden");
+      }
+
+      const vulnVal = activePatient.vulnerability_status || regMeta.vulnerability_status;
+      const vulnEl = document.getElementById("banner-vuln");
+      if (vulnVal && vulnVal !== "Non-Vulnerable Adult") {
+        vulnEl.textContent = "🛡️ " + vulnVal;
+        vulnEl.classList.remove("hidden");
+      } else {
+        vulnEl.classList.add("hidden");
+      }
+
+      const isMlcVal = activePatient.is_mlc || regMeta.is_mlc;
+      const mlcEl = document.getElementById("banner-mlc");
+      if (isMlcVal) {
+        mlcEl.classList.remove("hidden");
+      } else {
+        mlcEl.classList.add("hidden");
+      }
+
+      const emergVal = activePatient.emergency_contact || regMeta.emergency_contact || "N/A";
+      document.getElementById("banner-meta").textContent =
+        `Age/Gender: ${activePatient.age || '-'} Y / ${activePatient.gender || '-'}  |  Phone: ${activePatient.phone || 'N/A'}  |  Emergency: ${emergVal}`;
+
+      // Auto-increment Subsequent Visit Number suggestion
+      const subVisits = activePatientForms.filter(x => x.form_type === "SUBSEQUENT_VISIT");
+      const svInput = document.getElementById("sv-visit-no");
+      if (svInput) {
+        svInput.value = `Visit #${subVisits.length + 2} (Follow-Up)`;
+      }
+
+      renderFormList("REGISTRATION_CONSENT", f => `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sapphire">Signed Registration & General Consent (${f.form_data.language_label || 'English'})</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">${f.form_data.declaration || ''}</p>
+          </div>
+          ${f.form_data.patient_signature_data ? `<img src="${f.form_data.patient_signature_data}" alt="Registration Signature" class="h-12 border bg-white rounded px-2"/>` : ''}
+        </div>
+      `);
+
+      renderFormList("INITIAL_ASSESSMENT", f => `
+        <p><strong>Vitals:</strong> BP ${f.form_data.bp || '-'} | Pulse ${f.form_data.pulse || '-'} | SpO2 ${f.form_data.spo2 || '-'} | RBS ${f.form_data.rbs || '-'} | <strong>Pain:</strong> ${f.form_data.pain}</p>
+        <p><strong>Medical History:</strong> ${(f.form_data.medical_history || []).join(", ")}</p>
+        <p><strong>Diagnosis:</strong> ${f.form_data.diagnosis || '-'} | <strong>Care Plan:</strong> ${f.form_data.care_plan || '-'}</p>
+      `);
+
+      renderFormList("FINANCIAL_ESTIMATE", f => `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sapphire">Language: ${f.form_data.language_label || 'English'} • Net Estimate: <span class="text-teal">₹ ${(f.form_data.grand_total || 0).toLocaleString('en-IN')}</span></p>
+            <p class="text-[11px] text-slate-600">Procedures: ${(f.form_data.items || []).map(i => i.proc + (i.tooth !== '-' ? ' (' + i.tooth + ')' : '')).join(", ")}</p>
+            <p class="text-[11px] text-slate-500">Duration: ${f.form_data.duration || '-'}</p>
+          </div>
+          ${f.form_data.patient_signature_data ? `<img src="${f.form_data.patient_signature_data}" alt="Estimate Signature" class="h-12 border bg-white rounded px-2"/>` : ''}
+        </div>
+      `);
+
+      renderFormList("SUBSEQUENT_VISIT", f => `
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sapphire text-xs">${f.form_data.visit_no || 'Follow-Up Visit'} • Date: ${f.form_data.visit_date || '-'} ${f.form_data.tooth ? `• Tooth ${f.form_data.tooth}` : ''}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${f.form_data.consent_status && f.form_data.consent_status.indexOf('Applicable') === 0 ? 'bg-teal/15 text-teal' : 'bg-slate-200 text-slate-700'}">
+              ✍️ Consent: ${f.form_data.consent_status || 'Not Applicable'} ${f.form_data.consent_ref ? `(${f.form_data.consent_ref})` : ''}
+            </span>
+          </div>
+          <p><strong>Interval Status (Pain: ${f.form_data.pain || '-'}):</strong> ${f.form_data.interval_history || '-'}</p>
+          <p><strong>Treatment Provided Today:</strong> ${f.form_data.treatment_provided || '-'}</p>
+          <p class="text-teal font-semibold"><strong>Next Visit Plan:</strong> ${f.form_data.next_plan || '-'} ${f.form_data.next_date ? `(Scheduled: ${f.form_data.next_date})` : ''}</p>
+        </div>
+      `);
+
+      renderFormList("SURGICAL_CHECKLIST", f => `
+        <p><strong>Procedure:</strong> ${f.form_data.procedure} | <strong>WHO Phases:</strong> ${f.form_data.checks_passed} checks verified PASS</p>
+        <p><strong>Local Anesthesia:</strong> ${f.form_data.la_agent} (Batch: ${f.form_data.la_batch || 'N/A'}) • ${f.form_data.la_volume}</p>
+      `);
+
+      renderFormList("RADIOLOGY_LOG", f => `
+        <p><strong>${f.form_data.modality}</strong> — Region: ${f.form_data.region} | Justification: ${f.form_data.indication || '-'}</p>
+        <p><strong>AERB Safety:</strong> ${f.form_data.shield} | Pregnancy Screen: ${f.form_data.pregnancy} | <strong>Findings:</strong> ${f.form_data.findings || '-'}</p>
+      `);
+
+      renderFormList("DISCHARGE_REFERRAL", f => `
+        <p><strong>${f.form_data.doc_type}</strong> — Final Diagnosis: ${f.form_data.diagnosis || '-'}</p>
+        <p><strong>Summary:</strong> ${f.form_data.procedures || '-'} | <strong>Follow-Up/Referral:</strong> ${f.form_data.followup || '-'}</p>
+      `);
+    }
+
+    function renderFormList(formType, formatter) {
+      const container = document.getElementById("list-" + formType);
+      if (!container) return;
+      const items = activePatientForms.filter(x => x.form_type === formType);
+      if (items.length === 0) {
+        if (formType === "REGISTRATION_CONSENT") {
+          container.innerHTML = "";
+          return;
+        }
+        container.innerHTML = `<p class="text-slate-400">No saved entries for this form yet.</p>`;
+        return;
+      }
+      container.innerHTML = items.map(item => `
+        <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-sapphire">${new Date(item.created_at).toLocaleString('en-IN')}</span>
+            <span class="text-[11px] font-semibold text-teal">🔒 Signed by ${item.dentist_name || 'Dentist'} (${item.dentist_reg_no || ''})</span>
+          </div>
+          ${formatter(item)}
+        </div>
+      `).join("");
+    }
+
+    async function saveInitialAssessment() {
+      const medHist = Array.from(document.querySelectorAll(".med-hist-cb:checked")).map(cb => cb.value);
+      const payload = {
+        medical_history: medHist,
+        bp: document.getElementById("ia-bp").value.trim(),
+        pulse: document.getElementById("ia-pulse").value.trim(),
+        spo2: document.getElementById("ia-spo2").value.trim(),
+        rbs: document.getElementById("ia-rbs").value.trim(),
+        pain: document.getElementById("ia-pain").value,
+        soft_tissue: document.getElementById("ia-soft-tissue").value.trim(),
+        hard_tissue: document.getElementById("ia-hard-tissue").value.trim(),
+        diagnosis: document.getElementById("ia-diagnosis").value.trim(),
+        care_plan: document.getElementById("ia-care-plan").value.trim()
+      };
+      const ok = await saveNABHForm("INITIAL_ASSESSMENT", "Form MRD-02: Initial Dental Assessment", payload);
+      if (ok) alert("✅ Initial Dental Assessment (Form MRD-02) saved & locked!");
+    }
+
+    // --------------------------------------------------------------
+    // SUBSEQUENT VISIT & TREATMENT PROVIDED SAVE (TAB 3)
+    // --------------------------------------------------------------
+    async function saveSubsequentVisit() {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return;
+      }
+      const treatment = document.getElementById("sv-treatment").value.trim();
+      if (!treatment) {
+        alert("Please enter the Treatment Provided Today before saving.");
+        return;
+      }
+      const visitNo = document.getElementById("sv-visit-no").value.trim() || "Follow-Up Visit";
+      const payload = {
+        visit_no: visitNo,
+        visit_date: document.getElementById("sv-date").value,
+        tooth: document.getElementById("sv-tooth").value.trim(),
+        pain: document.getElementById("sv-pain").value,
+        interval_history: document.getElementById("sv-interval").value.trim(),
+        treatment_provided: treatment,
+        consent_status: document.getElementById("sv-consent-status").value,
+        consent_ref: document.getElementById("sv-consent-ref").value.trim(),
+        next_plan: document.getElementById("sv-next-plan").value.trim(),
+        next_date: document.getElementById("sv-next-date").value
+      };
+
+      const ok = await saveNABHForm("SUBSEQUENT_VISIT", "Form MRD-03A: " + visitNo, payload);
+      if (ok) {
+        document.getElementById("sv-interval").value = "";
+        document.getElementById("sv-treatment").value = "";
+        document.getElementById("sv-consent-ref").value = "";
+        document.getElementById("sv-next-plan").value = "";
+        alert("✅ Subsequent Visit & Treatment Record saved & signed!");
+      }
+    }
+
+    // --------------------------------------------------------------
+    // TREATMENT ESTIMATE SAVE, PRINT & WHATSAPP (TAB 2)
+    // --------------------------------------------------------------
+    async function saveTreatmentEstimate() {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return;
+      }
+      if (estimateItems.length === 0) {
+        alert("Please add at least one treatment item to the estimate.");
+        return;
+      }
+      if (isCanvasBlank("est-sig-canvas")) {
+        alert("Please ask the patient or guardian to sign the estimate approval box before saving.");
+        return;
+      }
+      const totals = recalcEstimate();
+      const estCanvas = document.getElementById("est-sig-canvas");
+      const sigData = estCanvas.toDataURL("image/png");
+      const d = EST_I18N[estLang] || EST_I18N.en;
+
+      const payload = {
+        language: estLang,
+        language_label: LANG_NAMES[estLang],
+        items: estimateItems,
+        subtotal: totals.sub,
+        discount: totals.disc,
+        grand_total: totals.grand,
+        duration: document.getElementById("est-duration").value.trim(),
+        notes: document.getElementById("est-notes").value.trim(),
+        declaration: d.decl,
+        patient_signature_data: sigData
+      };
+
+      const ok = await saveNABHForm("FINANCIAL_ESTIMATE", "Form MRD-02A: Signed Treatment Estimate (" + LANG_NAMES[estLang] + ")", payload);
+      if (ok) {
+        const costBox = document.getElementById("consent-tooth-cost");
+        if (costBox) costBox.value = "Est. ₹" + totals.grand.toLocaleString("en-IN");
+        clearCanvasById("est-sig-canvas");
+        alert("✅ Signed Treatment Estimate (Form MRD-02A) saved & locked!");
+      }
+    }
+
+    function printTreatmentEstimate() {
+      if (!activePatient) {
+        alert("Select a patient first.");
+        return;
+      }
+      const prof = getClinicProfile();
+      const totals = recalcEstimate();
+      const d = EST_I18N[estLang] || EST_I18N.en;
+      const dur = document.getElementById("est-duration").value.trim();
+      const notes = document.getElementById("est-notes").value.trim();
+      const estCanvas = document.getElementById("est-sig-canvas");
+      const sigImg = !isCanvasBlank("est-sig-canvas") ? `<img src="${estCanvas.toDataURL('image/png')}" style="height:45px; border:1px solid #CBD5E1;"/>` : "";
+
+      const rowsHtml = estimateItems.map((it, i) => `
+        <tr>
+          <td style="border:1px solid #CBD5E1; padding:6px;">${i + 1}</td>
+          <td style="border:1px solid #CBD5E1; padding:6px;">${it.proc}</td>
+          <td style="border:1px solid #CBD5E1; padding:6px; text-align:center;">${it.tooth}</td>
+          <td style="border:1px solid #CBD5E1; padding:6px; text-align:center;">${it.qty}</td>
+          <td style="border:1px solid #CBD5E1; padding:6px; text-align:right;">₹ ${Number(it.fee).toLocaleString('en-IN')}</td>
+          <td style="border:1px solid #CBD5E1; padding:6px; text-align:right; font-weight:bold;">₹ ${(Number(it.qty) * Number(it.fee)).toLocaleString('en-IN')}</td>
+        </tr>
+      `).join("");
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <div style="border-bottom: 3px solid #102A4C; padding-bottom: 10px; margin-bottom: 14px; display:flex; justify-content:space-between;">
+          <div>
+            <h1 style="margin:0; color:#102A4C; font-size:20px;">${prof.clinic}</h1>
+            <p style="margin:2px 0 0; color:#0D7377; font-size:11px;">${prof.address}</p>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <strong>Date:</strong> ${new Date().toLocaleDateString('en-IN')}<br/>
+            <strong>MRD No:</strong> ${activePatient.mrd_number}
+          </div>
+        </div>
+        <h2 style="text-align:center; color:#102A4C; font-size:16px; margin-bottom:10px;">${d.heading}</h2>
+        <div style="background:#F7F9FB; padding:8px 10px; border:1px solid #CBD5E1; margin-bottom:12px; font-size:12px;">
+          <strong>Patient Name:</strong> ${activePatient.full_name} &nbsp;|&nbsp;
+          <strong>Age/Gender:</strong> ${activePatient.age || '-'} Y / ${activePatient.gender || '-'} &nbsp;|&nbsp;
+          <strong>Phone:</strong> ${activePatient.phone || '-'}
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:12px;">
+          <thead>
+            <tr style="background:#102A4C; color:#ffffff;">
+              <th style="border:1px solid #102A4C; padding:6px;">#</th>
+              <th style="border:1px solid #102A4C; padding:6px; text-align:left;">${d.thProc}</th>
+              <th style="border:1px solid #102A4C; padding:6px;">${d.thTooth}</th>
+              <th style="border:1px solid #102A4C; padding:6px;">${d.thQty}</th>
+              <th style="border:1px solid #102A4C; padding:6px; text-align:right;">${d.thFee}</th>
+              <th style="border:1px solid #102A4C; padding:6px; text-align:right;">${d.thAmt}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="text-align:right; font-size:13px; margin-bottom:12px;">
+          <div>${d.sub} <strong>₹ ${totals.sub.toLocaleString('en-IN')}</strong></div>
+          <div>${d.disc} <strong>₹ ${totals.disc.toLocaleString('en-IN')}</strong></div>
+          <div style="font-size:15px; color:#0D7377; margin-top:4px;">${d.grand} <strong>₹ ${totals.grand.toLocaleString('en-IN')}</strong></div>
+        </div>
+        <p style="font-size:12px;"><strong>${d.dur}:</strong> ${dur}</p>
+        <p style="font-size:12px;"><strong>${d.notes}:</strong> ${notes}</p>
+        <div style="background:#F8FAFC; border:1px solid #CBD5E1; padding:10px; font-size:12px; margin:12px 0;">${d.decl}</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:35px; font-size:12px;">
+          <div>
+            ${sigImg}<br/>
+            <strong>Patient / Guardian Signature</strong>
+          </div>
+          <div style="text-align:right;">
+            <strong>${prof.doctor}</strong><br/>
+            ${prof.regno}
+          </div>
+        </div>
+      `;
+      printArea.classList.remove("hidden");
+      window.print();
+      printArea.classList.add("hidden");
+    }
+
+    function shareEstimateWhatsApp() {
+      if (!activePatient) {
+        alert("Select a patient first.");
+        return;
+      }
+      const totals = recalcEstimate();
+      const d = EST_I18N[estLang] || EST_I18N.en;
+      const phone = (activePatient.phone || "").replace(/\D/g, "");
+      const formattedPhone = phone.length === 10 ? "91" + phone : phone;
+      const lines = estimateItems.map((it, i) => `${i + 1}. ${it.proc} (${it.tooth}): ₹${(it.qty * it.fee).toLocaleString("en-IN")}`).join("\n");
+
+      const msg = `*${d.heading}*\n` +
+        `MRD No: ${activePatient.mrd_number}\n` +
+        `Patient: ${activePatient.full_name}\n\n` +
+        `${lines}\n\n` +
+        `*${d.grand} ₹${totals.grand.toLocaleString("en-IN")}*\n` +
+        `${d.dur}: ${document.getElementById("est-duration").value}\n\n` +
+        `_Excel Healthcare Service_`;
+
+      const url = formattedPhone
+        ? `https://wa.me/${formattedPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    async function saveSurgicalChecklist() {
+      const checks = Array.from(document.querySelectorAll(".ssc-cb:checked")).length;
+      const payload = {
+        checks_passed: checks + "/12",
+        procedure: document.getElementById("la-proc").value.trim() || "Dental Invasive Procedure",
+        la_agent: document.getElementById("la-agent").value.trim(),
+        la_batch: document.getElementById("la-batch").value.trim(),
+        la_volume: document.getElementById("la-volume").value.trim()
+      };
+      const ok = await saveNABHForm("SURGICAL_CHECKLIST", "Form MRD-06: Surgical Safety & LA Record", payload);
+      if (ok) alert("✅ Surgical Safety Checklist & LA Record (Form MRD-06) saved!");
+    }
+
+    async function saveRadiologyLog() {
+      const region = document.getElementById("rad-region").value.trim();
+      if (!region) {
+        alert("Please enter the Tooth FDI or anatomical region exposed.");
+        return;
+      }
+      const payload = {
+        modality: document.getElementById("rad-modality").value,
+        region: region,
+        indication: document.getElementById("rad-indication").value.trim(),
+        shield: document.getElementById("rad-shield").value,
+        pregnancy: document.getElementById("rad-preg").value,
+        findings: document.getElementById("rad-findings").value.trim()
+      };
+      const ok = await saveNABHForm("RADIOLOGY_LOG", "Form MRD-07: Radiology & AERB Safety Log", payload);
+      if (ok) {
+        document.getElementById("rad-region").value = "";
+        alert("✅ Dental X-Ray & AERB Radiation Protection Log (Form MRD-07) saved!");
+      }
+    }
+
+    async function saveDischargeNote() {
+      const payload = {
+        doc_type: document.getElementById("dis-type").value,
+        diagnosis: document.getElementById("dis-diag").value.trim(),
+        procedures: document.getElementById("dis-proc").value.trim(),
+        followup: document.getElementById("dis-followup").value.trim()
+      };
+      const ok = await saveNABHForm("DISCHARGE_REFERRAL", "Form MRD-08: Discharge / Referral Summary", payload);
+      if (ok) alert("✅ Treatment Completion / Discharge Summary (Form MRD-08) saved!");
+    }
+
+    // --------------------------------------------------------------
+    // VOICE-TO-SOAP & TRILINGUAL E-PRESCRIPTION (TAB 4)
+    // --------------------------------------------------------------
     function initSpeechRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
@@ -1013,7 +2806,7 @@
         alert("Please select or register a patient first.");
         return;
       }
-
+      const prof = getClinicProfile();
       const payload = {
         patient_id: activePatient.id,
         raw_transcript: document.getElementById("raw-transcript").value.trim(),
@@ -1021,7 +2814,7 @@
         clinical_findings: document.getElementById("soap-findings").value.trim(),
         diagnosis: document.getElementById("soap-diagnosis").value.trim(),
         treatment_plan: document.getElementById("soap-plan").value.trim(),
-        prescription: document.getElementById("soap-rx").value.trim(),
+        prescription: document.getElementById("soap-rx").value.trim() + `\n[Language: ${LANG_NAMES[rxLang]} | Signed: ${prof.doctor} | ${prof.regno}]`,
         is_locked: lockRecord
       };
 
@@ -1038,7 +2831,7 @@
 
       if (lockRecord) {
         document.getElementById("record-lock-badge").classList.remove("hidden");
-        alert("✅ Clinical SOAP Note Approved, Locked & Signed in Supabase MRD!");
+        alert("✅ Clinical SOAP Note & Trilingual Rx Approved, Locked & Signed in Supabase MRD!");
       } else {
         alert("💾 Draft SOAP Note saved to Supabase.");
       }
@@ -1070,7 +2863,7 @@
           </div>
           <p class="text-xs"><strong>Complaint:</strong> ${rec.chief_complaint || '-'}</p>
           <p class="text-xs"><strong>Diagnosis:</strong> ${rec.diagnosis || '-'}</p>
-          <p class="text-xs"><strong>Plan:</strong> ${rec.treatment_plan || '-'}</p>
+          <p class="text-xs"><strong>Rx:</strong> <span class="whitespace-pre-line">${rec.prescription || '-'}</span></p>
           ${rec.addendum_notes ? `<div class="mt-2 p-2 bg-white rounded border border-slate-200 text-xs text-slate-700"><strong>Immutable Addendum:</strong> ${rec.addendum_notes}</div>` : ''}
           ${rec.is_locked ? `
             <div class="mt-2 flex gap-2">
@@ -1114,17 +2907,21 @@
         alert("Select a patient first.");
         return;
       }
+      const prof = getClinicProfile();
       const complaint = document.getElementById("soap-complaint").value;
       const diagnosis = document.getElementById("soap-diagnosis").value;
       const plan = document.getElementById("soap-plan").value;
       const rx = document.getElementById("soap-rx").value.replace(/\n/g, "<br/>");
+      const rxHeader = rxLang === "hi"
+        ? "Rx (दवाइयाँ और उपचार के बाद के निर्देश):"
+        : (rxLang === "gu" ? "Rx (દવાઓ અને સારવાર પછીની સૂચનાઓ):" : "Rx (Prescription & Post-Op Care):");
 
       const printArea = document.getElementById("print-area");
       printArea.innerHTML = `
         <div style="border-bottom: 3px solid #102A4C; padding-bottom: 10px; margin-bottom: 15px; display: flex; justify-content: space-between;">
           <div>
-            <h1 style="margin:0; color:#102A4C; font-size:22px;">EXCEL HEALTHCARE SERVICE — DENTAL CLINIC</h1>
-            <p style="margin:2px 0 0; color:#0D7377; font-size:12px;">B-1/502, Neha Appt., Nr. Sola Bridge, Ahmedabad-380061 | quality.excelhealthcareservices@gmail.com</p>
+            <h1 style="margin:0; color:#102A4C; font-size:20px;">${prof.clinic}</h1>
+            <p style="margin:2px 0 0; color:#0D7377; font-size:11px;">${prof.address}</p>
           </div>
           <div style="text-align:right; font-size:12px;">
             <strong>Date:</strong> ${new Date().toLocaleDateString('en-IN')}<br/>
@@ -1134,17 +2931,17 @@
         <div style="background:#F7F9FB; padding:10px; border:1px solid #CBD5E1; margin-bottom:15px; font-size:13px;">
           <strong>Patient Name:</strong> ${activePatient.full_name} &nbsp;|&nbsp;
           <strong>Age/Gender:</strong> ${activePatient.age || '-'} Y / ${activePatient.gender || '-'} &nbsp;|&nbsp;
-          <strong>Allergies:</strong> ${activePatient.allergies || 'None'}
+          <strong>Allergies:</strong> <span style="color:#B91C1C; font-weight:bold;">${activePatient.allergies || 'None'}</span>
         </div>
         <p style="font-size:13px;"><strong>Chief Complaint:</strong> ${complaint}</p>
         <p style="font-size:13px;"><strong>Diagnosis:</strong> ${diagnosis}</p>
         <p style="font-size:13px;"><strong>Treatment Plan:</strong> ${plan}</p>
         <hr style="border-top: 1px solid #C59B27; margin: 15px 0;"/>
-        <h3 style="color:#102A4C; margin-bottom:8px;">Rx (Prescription & Post-Op Care):</h3>
-        <div style="font-size:14px; line-height:1.6;">${rx}</div>
-        <div style="margin-top:50px; text-align:right; font-size:13px;">
-          <strong>Authorized Dental Surgeon</strong><br/>
-          Excel Healthcare Service
+        <h3 style="color:#102A4C; margin-bottom:8px;">${rxHeader}</h3>
+        <div style="font-size:14px; line-height:1.7;">${rx}</div>
+        <div style="margin-top:55px; text-align:right; font-size:13px;">
+          <strong>${prof.doctor}</strong><br/>
+          ${prof.regno}
         </div>
       `;
       printArea.classList.remove("hidden");
@@ -1166,7 +2963,7 @@
         `MRD No: ${activePatient.mrd_number}\n` +
         `Patient: ${activePatient.full_name}\n` +
         `Diagnosis: ${diag}\n\n` +
-        `*Prescription:*\n${rx}\n\n` +
+        `*Prescription (${LANG_NAMES[rxLang]}):*\n${rx}\n\n` +
         `_Powered by Excel Healthcare Service_`;
 
       const url = formattedPhone
@@ -1175,6 +2972,9 @@
       window.open(url, "_blank");
     }
 
+    // --------------------------------------------------------------
+    // INTERACTIVE FDI ODONTOGRAM (TAB 5)
+    // --------------------------------------------------------------
     const UPPER_FDI = ["18","17","16","15","14","13","12","11","21","22","23","24","25","26","27","28"];
     const LOWER_FDI = ["48","47","46","45","44","43","42","41","31","32","33","34","35","36","37","38"];
 
@@ -1243,67 +3043,65 @@
       if (error) alert("Tooth chart sync error: " + error.message);
     }
 
-    let canvas, ctx, drawing = false;
-
-    function initSignaturePad() {
-      canvas = document.getElementById("sig-canvas");
-      if (!canvas) return;
-      ctx = canvas.getContext("2d");
-      ctx.strokeStyle = "#102A4C";
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = "round";
-
-      const getPos = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: (clientX - rect.left) * (canvas.width / rect.width),
-          y: (clientY - rect.top) * (canvas.height / rect.height)
-        };
-      };
-
-      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-      const end = () => { drawing = false; };
-
-      canvas.addEventListener("mousedown", start);
-      canvas.addEventListener("mousemove", move);
-      window.addEventListener("mouseup", end);
-      canvas.addEventListener("touchstart", start, { passive: false });
-      canvas.addEventListener("touchmove", move, { passive: false });
-      canvas.addEventListener("touchend", end);
-    }
-
-    function clearSignature() {
-      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-
-    function updateConsentText() {
-      const proc = document.getElementById("consent-procedure").value;
-      document.getElementById("consent-legal-text").innerHTML =
-        `I hereby authorize the dental surgeon at Excel Dental Clinic to perform <strong>${proc}</strong>. The nature of the procedure, expected benefits, potential risks/complications, and alternative treatment options have been explained to me in a language I understand, and all my questions have been answered.`;
-    }
-
+    // --------------------------------------------------------------
+    // TRIPLE-SIGNATURE INFORMED CONSENT SAVE & LOAD (TAB 6)
+    // --------------------------------------------------------------
     async function saveDigitalConsent() {
       if (!activePatient) {
         alert("Please select a patient first.");
         return;
       }
-      const proc = document.getElementById("consent-procedure").value;
+      if (isCanvasBlank("sig-canvas")) {
+        alert("Please ask the patient or guardian to sign inside the signature box before saving.");
+        return;
+      }
+      const procKey = document.getElementById("consent-procedure").value;
+      const d = CONSENT_I18N[conLang] || CONSENT_I18N.en;
+      const procLocalized = (d.procs[procKey] && d.procs[procKey].title) ? d.procs[procKey].title : procKey;
+      const toothCost = document.getElementById("consent-tooth-cost").value.trim();
+      const witness = document.getElementById("consent-witness").value.trim();
+      const doctor = document.getElementById("consent-doctor").value.trim();
+
+      if (!witness) {
+        alert("NABH COP.6 requires an Independent Witness Name on informed consents. Please enter the witness name.");
+        return;
+      }
+
+      const canvas = document.getElementById("sig-canvas");
       const sigData = canvas.toDataURL("image/png");
 
-      const { error } = await db
+      let { error } = await db
         .from("consents")
-        .insert([{ patient_id: activePatient.id, procedure_name: proc, patient_signature_data: sigData }]);
+        .insert([{
+          patient_id: activePatient.id,
+          procedure_name: procLocalized,
+          patient_signature_data: sigData,
+          tooth_cost: toothCost,
+          language_explained: LANG_NAMES[conLang],
+          witness_name: witness,
+          doctor_name: doctor
+        }]);
+
+      // Fallback if extended consent columns are not yet in Supabase schema cache
+      if (error && (error.message.indexOf("schema cache") !== -1 || error.message.indexOf("column") !== -1)) {
+        const retry = await db
+          .from("consents")
+          .insert([{
+            patient_id: activePatient.id,
+            procedure_name: `${procLocalized} [${LANG_NAMES[conLang]} | Witness: ${witness}]`,
+            patient_signature_data: sigData
+          }]);
+        error = retry.error;
+      }
 
       if (error) {
         alert("Error saving consent: " + error.message);
         return;
       }
 
-      alert("✅ Digital Informed Consent & Signature saved to Supabase MRD!");
-      clearSignature();
+      alert("✅ Triple-Signed Informed Consent (" + LANG_NAMES[conLang] + ") saved to Supabase!");
+      clearCanvasById("sig-canvas");
+      document.getElementById("consent-witness").value = "";
       await loadSavedConsents();
     }
 
@@ -1315,6 +3113,18 @@
         .eq("patient_id", activePatient.id)
         .order("signed_at", { ascending: false });
 
+      activePatientConsents = data || [];
+
+      // Update live consent summary inside Subsequent Visits tab
+      const svSum = document.getElementById("sv-existing-consents-summary");
+      if (svSum) {
+        if (activePatientConsents.length === 0) {
+          svSum.innerHTML = `<span class="text-amber-700 font-semibold">No procedure-specific consent signed yet (only Registration General Consent).</span>`;
+        } else {
+          svSum.innerHTML = `<span class="text-emerald-700 font-bold">${activePatientConsents.map(c => c.procedure_name).join(" • ")}</span>`;
+        }
+      }
+
       const container = document.getElementById("saved-consents-list");
       if (!data || data.length === 0) {
         container.innerHTML = `<p class="text-slate-400">No digital consents signed for this patient yet.</p>`;
@@ -1323,14 +3133,95 @@
       container.innerHTML = data.map(c => `
         <div class="p-3 border border-slate-200 rounded-lg flex flex-wrap items-center justify-between gap-3 bg-slate-50">
           <div>
-            <p class="font-bold text-sapphire">${c.procedure_name}</p>
-            <p class="text-[11px] text-slate-500">Signed at: ${new Date(c.signed_at).toLocaleString('en-IN')}</p>
+            <p class="font-bold text-sapphire">${c.procedure_name} ${c.tooth_cost ? `(${c.tooth_cost})` : ''}</p>
+            <p class="text-[11px] text-slate-600">Signed: ${new Date(c.signed_at).toLocaleString('en-IN')} | Language: <strong>${c.language_explained || 'English'}</strong></p>
+            <p class="text-[11px] text-teal font-semibold">Witness: ${c.witness_name || 'Verified'} | Doctor: ${c.doctor_name || 'Authorized'}</p>
           </div>
           ${c.patient_signature_data ? `<img src="${c.patient_signature_data}" alt="Patient Signature" class="h-12 border bg-white rounded px-2"/>` : ''}
         </div>
       `).join("");
     }
 
+    // --------------------------------------------------------------
+    // PRINT COMPLETE NABH MRD DOSSIER (ALL FORMS & SIGNATURES)
+    // --------------------------------------------------------------
+    async function printFullMRDDossier() {
+      if (!activePatient) {
+        alert("Select a patient first to print their complete NABH MRD dossier.");
+        return;
+      }
+      const prof = getClinicProfile();
+      const [mRes, cRes] = await Promise.all([
+        db.from("mrd_records").select("*").eq("patient_id", activePatient.id).order("created_at", { ascending: true }),
+        db.from("consents").select("*").eq("patient_id", activePatient.id).order("signed_at", { ascending: true })
+      ]);
+      const notes = mRes.data || [];
+      const consents = cRes.data || [];
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <div style="border-bottom: 3px solid #102A4C; padding-bottom: 8px; margin-bottom: 12px; display:flex; justify-content:space-between;">
+          <div>
+            <h1 style="margin:0; color:#102A4C; font-size:19px;">${prof.clinic} — NABH MEDICAL RECORD DOSSIER</h1>
+            <p style="margin:2px 0 0; color:#0D7377; font-size:11px;">${prof.address}</p>
+          </div>
+          <div style="text-align:right; font-size:11px;">
+            <strong>MRD ID:</strong> ${activePatient.mrd_number}<br/>
+            <strong>Printed:</strong> ${new Date().toLocaleString('en-IN')}
+          </div>
+        </div>
+        <div style="background:#F7F9FB; padding:8px 10px; border:1px solid #CBD5E1; margin-bottom:12px; font-size:12px;">
+          <strong>Patient:</strong> ${activePatient.full_name} (${activePatient.age || '-'} Y / ${activePatient.gender || '-'}) &nbsp;|&nbsp;
+          <strong>Phone:</strong> ${activePatient.phone || '-'} &nbsp;|&nbsp;
+          <strong>ASA:</strong> ${activePatient.asa_grade || 'ASA I'} &nbsp;|&nbsp;
+          <strong>Allergies:</strong> ${activePatient.allergies || 'None'}
+        </div>
+
+        <h3 style="color:#102A4C; font-size:14px; border-bottom:1px solid #CBD5E1; padding-bottom:4px;">1. Registration, Assessments, Estimates, Subsequent Visits & Checklists (${activePatientForms.length})</h3>
+        ${activePatientForms.map(f => {
+          const sigHtml = (f.form_data && f.form_data.patient_signature_data)
+            ? `<div style="margin-top:4px;"><img src="${f.form_data.patient_signature_data}" style="height:38px; border:1px solid #CBD5E1;"/></div>`
+            : "";
+          const cleanCopy = Object.assign({}, f.form_data || {});
+          delete cleanCopy.patient_signature_data;
+          return `
+            <div style="margin-bottom:8px; padding:6px; border:1px solid #E2E8F0; font-size:11px;">
+              <strong>${f.form_title}</strong> (${new Date(f.created_at).toLocaleString('en-IN')}) — Signed: ${f.dentist_name} (${f.dentist_reg_no})<br/>
+              <pre style="white-space:pre-wrap; font-family:inherit; margin:4px 0 0;">${JSON.stringify(cleanCopy, null, 2)}</pre>
+              ${sigHtml}
+            </div>
+          `;
+        }).join("") || "<p style='font-size:11px;'>None recorded.</p>"}
+
+        <h3 style="color:#102A4C; font-size:14px; border-bottom:1px solid #CBD5E1; padding-bottom:4px; margin-top:12px;">2. Clinical SOAP Progress Notes & Prescriptions (${notes.length})</h3>
+        ${notes.map(n => `
+          <div style="margin-bottom:8px; padding:6px; border:1px solid #E2E8F0; font-size:11px;">
+            <strong>Date:</strong> ${new Date(n.created_at).toLocaleString('en-IN')} | <strong>Status:</strong> ${n.is_locked ? 'LOCKED' : 'DRAFT'}<br/>
+            <strong>Complaint:</strong> ${n.chief_complaint || '-'} | <strong>Diagnosis:</strong> ${n.diagnosis || '-'}<br/>
+            <strong>Plan:</strong> ${n.treatment_plan || '-'}<br/>
+            <strong>Rx:</strong> <span style="white-space:pre-line;">${n.prescription || '-'}</span>
+          </div>
+        `).join("") || "<p style='font-size:11px;'>None recorded.</p>"}
+
+        <h3 style="color:#102A4C; font-size:14px; border-bottom:1px solid #CBD5E1; padding-bottom:4px; margin-top:12px;">3. Signed Procedure-Specific Informed Consents (${consents.length})</h3>
+        ${consents.map(c => `
+          <div style="margin-bottom:8px; padding:6px; border:1px solid #E2E8F0; font-size:11px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Procedure:</strong> ${c.procedure_name} (${c.tooth_cost || ''}) | <strong>Language:</strong> ${c.language_explained || 'English'}<br/>
+              <strong>Signed At:</strong> ${new Date(c.signed_at).toLocaleString('en-IN')} | <strong>Witness:</strong> ${c.witness_name || 'Verified'} | <strong>Doctor:</strong> ${c.doctor_name || prof.doctor}
+            </div>
+            ${c.patient_signature_data ? `<img src="${c.patient_signature_data}" style="height:40px; border:1px solid #CBD5E1;"/>` : ''}
+          </div>
+        `).join("") || "<p style='font-size:11px;'>None recorded.</p>"}
+      `;
+      printArea.classList.remove("hidden");
+      window.print();
+      printArea.classList.add("hidden");
+    }
+
+    // --------------------------------------------------------------
+    // NABH HIC REGISTERS & INCIDENT / NSI LOG (TAB 10)
+    // --------------------------------------------------------------
     async function saveAutoclaveLog() {
       const logDate = document.getElementById("auto-date").value;
       const details = {
@@ -1369,28 +3260,55 @@
       await loadRegisterLogs();
     }
 
+    async function saveIncidentLog() {
+      const today = new Date().toISOString().split("T")[0];
+      const details = {
+        incident_type: document.getElementById("inc-type").value,
+        affected_person: document.getElementById("inc-person").value.trim() || "Unspecified",
+        capa: document.getElementById("inc-capa").value.trim() || "Immediate clinical protocol followed."
+      };
+      const prof = getClinicProfile();
+
+      const { error } = await db
+        .from("clinic_registers")
+        .insert([{ log_type: "INCIDENT_NSI", log_date: today, details_json: details, recorded_by: prof.doctor }]);
+
+      if (error) { alert("Error: " + error.message); return; }
+      document.getElementById("inc-person").value = "";
+      document.getElementById("inc-capa").value = "";
+      alert("🚨 Incident / NSI & CAPA Record logged in NABH PSQ register!");
+      await loadRegisterLogs();
+    }
+
     async function loadRegisterLogs() {
       const { data } = await db
         .from("clinic_registers")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(10);
+        .limit(12);
 
       const container = document.getElementById("register-logs-list");
       if (!data || data.length === 0) {
-        container.innerHTML = `<p class="text-slate-400">No autoclave or BMW logs entered yet.</p>`;
+        container.innerHTML = `<p class="text-slate-400">No autoclave, BMW, or incident logs entered yet.</p>`;
         return;
       }
 
       container.innerHTML = data.map(r => {
-        const isAuto = r.log_type === "AUTOCLAVE";
-        const summary = isAuto
-          ? `${r.details_json.cycle} • ${r.details_json.temp_pressure} • Strip: ${r.details_json.chemical_indicator} (${r.details_json.load})`
-          : `Yellow: ${r.details_json.yellow_kg}kg | Red: ${r.details_json.red_kg}kg | White: ${r.details_json.white_kg}kg | Blue: ${r.details_json.blue_kg}kg`;
+        let badgeCls = "bg-teal text-white";
+        let summary = "";
+        if (r.log_type === "AUTOCLAVE") {
+          badgeCls = "bg-sapphire text-white";
+          summary = `${r.details_json.cycle} • ${r.details_json.temp_pressure} • ${r.details_json.chemical_indicator} (${r.details_json.load})`;
+        } else if (r.log_type === "INCIDENT_NSI") {
+          badgeCls = "bg-red-600 text-white";
+          summary = `${r.details_json.incident_type} (${r.details_json.affected_person}) — CAPA: ${r.details_json.capa}`;
+        } else {
+          summary = `Yellow: ${r.details_json.yellow_kg}kg | Red: ${r.details_json.red_kg}kg | White: ${r.details_json.white_kg}kg | Blue: ${r.details_json.blue_kg}kg`;
+        }
         return `
           <div class="p-2.5 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
             <div>
-              <span class="font-bold px-2 py-0.5 rounded text-[10px] ${isAuto ? 'bg-sapphire text-white' : 'bg-teal text-white'}">${r.log_type}</span>
+              <span class="font-bold px-2 py-0.5 rounded text-[10px] ${badgeCls}">${r.log_type}</span>
               <span class="font-semibold text-slate-800 ml-1.5">${r.log_date}</span>
               <span class="text-slate-600 ml-2">${summary}</span>
             </div>
@@ -1400,45 +3318,61 @@
       }).join("");
     }
 
+    // --------------------------------------------------------------
+    // NABH IMS.3 CLOSED-FILE MRD COMPLETENESS AUDIT (TAB 11)
+    // --------------------------------------------------------------
     async function runMRDAudit() {
-      const [pRes, mRes, cRes, rRes] = await Promise.all([
+      const [pRes, mRes, cRes, fRes] = await Promise.all([
         db.from("patients").select("*"),
         db.from("mrd_records").select("*"),
         db.from("consents").select("*"),
-        db.from("clinic_registers").select("*")
+        db.from("nabh_mrd_forms").select("*")
       ]);
 
       const allP = pRes.data || [];
       const allM = mRes.data || [];
       const allC = cRes.data || [];
-      const allR = rRes.data || [];
+      const allF = fRes.data || [];
 
       const lockedM = allM.filter(m => m.is_locked);
+      const allAssessments = allF.filter(f => f.form_type === "INITIAL_ASSESSMENT");
+      const allEstimates = allF.filter(f => f.form_type === "FINANCIAL_ESTIMATE");
 
       document.getElementById("kpi-patients").textContent = allP.length;
-      document.getElementById("kpi-soap").textContent = lockedM.length;
+      document.getElementById("kpi-assessments").textContent = allAssessments.length;
+      document.getElementById("kpi-estimates").textContent = allEstimates.length;
       document.getElementById("kpi-consents").textContent = allC.length;
-      document.getElementById("kpi-registers").textContent = allR.length;
 
       const findings = [];
+      let totalChecks = 0;
+      let passedChecks = 0;
+
       allP.forEach(p => {
+        totalChecks += 5;
+        const hasAssessment = allAssessments.some(a => a.patient_id === p.id);
+        const hasEstimate = allEstimates.some(e => e.patient_id === p.id);
         const hasLockedNote = lockedM.some(m => m.patient_id === p.id);
         const hasConsent = allC.some(c => c.patient_id === p.id);
-        if (!hasLockedNote) {
-          findings.push({
-            patientId: p.id,
-            level: "HIGH",
-            msg: `${p.mrd_number} (${p.full_name}): Missing approved & locked clinical SOAP note.`
-          });
-        }
-        if (!hasConsent) {
-          findings.push({
-            patientId: p.id,
-            level: "MEDIUM",
-            msg: `${p.mrd_number} (${p.full_name}): Missing signed digital informed consent.`
-          });
-        }
+        const hasDischarge = allF.some(f => f.patient_id === p.id && f.form_type === "DISCHARGE_REFERRAL");
+
+        if (hasAssessment) passedChecks++;
+        else findings.push({ patientId: p.id, tab: "assessment", level: "HIGH", msg: `${p.mrd_number} (${p.full_name}): Missing Form MRD-02 Initial Dental Assessment.` });
+
+        if (hasEstimate) passedChecks++;
+        else findings.push({ patientId: p.id, tab: "estimate", level: "HIGH", msg: `${p.mrd_number} (${p.full_name}): Missing Signed Treatment Estimate (Form MRD-02A / PRE.4).` });
+
+        if (hasLockedNote) passedChecks++;
+        else findings.push({ patientId: p.id, tab: "scribe", level: "HIGH", msg: `${p.mrd_number} (${p.full_name}): Missing locked SOAP Progress Note & Rx (Form MRD-03).` });
+
+        if (hasConsent) passedChecks++;
+        else findings.push({ patientId: p.id, tab: "consent", level: "HIGH", msg: `${p.mrd_number} (${p.full_name}): Missing Triple-Signed Informed Consent (Form MRD-05).` });
+
+        if (hasDischarge) passedChecks++;
+        else findings.push({ patientId: p.id, tab: "discharge", level: "MEDIUM", msg: `${p.mrd_number} (${p.full_name}): Missing Treatment Completion / Discharge Summary (Form MRD-08).` });
       });
+
+      const pct = totalChecks > 0 ? Math.round((passedChecks / totalChecks) * 100) : 0;
+      document.getElementById("kpi-score").textContent = pct + "%";
 
       const list = document.getElementById("audit-findings-list");
       if (allP.length === 0) {
@@ -1446,15 +3380,15 @@
         return;
       }
       if (findings.length === 0) {
-        list.innerHTML = `<div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg font-bold">✅ 100% MRD Compliance! Every registered patient has a locked SOAP note and signed digital consent.</div>`;
+        list.innerHTML = `<div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg font-bold">✅ 100% NABH MRD Compliance! Every patient dossier contains Initial Assessment, Signed Treatment Estimate, Locked SOAP & Rx, Triple-Signed Consent, and Discharge Summary.</div>`;
         return;
       }
 
       list.innerHTML = findings.map(f => `
         <div class="p-3 rounded-lg border ${f.level === 'HIGH' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-amber-50 border-amber-200 text-amber-900'} flex items-center justify-between gap-2">
           <span>⚠️ <strong>[${f.level}]</strong> ${f.msg}</span>
-          <button type="button" onclick="selectPatient('${f.patientId}'); switchTab('${f.level === 'HIGH' ? 'scribe' : 'consent'}')" class="bg-white border border-slate-300 px-2.5 py-1 rounded font-bold text-xs shadow-xs cursor-pointer">
-            Fix Now →
+          <button type="button" onclick="selectPatient('${f.patientId}'); switchTab('${f.tab}')" class="bg-white border border-slate-300 px-2.5 py-1 rounded font-bold text-xs shadow-xs cursor-pointer shrink-0">
+            Complete Form →
           </button>
         </div>
       `).join("");
