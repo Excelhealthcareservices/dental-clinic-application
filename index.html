@@ -6,8 +6,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#102A4C" />
-  <link id="pwa-manifest-link" rel="manifest" />
-  <title>Excel Dental MRD, Practice & Lab Suite v8.0 | Complete NABH Trilingual Edition</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Excel Dental MRD, Practice, Lab & Inventory Suite v9.0 | Complete NABH Trilingual Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -121,7 +122,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-base md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
-              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v8.0 • Complete Dental Suite</span>
+              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v9.0 • All-in-One Dental Suite</span>
             </div>
             <p class="text-xs text-amber-200">Powered by Excel Healthcare Service • Trilingual NABH Dental Accreditation Suite</p>
           </div>
@@ -235,14 +236,17 @@
           <button type="button" onclick="switchTab('lab')" id="tab-lab" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             🏭 10. Dental Lab
           </button>
+          <button type="button" onclick="switchTab('inventory')" id="tab-inventory" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            📦 11. Stock & Expiry
+          </button>
           <button type="button" onclick="switchTab('billing')" id="tab-billing" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            💳 11. Billing & Receipts
+            💳 12. Billing & Receipts
           </button>
           <button type="button" onclick="switchTab('registers')" id="tab-registers" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            ♨️ 12. HIC & Incident
+            ♨️ 13. HIC & Incident
           </button>
           <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            📊 13. MRD Audit
+            📊 14. MRD Audit
           </button>
         </nav>
 
@@ -899,6 +903,52 @@
           </div>
         </section>
 
+        <!-- Periodontal Charting & Treatment Stage / Milestone Tracker -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <div>
+              <h3 class="font-bold text-sapphire text-base">Form MRD-04B: Periodontal Pocket Depth (PPD), BOP & Treatment Milestones</h3>
+              <p class="text-xs text-slate-500">Log periodontal charting (probing depth, bleeding on probing, mobility) and track treatment plan stages.</p>
+            </div>
+            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/04B</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-sapphire mb-1">Tooth FDI / Sextant *</label>
+              <input type="text" id="perio-tooth" placeholder="e.g., 36 or Lower Anterior" class="w-full p-2 border rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="block font-bold text-sapphire mb-1">Pocket Depth (mm) & BOP</label>
+              <input type="text" id="perio-ppd" placeholder="e.g., 4mm pocket, BOP +ve" class="w-full p-2 border rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Mobility / Furcation Grade</label>
+              <select id="perio-mobility" class="w-full p-2 border rounded-lg bg-white text-sm">
+                <option value="Grade 0 (Physiologic)">Grade 0 (Physiologic)</option>
+                <option value="Grade I (<1mm horizontal)">Grade I (&lt;1mm horizontal)</option>
+                <option value="Grade II (>1mm horizontal)">Grade II (&gt;1mm horizontal)</option>
+                <option value="Grade III (Depressible / Vertical)">Grade III (Depressible / Vertical)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-teal mb-1">Treatment Stage / Milestone</label>
+              <select id="perio-stage" class="w-full p-2 border rounded-lg bg-white text-sm">
+                <option value="Planned">Planned</option>
+                <option value="In Progress (Sitting 1 Done)">In Progress (Sitting 1 Done)</option>
+                <option value="Lab / Prosthesis Awaiting">Lab / Prosthesis Awaiting</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" onclick="savePeriodontalMilestone()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow cursor-pointer">
+            + Save Periodontal & Milestone Entry
+          </button>
+
+          <div id="list-PERIO_MILESTONE" class="space-y-2 text-xs text-slate-600 pt-2"></div>
+        </div>
+
         <!-- ============================================================== -->
         <!-- TAB 6: TRILINGUAL PROCEDURE INFORMED CONSENT (FORM MRD-05)     -->
         <!-- ============================================================== -->
@@ -1409,7 +1459,52 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- TAB 11: BILLING, INVOICES & CLINIC DAILY REVENUE REPORT        -->
+        <!-- TAB 11: DENTAL INVENTORY, STOCK & EXPIRY TRACKER               -->
+        <!-- ============================================================== -->
+        <section id="view-inventory" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">📦 Dental Consumables, Materials & Expiry Stock Tracker</h3>
+                <p class="text-xs text-slate-500">Track LA cartridges, composite resins, endo files, impression materials, gloves & sterilization pouches with low-stock alerts.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">IMS / Stock Control</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Material / Item Name *</label>
+                <input type="text" id="inv-item-name" placeholder="e.g., Lignocaine 2% Cartridges (Box of 50)" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Current Stock Qty *</label>
+                <input type="number" id="inv-qty" value="10" min="0" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-amber-700 mb-1">Reorder Alert Threshold</label>
+                <input type="number" id="inv-min-qty" value="5" min="0" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Batch / Expiry Date</label>
+                <input type="date" id="inv-expiry" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+            </div>
+
+            <button type="button" onclick="saveInventoryItem()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              📦 Add / Log Stock Item
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Clinic Stock & Expiry Register</h4>
+            <div id="inventory-list" class="space-y-2.5 text-xs">
+              <p class="text-slate-400">Loading inventory items...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 12: BILLING, INVOICES & CLINIC DAILY REVENUE REPORT        -->
         <!-- ============================================================== -->
         <section id="view-billing" class="hidden space-y-4">
           <!-- Patient Financial KPI Strip -->
@@ -1577,6 +1672,9 @@
                 </button>
                 <button type="button" onclick="loadClinicRevenueReport()" class="px-3 py-1.5 rounded bg-teal text-white font-bold cursor-pointer">
                   🔄 Refresh Tally
+                </button>
+                <button type="button" onclick="exportBillingLedgerCSV()" class="px-3 py-1.5 rounded bg-sapphire text-white font-bold cursor-pointer">
+                  📥 Export Ledger CSV
                 </button>
               </div>
             </div>
@@ -2372,7 +2470,7 @@
     }
 
     function switchTab(tabName) {
-      var tabs = ["appointments", "assessment", "estimate", "subsequent", "scribe", "odontogram", "consent", "safety", "radiology", "discharge", "lab", "billing", "registers", "audit"];
+      var tabs = ["appointments", "assessment", "estimate", "subsequent", "scribe", "odontogram", "consent", "safety", "radiology", "discharge", "lab", "inventory", "billing", "registers", "audit"];
       for (var i = 0; i < tabs.length; i++) {
         var t = tabs[i];
         document.getElementById("view-" + t).classList.add("hidden");
@@ -2387,6 +2485,7 @@
       if (tabName === "odontogram" && typeof renderOdontogramGrid === "function") renderOdontogramGrid();
       if (tabName === "appointments" && typeof renderAppointmentsList === "function") { renderAppointmentsList(); refreshRecallAndDuesList(); }
       if (tabName === "billing" && typeof loadClinicRevenueReport === "function") loadClinicRevenueReport();
+      if (tabName === "inventory" && typeof renderInventoryList === "function") renderInventoryList();
     }
 
     function fillSampleDictation() {
@@ -3011,6 +3110,10 @@
           <p><strong>Tooth ${f.form_data.tooth} (${f.form_data.protocol})</strong> • Irrigant: ${f.form_data.irrigant} • Obturation: ${f.form_data.obturation}</p>
           <p class="text-[11px] text-slate-700 mt-0.5">${(f.form_data.canals || []).map(c => `${c.canal}: AWL ${c.awl || '-'} / RWL ${c.rwl || '-'} (MAF ${c.maf || '-'})`).join(" | ")}</p>
         </div>
+      `);
+
+      renderFormList("PERIO_MILESTONE", f => `
+        <p><strong>Tooth/Sextant ${f.form_data.tooth}</strong> • PPD/BOP: <strong>${f.form_data.ppd || '-'}</strong> • Mobility: ${f.form_data.mobility || '-'} • Stage: <span class="text-teal font-bold">${f.form_data.stage || '-'}</span></p>
       `);
 
       renderFormList("DISCHARGE_REFERRAL", f => `
@@ -3891,6 +3994,7 @@
     }
 
     let allAppointments = [];
+    let allInventoryItems = [];
     let billingItems = [
       { proc: "Consultation & Digital RVG X-Ray", tooth: "36", qty: 1, fee: 500 }
     ];
@@ -4315,27 +4419,15 @@
 
 
     // --------------------------------------------------------------
-    // PWA MANIFEST SETUP (INSTALLABLE ON IPAD / ANDROID / DESKTOP)
+    // SERVICE WORKER REGISTRATION (FOR PLAY STORE PWA / TWA & OFFLINE)
     // --------------------------------------------------------------
-    (function setupPWAManifest() {
-      const manifest = {
-        name: "Excel Dental MRD & Voice Scribe",
-        short_name: "Excel Dental",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#102A4C",
-        theme_color: "#102A4C",
-        icons: [{
-          src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,4 92,27 92,73 50,96 8,73 8,27' fill='%23102A4C' stroke='%23C59B27' stroke-width='6'/><polygon points='50,14 83,32 83,68 50,86 17,68 17,32' fill='%230D7377'/></svg>",
-          sizes: "192x192",
-          type: "image/svg+xml"
-        }]
-      };
-      const link = document.getElementById("pwa-manifest-link");
-      if (link) {
-        link.setAttribute("href", "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest)));
-      }
-    })();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("sw.js").catch(function(err) {
+          console.warn("SW registration notice:", err);
+        });
+      });
+    }
 
     // --------------------------------------------------------------
     // PEDIATRIC PRIMARY DENTITION (51-85) & MIXED DENTITION MODE
@@ -4635,6 +4727,142 @@
       if (document.getElementById("rev-tot-cash")) document.getElementById("rev-tot-cash").textContent = cash.toLocaleString("en-IN");
     }
 
+
+    // --------------------------------------------------------------
+    // PERIODONTAL CHARTING & TREATMENT MILESTONE TRACKER (V9.0)
+    // --------------------------------------------------------------
+    async function savePeriodontalMilestone() {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return;
+      }
+      const tooth = document.getElementById("perio-tooth").value.trim();
+      if (!tooth) {
+        alert("Please enter the Tooth FDI or sextant.");
+        return;
+      }
+      const payload = {
+        tooth: tooth,
+        ppd: document.getElementById("perio-ppd").value.trim(),
+        mobility: document.getElementById("perio-mobility").value,
+        stage: document.getElementById("perio-stage").value
+      };
+      const ok = await saveNABHForm("PERIO_MILESTONE", "Periodontal & Milestone (" + tooth + ")", payload);
+      if (ok) {
+        document.getElementById("perio-tooth").value = "";
+        document.getElementById("perio-ppd").value = "";
+        alert("✅ Periodontal & Treatment Milestone saved!");
+      }
+    }
+
+    // --------------------------------------------------------------
+    // DENTAL INVENTORY, STOCK & EXPIRY TRACKER (V9.0)
+    // --------------------------------------------------------------
+    let allInventoryItems = [];
+
+    async function saveInventoryItem() {
+      const name = document.getElementById("inv-item-name").value.trim();
+      const qty = parseInt(document.getElementById("inv-qty").value, 10);
+      const minQty = parseInt(document.getElementById("inv-min-qty").value, 10) || 5;
+      const expiry = document.getElementById("inv-expiry").value || "N/A";
+      if (!name || isNaN(qty)) {
+        alert("Please enter the Material Name and Stock Quantity.");
+        return;
+      }
+      const today = new Date().toISOString().split("T")[0];
+      const prof = getClinicProfile();
+      const { error } = await db
+        .from("clinic_registers")
+        .insert([{
+          log_type: "INVENTORY_STOCK",
+          log_date: today,
+          details_json: { item_name: name, qty: qty, min_qty: minQty, expiry: expiry },
+          recorded_by: prof.doctor
+        }]);
+      if (error) {
+        alert("Error saving inventory item: " + error.message);
+        return;
+      }
+      document.getElementById("inv-item-name").value = "";
+      alert("✅ Stock item logged in Clinic Inventory!");
+      await loadRegisterLogs();
+    }
+
+    async function adjustInventoryQty(regId, delta) {
+      const target = allInventoryItems.find(x => x.id === regId);
+      if (!target) return;
+      const nextQty = Math.max(0, (Number(target.details_json.qty) || 0) + delta);
+      const updated = Object.assign({}, target.details_json, { qty: nextQty });
+      const { error } = await db
+        .from("clinic_registers")
+        .update({ details_json: updated })
+        .eq("id", regId);
+      if (error) {
+        alert("Error updating stock: " + error.message);
+        return;
+      }
+      await loadRegisterLogs();
+    }
+
+    function renderInventoryList() {
+      const container = document.getElementById("inventory-list");
+      if (!container) return;
+      if (allInventoryItems.length === 0) {
+        container.innerHTML = `<p class="text-slate-400">No inventory stock items added yet.</p>`;
+        return;
+      }
+      const todayStr = new Date().toISOString().split("T")[0];
+      container.innerHTML = allInventoryItems.map(item => {
+        const d = item.details_json;
+        const qty = Number(d.qty) || 0;
+        const minQty = Number(d.min_qty) || 5;
+        const isLow = qty <= minQty;
+        const isExpired = d.expiry && d.expiry !== "N/A" && d.expiry < todayStr;
+        return `
+          <div class="p-3 rounded-lg border ${isExpired ? 'border-red-300 bg-red-50' : (isLow ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-slate-50')} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-bold text-sm text-sapphire">${d.item_name}</span>
+              <span class="ml-2 text-xs font-extrabold px-2 py-0.5 rounded-full ${isLow ? 'bg-red-600 text-white' : 'bg-teal text-white'}">Qty: ${qty}</span>
+              ${isLow ? `<span class="ml-1.5 text-[11px] font-bold text-red-700">⚠️ Low Stock (Min: ${minQty})</span>` : ''}
+              ${isExpired ? `<span class="ml-1.5 text-[11px] font-bold text-red-700">⚠️ EXPIRED (${d.expiry})</span>` : `<span class="ml-2 text-[11px] text-slate-600">Exp: ${d.expiry}</span>`}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustInventoryQty('${item.id}', -1)" class="px-2.5 py-1 rounded bg-white border border-slate-300 font-bold text-xs cursor-pointer">-1</button>
+              <button type="button" onclick="adjustInventoryQty('${item.id}', 1)" class="px-2.5 py-1 rounded bg-white border border-slate-300 font-bold text-xs cursor-pointer">+1</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function exportBillingLedgerCSV() {
+      if (!db) return;
+      const { data } = await db.from("nabh_mrd_forms").select("*").eq("form_type", "BILLING_INVOICE");
+      const rows = (data || []).map(b => {
+        const d = b.form_data || {};
+        const pat = patients.find(p => p.id === b.patient_id);
+        return [
+          `"${d.invoice_no || ''}"`,
+          `"${(b.created_at || '').split('T')[0]}"`,
+          `"${pat ? pat.mrd_number : ''}"`,
+          `"${pat ? (pat.full_name || '').replace(/"/g, '""') : ''}"`,
+          d.net_payable || 0,
+          d.amount_paid || 0,
+          d.balance_due || 0,
+          `"${d.payment_mode || ''}"`,
+          `"${(d.txn_ref || '').replace(/"/g, '""')}"`
+        ].join(",");
+      });
+      const headers = ["Invoice_No", "Date", "MRD_No", "Patient_Name", "Net_Payable", "Amount_Paid", "Balance_Due", "Payment_Mode", "Txn_Ref"];
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `Excel_Dental_Billing_Ledger_${new Date().toISOString().split("T")[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     async function loadRegisterLogs() {
       const { data } = await db
         .from("clinic_registers")
@@ -4645,10 +4873,12 @@
       const allRows = data || [];
       allAppointments = allRows.filter(r => r.log_type === "APPOINTMENT");
       allLabOrders = allRows.filter(r => r.log_type === "LAB_ORDER");
+      allInventoryItems = allRows.filter(r => r.log_type === "INVENTORY_STOCK");
       renderAppointmentsList();
       renderLabOrdersList();
+      renderInventoryList();
 
-      const regOnly = allRows.filter(r => r.log_type !== "APPOINTMENT" && r.log_type !== "LAB_ORDER").slice(0, 12);
+      const regOnly = allRows.filter(r => r.log_type !== "APPOINTMENT" && r.log_type !== "LAB_ORDER" && r.log_type !== "INVENTORY_STOCK").slice(0, 12);
       const container = document.getElementById("register-logs-list");
       if (regOnly.length === 0) {
         container.innerHTML = `<p class="text-slate-400">No autoclave, BMW, or incident logs entered yet.</p>`;
