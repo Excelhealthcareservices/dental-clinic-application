@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Excel Dental MRD, Appointments & Billing v7.0 | Complete Trilingual NABH Suite</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#102A4C" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <title>Excel Dental MRD, Practice & Lab Suite v8.0 | Complete NABH Trilingual Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -117,7 +121,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-base md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD & VOICE SCRIBE</h1>
-              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v7.0 • MRD + Appts + Billing</span>
+              <span class="text-[11px] uppercase tracking-wider bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v8.0 • Complete Dental Suite</span>
             </div>
             <p class="text-xs text-amber-200">Powered by Excel Healthcare Service • Trilingual NABH Dental Accreditation Suite</p>
           </div>
@@ -228,14 +232,17 @@
           <button type="button" onclick="switchTab('discharge')" id="tab-discharge" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             📄 9. Discharge
           </button>
+          <button type="button" onclick="switchTab('lab')" id="tab-lab" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            🏭 10. Dental Lab
+          </button>
           <button type="button" onclick="switchTab('billing')" id="tab-billing" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            💳 10. Billing & Receipts
+            💳 11. Billing & Receipts
           </button>
           <button type="button" onclick="switchTab('registers')" id="tab-registers" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            ♨️ 11. HIC & Incident
+            ♨️ 12. HIC & Incident
           </button>
           <button type="button" onclick="switchTab('audit')" id="tab-audit" class="tab-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
-            📊 12. MRD Audit
+            📊 13. MRD Audit
           </button>
         </nav>
 
@@ -372,6 +379,22 @@
             </div>
             <div id="appointments-queue-list" class="space-y-2.5 text-xs">
               <p class="text-slate-400">Loading appointments...</p>
+            </div>
+          </div>
+
+          <!-- Automated 6-Month Hygiene Recall & Pending Balance Due List -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+              <div>
+                <h4 class="font-bold text-sapphire text-sm uppercase">🔔 Automated Follow-Up, Pending Dues & 6-Month Recall List</h4>
+                <p class="text-xs text-slate-500">Identifies patients with pending balances, incomplete treatment plans, or due for 6-month scaling/checkup recall.</p>
+              </div>
+              <button type="button" onclick="refreshRecallAndDuesList()" class="bg-teal text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                🔄 Refresh Recall List
+              </button>
+            </div>
+            <div id="recall-dues-list" class="space-y-2 text-xs">
+              <p class="text-slate-400">Click "Refresh Recall List" to scan patient balances and recall dates.</p>
             </div>
           </div>
         </section>
@@ -823,37 +846,56 @@
           </div>
         </section>
 
-        <!-- ============================================================== -->
-        <!-- TAB 5: INTERACTIVE 32-TOOTH FDI ODONTOGRAM                     -->
+          <!-- ============================================================== -->
+        <!-- TAB 5: INTERACTIVE ADULT (32) + PEDIATRIC (51-85) ODONTOGRAM   -->
         <!-- ============================================================== -->
         <section id="view-odontogram" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
             <div>
-              <h3 class="font-bold text-sapphire text-base">Form MRD-04: Interactive Adult FDI Odontogram (32 Teeth)</h3>
-              <p class="text-xs text-slate-500">Select a condition below, then click any tooth to save directly to the patient's cloud MRD.</p>
+              <h3 class="font-bold text-sapphire text-base">Form MRD-04: Interactive Adult (11–48) & Pediatric (51–85) FDI Odontogram</h3>
+              <p class="text-xs text-slate-500">Switch between Permanent, Primary (Deciduous), or Mixed Dentition, select a condition, and tap any tooth.</p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-xs">
               <button type="button" onclick="setToothBrush('Healthy')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-white border-slate-300 cursor-pointer">Healthy</button>
               <button type="button" onclick="setToothBrush('Caries')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-red-100 text-red-800 border-red-300 cursor-pointer">Caries</button>
-              <button type="button" onclick="setToothBrush('RCT')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-amber-100 text-amber-800 border-amber-300 cursor-pointer">RCT</button>
-              <button type="button" onclick="setToothBrush('Crown')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-blue-100 text-blue-800 border-blue-300 cursor-pointer">Crown</button>
+              <button type="button" onclick="setToothBrush('RCT')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-amber-100 text-amber-800 border-amber-300 cursor-pointer">RCT / Pulpectomy</button>
+              <button type="button" onclick="setToothBrush('Crown')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-blue-100 text-blue-800 border-blue-300 cursor-pointer">Crown / SSC</button>
               <button type="button" onclick="setToothBrush('Extraction')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-purple-100 text-purple-800 border-purple-300 cursor-pointer">Extraction</button>
               <button type="button" onclick="setToothBrush('Implant')" class="brush-btn px-2.5 py-1 rounded border font-semibold bg-teal-100 text-teal-800 border-teal-300 cursor-pointer">Implant</button>
             </div>
           </div>
 
-          <div class="mb-3 text-xs font-semibold text-teal">
-            Active Marker Tool: <span id="active-brush-label" class="underline font-bold">Caries</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="text-xs font-semibold text-teal">
+              Active Marker Tool: <span id="active-brush-label" class="underline font-bold">Caries</span>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border text-xs">
+              <button type="button" onclick="setDentitionMode('permanent')" id="dent-mode-permanent" class="px-2.5 py-1 rounded font-bold bg-sapphire text-white cursor-pointer">Permanent (32)</button>
+              <button type="button" onclick="setDentitionMode('primary')" id="dent-mode-primary" class="px-2.5 py-1 rounded font-semibold text-slate-700 hover:bg-white cursor-pointer">Pediatric Primary (51–85)</button>
+              <button type="button" onclick="setDentitionMode('mixed')" id="dent-mode-mixed" class="px-2.5 py-1 rounded font-semibold text-slate-700 hover:bg-white cursor-pointer">Mixed Dentition</button>
+            </div>
           </div>
 
-          <div class="mb-6">
-            <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Upper Arch (Maxillary — Right 18–11 | Left 21–28)</p>
-            <div id="upper-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+          <div id="permanent-dentition-block">
+            <div class="mb-5">
+              <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Upper Permanent Arch (Maxillary — Right 18–11 | Left 21–28)</p>
+              <div id="upper-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+            </div>
+            <div class="mb-4">
+              <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Lower Permanent Arch (Mandibular — Right 48–41 | Left 31–38)</p>
+              <div id="lower-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+            </div>
           </div>
 
-          <div>
-            <p class="text-center text-xs font-bold text-slate-400 uppercase mb-2">Lower Arch (Mandibular — Right 48–41 | Left 31–38)</p>
-            <div id="lower-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+          <div id="primary-dentition-block" class="hidden pt-3 border-t border-dashed border-slate-300">
+            <div class="mb-5">
+              <p class="text-center text-xs font-bold text-purple-700 uppercase mb-2">Upper Pediatric Primary Arch (Right 55–51 | Left 61–65)</p>
+              <div id="upper-primary-arch" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-3xl mx-auto"></div>
+            </div>
+            <div>
+              <p class="text-center text-xs font-bold text-purple-700 uppercase mb-2">Lower Pediatric Primary Arch (Right 85–81 | Left 71–75)</p>
+              <div id="lower-primary-arch" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-3xl mx-auto"></div>
+            </div>
           </div>
         </section>
 
@@ -997,8 +1039,92 @@
             </button>
           </div>
 
+          <!-- Endodontic Working Length & Obturation Record (Form MRD-06B) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">Form MRD-06B: Endodontic Working Length & Obturation Record</h3>
+                <p class="text-xs text-slate-500">Clinical canal-by-canal apex locator/radiographic working lengths, Master Apical File (MAF) & sealer log.</p>
+              </div>
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded border">Doc No: EHS/MRD/06B</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-3 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Tooth FDI *</label>
+                <input type="text" id="endo-tooth" placeholder="e.g., 36" class="w-full p-2 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Protocol Type</label>
+                <select id="endo-type" class="w-full p-2 border rounded-lg bg-white text-sm">
+                  <option value="Single-Sitting RCT">Single-Sitting RCT</option>
+                  <option value="Multi-Visit RCT">Multi-Visit RCT</option>
+                  <option value="Re-RCT (Endodontic Retreatment)">Re-RCT (Retreatment)</option>
+                  <option value="Pediatric Pulpectomy">Pediatric Pulpectomy</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Irrigants & Medicament</label>
+                <input type="text" id="endo-irrigant" value="3% NaOCl + 17% EDTA + Saline" class="w-full p-2 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-teal mb-1">Obturation & Sealer</label>
+                <input type="text" id="endo-obturation" value="Single Cone GP + Bioceramic Sealer" class="w-full p-2 border rounded-lg text-sm" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto mb-3 border border-slate-200 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-100 text-sapphire">
+                  <tr>
+                    <th class="p-2">Canal Name</th>
+                    <th class="p-2">Reference Cusp</th>
+                    <th class="p-2">Apex Locator WL (mm)</th>
+                    <th class="p-2">Radiographic WL (mm)</th>
+                    <th class="p-2">Master Apical File (MAF)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="p-1.5"><input type="text" id="endo-c1-name" value="MB (Mesiobuccal)" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c1-ref" placeholder="MB Cusp" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c1-awl" placeholder="19.5 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c1-rwl" placeholder="19.5 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c1-maf" placeholder="25 / .06" class="w-full p-1.5 border rounded" /></td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5"><input type="text" id="endo-c2-name" value="ML (Mesiolingual)" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c2-ref" placeholder="ML Cusp" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c2-awl" placeholder="19.0 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c2-rwl" placeholder="19.0 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c2-maf" placeholder="25 / .06" class="w-full p-1.5 border rounded" /></td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5"><input type="text" id="endo-c3-name" value="Distal / Palatal" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c3-ref" placeholder="DB Cusp" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c3-awl" placeholder="20.5 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c3-rwl" placeholder="20.5 mm" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c3-maf" placeholder="30 / .06" class="w-full p-1.5 border rounded" /></td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5"><input type="text" id="endo-c4-name" placeholder="Optional 4th Canal (MB2 / DL)" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c4-ref" placeholder="-" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c4-awl" placeholder="-" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c4-rwl" placeholder="-" class="w-full p-1.5 border rounded" /></td>
+                    <td class="p-1.5"><input type="text" id="endo-c4-maf" placeholder="-" class="w-full p-1.5 border rounded" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <button type="button" onclick="saveEndoRecord()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              🦷 Save & Lock Endodontic Canal Chart
+            </button>
+          </div>
+
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Surgical Checklists & LA Records</h4>
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Surgical Checklists, LA & Endodontic Records</h4>
+            <div id="list-ENDO_RECORD" class="space-y-2 text-xs text-slate-600 mb-3"></div>
             <div id="list-SURGICAL_CHECKLIST" class="space-y-2 text-xs text-slate-600">
               <p class="text-slate-400">No surgical safety records for this patient yet.</p>
             </div>
@@ -1057,8 +1183,17 @@
               </div>
             </div>
 
+            <div class="mb-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+              <label class="block font-bold text-sapphire uppercase mb-1">Attach Digital RVG X-Ray / OPG / Intraoral Photo (Optional — Auto-Compressed)</label>
+              <div class="flex flex-wrap items-center gap-3">
+                <input type="file" id="rad-image-input" accept="image/*" onchange="handleRadiologyImageSelect(event)" class="text-xs" />
+                <span id="rad-img-status" class="text-slate-500">Supports JPG, PNG, WebP or Tablet Camera capture.</span>
+              </div>
+              <img id="rad-img-preview" class="hidden mt-2 h-28 rounded border bg-white p-1" alt="X-Ray Preview" />
+            </div>
+
             <button type="button" onclick="saveRadiologyLog()" class="bg-teal hover:bg-teal-800 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
-              ☢️ Log Dental X-Ray & Radiation Protection
+              ☢️ Log Dental X-Ray, Photo & Radiation Protection
             </button>
           </div>
 
@@ -1211,7 +1346,70 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- TAB 10: BILLING, INVOICES & PAYMENT RECEIPTS                   -->
+        <!-- TAB 10: DENTAL LAB & PROSTHESIS TRACKING REGISTER              -->
+        <!-- ============================================================== -->
+        <section id="view-lab" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-200">
+              <div>
+                <h3 class="font-bold text-sapphire text-base">🏭 Dental Lab & Prosthesis Order Tracker (NABH Outsourced Services)</h3>
+                <p class="text-xs text-slate-500">Track crown/bridge/aligner impressions sent to dental labs, Vita shades, trial dates, delivery status & lab bills.</p>
+              </div>
+              <button type="button" onclick="fillActivePatientForLab()" class="text-xs font-bold bg-teal/10 text-teal border border-teal/30 px-3 py-1.5 rounded-lg hover:bg-teal hover:text-white transition cursor-pointer">
+                + Fill Active Patient
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Patient Name *</label>
+                <input type="text" id="lab-patient-name" placeholder="e.g., Rajeshbhai Patel" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire mb-1">External Dental Lab Name *</label>
+                <input type="text" id="lab-name" placeholder="e.g., Dentcare / Illusion Dental Lab" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-sapphire mb-1">Prosthesis / Appliance Type</label>
+                <select id="lab-prosthesis" class="w-full p-2.5 border rounded-lg bg-white text-sm">
+                  <option value="Full-Contour Zirconia Crown">Full-Contour Zirconia Crown</option>
+                  <option value="Layered E-Max / Zirconia Bridge">Layered E-Max / Zirconia Bridge</option>
+                  <option value="PFM (Porcelain Fused to Metal) Crown">PFM (Porcelain Fused to Metal) Crown</option>
+                  <option value="Implant Custom Abutment + Screw-Retained Crown">Implant Custom Abutment + Crown</option>
+                  <option value="Flexible / Acrylic Complete Denture">Flexible / Acrylic Complete Denture</option>
+                  <option value="Clear Aligner / Night Guard">Clear Aligner / Night Guard</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Tooth FDI & Vita Shade</label>
+                <input type="text" id="lab-shade" placeholder="e.g., Tooth 36 • Shade A2" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Expected Delivery / Trial Date</label>
+                <input type="date" id="lab-due-date" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Lab Charge (₹) & Instructions</label>
+                <input type="text" id="lab-cost-notes" placeholder="e.g., ₹2,200 • Check occlusal clearance" class="w-full p-2.5 border rounded-lg text-sm" />
+              </div>
+            </div>
+
+            <button type="button" onclick="saveLabOrder()" class="bg-sapphire hover:bg-slate-900 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-lg shadow cursor-pointer">
+              🏭 Log Dental Lab Order
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Active & Completed Dental Lab Orders</h4>
+            <div id="lab-orders-list" class="space-y-2.5 text-xs">
+              <p class="text-slate-400">Loading lab orders...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 11: BILLING, INVOICES & CLINIC DAILY REVENUE REPORT        -->
         <!-- ============================================================== -->
         <section id="view-billing" class="hidden space-y-4">
           <!-- Patient Financial KPI Strip -->
@@ -1362,6 +1560,31 @@
             <h4 class="font-bold text-sapphire text-sm uppercase mb-3">Saved Invoices & Payment Receipts for Active Patient</h4>
             <div id="list-BILLING_INVOICE" class="space-y-2.5 text-xs text-slate-600">
               <p class="text-slate-400">Select a patient to view billing history.</p>
+            </div>
+          </div>
+
+          <!-- Clinic-Wide Daily Cash / UPI Collection & Revenue Report -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+              <div>
+                <h4 class="font-bold text-sapphire text-sm uppercase">📊 Clinic-Wide Daily Revenue & Cash / UPI Tally (All Patients)</h4>
+                <p class="text-xs text-slate-500">End-of-day collection summary across all clinic patients.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <input type="date" id="rev-filter-date" onchange="loadClinicRevenueReport()" class="p-1.5 border rounded-lg bg-white" />
+                <button type="button" onclick="document.getElementById('rev-filter-date').value=''; loadClinicRevenueReport();" class="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold border cursor-pointer">
+                  All-Time Tally
+                </button>
+                <button type="button" onclick="loadClinicRevenueReport()" class="px-3 py-1.5 rounded bg-teal text-white font-bold cursor-pointer">
+                  🔄 Refresh Tally
+                </button>
+              </div>
+            </div>
+            <div id="clinic-revenue-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border"><span class="text-slate-500">Clinic Billed:</span><p class="text-lg font-bold text-sapphire">₹ <span id="rev-tot-billed">0</span></p></div>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200"><span class="text-emerald-800">Total Collected:</span><p class="text-lg font-bold text-emerald-700">₹ <span id="rev-tot-paid">0</span></p></div>
+              <div class="p-3 rounded-lg bg-blue-50 border border-blue-200"><span class="text-blue-800">UPI / Card / Bank:</span><p class="text-lg font-bold text-blue-700">₹ <span id="rev-tot-digital">0</span></p></div>
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200"><span class="text-amber-800">Cash Collected:</span><p class="text-lg font-bold text-amber-800">₹ <span id="rev-tot-cash">0</span></p></div>
             </div>
           </div>
         </section>
@@ -1543,6 +1766,11 @@
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">State Dental Council / DCI Reg. No.</label>
           <input type="text" id="cfg-regno" placeholder="e.g., GDC-A-14892" class="w-full p-2.5 border rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-teal mb-1">Clinic Branch / Multi-Clinic Isolation ID</label>
+          <input type="text" id="cfg-clinic-id" placeholder="e.g., CLINIC-MAIN (Leave default for single clinic)" class="w-full p-2.5 border rounded-lg" />
+          <p class="text-[11px] text-slate-500 mt-0.5">Separates patient queues when multiple clinics share the same app URL.</p>
         </div>
         <button type="button" onclick="saveClinicProfile()" class="w-full bg-sapphire hover:bg-slate-900 text-white font-bold py-2.5 rounded-lg cursor-pointer">
           Save Profile for Print & MRD Stamps
@@ -2088,7 +2316,8 @@
         clinic: localStorage.getItem("ehs_clinic_name") || "EXCEL HEALTHCARE SERVICE — DENTAL CLINIC",
         address: localStorage.getItem("ehs_clinic_addr") || "B-1/502, Neha Appt., Nr. Sola Bridge, Ahmedabad-380061 | Ph: 9879518106",
         doctor: localStorage.getItem("ehs_doctor_name") || "Authorized Dental Surgeon",
-        regno: localStorage.getItem("ehs_doctor_reg") || "Reg. No. Verified"
+        regno: localStorage.getItem("ehs_doctor_reg") || "Reg. No. Verified",
+        clinicId: localStorage.getItem("ehs_clinic_id") || "CLINIC-MAIN"
       };
     }
 
@@ -2098,6 +2327,8 @@
       document.getElementById("cfg-address").value = p.address;
       document.getElementById("cfg-doctor").value = p.doctor;
       document.getElementById("cfg-regno").value = p.regno;
+      var cid = document.getElementById("cfg-clinic-id");
+      if (cid) cid.value = p.clinicId;
       document.getElementById("clinic-profile-modal").style.display = "flex";
     }
 
@@ -2110,11 +2341,14 @@
       localStorage.setItem("ehs_clinic_addr", document.getElementById("cfg-address").value.trim() || "");
       localStorage.setItem("ehs_doctor_name", document.getElementById("cfg-doctor").value.trim() || "Authorized Dental Surgeon");
       localStorage.setItem("ehs_doctor_reg", document.getElementById("cfg-regno").value.trim() || "");
+      var cid = document.getElementById("cfg-clinic-id");
+      if (cid) localStorage.setItem("ehs_clinic_id", cid.value.trim() || "CLINIC-MAIN");
       var docInput = document.getElementById("consent-doctor");
       if (docInput) docInput.value = getClinicProfile().doctor + " (" + getClinicProfile().regno + ")";
       updateConsentText();
       closeClinicSettingsModal();
-      alert("✅ Clinic & Doctor Profile saved for all NABH MRD forms and printouts!");
+      if (typeof loadPatients === "function") loadPatients();
+      alert("✅ Clinic & Doctor Profile saved!");
     }
 
     function openNewPatientModal() {
@@ -2138,7 +2372,7 @@
     }
 
     function switchTab(tabName) {
-      var tabs = ["appointments", "assessment", "estimate", "subsequent", "scribe", "odontogram", "consent", "safety", "radiology", "discharge", "billing", "registers", "audit"];
+      var tabs = ["appointments", "assessment", "estimate", "subsequent", "scribe", "odontogram", "consent", "safety", "radiology", "discharge", "lab", "billing", "registers", "audit"];
       for (var i = 0; i < tabs.length; i++) {
         var t = tabs[i];
         document.getElementById("view-" + t).classList.add("hidden");
@@ -2151,7 +2385,8 @@
 
       if (tabName === "audit" && typeof runMRDAudit === "function") runMRDAudit();
       if (tabName === "odontogram" && typeof renderOdontogramGrid === "function") renderOdontogramGrid();
-      if (tabName === "appointments" && typeof renderAppointmentsList === "function") renderAppointmentsList();
+      if (tabName === "appointments" && typeof renderAppointmentsList === "function") { renderAppointmentsList(); refreshRecallAndDuesList(); }
+      if (tabName === "billing" && typeof loadClinicRevenueReport === "function") loadClinicRevenueReport();
     }
 
     function fillSampleDictation() {
@@ -2762,8 +2997,20 @@
       `);
 
       renderFormList("RADIOLOGY_LOG", f => `
-        <p><strong>${f.form_data.modality}</strong> — Region: ${f.form_data.region} | Justification: ${f.form_data.indication || '-'}</p>
-        <p><strong>AERB Safety:</strong> ${f.form_data.shield} | Pregnancy Screen: ${f.form_data.pregnancy} | <strong>Findings:</strong> ${f.form_data.findings || '-'}</p>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p><strong>${f.form_data.modality}</strong> — Region: ${f.form_data.region} | Justification: ${f.form_data.indication || '-'}</p>
+            <p><strong>AERB Safety:</strong> ${f.form_data.shield} | Pregnancy Screen: ${f.form_data.pregnancy} | <strong>Findings:</strong> ${f.form_data.findings || '-'}</p>
+          </div>
+          ${f.form_data.image_data ? `<a href="${f.form_data.image_data}" target="_blank" title="Click to enlarge"><img src="${f.form_data.image_data}" class="h-16 rounded border bg-white p-0.5 shadow-xs"/></a>` : ''}
+        </div>
+      `);
+
+      renderFormList("ENDO_RECORD", f => `
+        <div>
+          <p><strong>Tooth ${f.form_data.tooth} (${f.form_data.protocol})</strong> • Irrigant: ${f.form_data.irrigant} • Obturation: ${f.form_data.obturation}</p>
+          <p class="text-[11px] text-slate-700 mt-0.5">${(f.form_data.canals || []).map(c => `${c.canal}: AWL ${c.awl || '-'} / RWL ${c.rwl || '-'} (MAF ${c.maf || '-'})`).join(" | ")}</p>
+        </div>
       `);
 
       renderFormList("DISCHARGE_REFERRAL", f => `
@@ -3071,12 +3318,18 @@
         indication: document.getElementById("rad-indication").value.trim(),
         shield: document.getElementById("rad-shield").value,
         pregnancy: document.getElementById("rad-preg").value,
-        findings: document.getElementById("rad-findings").value.trim()
+        findings: document.getElementById("rad-findings").value.trim(),
+        image_data: pendingRadiologyImageData || null
       };
       const ok = await saveNABHForm("RADIOLOGY_LOG", "Form MRD-07: Radiology & AERB Safety Log", payload);
       if (ok) {
         document.getElementById("rad-region").value = "";
-        alert("✅ Dental X-Ray & AERB Radiation Protection Log (Form MRD-07) saved!");
+        pendingRadiologyImageData = "";
+        const prev = document.getElementById("rad-img-preview");
+        if (prev) { prev.src = ""; prev.classList.add("hidden"); }
+        const inp = document.getElementById("rad-image-input");
+        if (inp) inp.value = "";
+        alert("✅ Dental X-Ray, Image & AERB Radiation Protection Log (Form MRD-07) saved!");
       }
     }
 
@@ -3378,6 +3631,8 @@
       };
       renderRow(UPPER_FDI, "upper-arch");
       renderRow(LOWER_FDI, "lower-arch");
+      renderRow(UPPER_PRIMARY_FDI, "upper-primary-arch");
+      renderRow(LOWER_PRIMARY_FDI, "lower-primary-arch");
     }
 
     async function toggleTooth(fdi) {
@@ -3734,23 +3989,14 @@
       const prof = getClinicProfile();
       const phone = (d.phone || "").replace(/\D/g, "");
       const formattedPhone = phone.length === 10 ? "91" + phone : phone;
-      const msg = `*APPOINTMENT CONFIRMATION — ${prof.clinic}*
-` +
-        `Dear ${d.patient_name},
-` +
-        `Your dental appointment is scheduled:
-` +
-        `📅 Date: *${a.log_date}*
-` +
-        `⏰ Time: *${d.time_slot}* (${d.duration || '30 mins'})
-` +
-        `🦷 Purpose: ${d.purpose}
-` +
-        `🩺 Doctor: ${prof.doctor}
-` +
-        `📍 ${prof.address}
-
-` +
+      const msg = `*APPOINTMENT CONFIRMATION — ${prof.clinic}*\n` +
+        `Dear ${d.patient_name},\n` +
+        `Your dental appointment is scheduled:\n` +
+        `📅 Date: *${a.log_date}*\n` +
+        `⏰ Time: *${d.time_slot}* (${d.duration || '30 mins'})\n` +
+        `🦷 Purpose: ${d.purpose}\n` +
+        `🩺 Doctor: ${prof.doctor}\n` +
+        `📍 ${prof.address}\n\n` +
         `_Please arrive 10 mins early. Reply to reschedule._`;
       const url = formattedPhone
         ? `https://wa.me/${formattedPhone}?text=${encodeURIComponent(msg)}`
@@ -4050,32 +4296,343 @@
       const prof = getClinicProfile();
       const phone = (activePatient.phone || "").replace(/\D/g, "");
       const formattedPhone = phone.length === 10 ? "91" + phone : phone;
-      const lines = billingItems.map((it, i) => `${i + 1}. ${it.proc} (${it.tooth}): ₹${(it.qty * it.fee).toLocaleString("en-IN")}`).join("
-");
+      const lines = billingItems.map((it, i) => `${i + 1}. ${it.proc} (${it.tooth}): ₹${(it.qty * it.fee).toLocaleString("en-IN")}`).join("\n");
 
-      const msg = `*PAYMENT RECEIPT — ${prof.clinic}*
-` +
-        `MRD No: ${activePatient.mrd_number}
-` +
-        `Patient: ${activePatient.full_name}
-
-` +
-        `${lines}
-
-` +
-        `Net Bill: ₹${calc.net.toLocaleString("en-IN")}
-` +
-        `*Paid (${document.getElementById("bill-mode").value}): ₹${calc.paid.toLocaleString("en-IN")}*
-` +
-        `Balance Due: ₹${calc.due.toLocaleString("en-IN")}
-
-` +
+      const msg = `*PAYMENT RECEIPT — ${prof.clinic}*\n` +
+        `MRD No: ${activePatient.mrd_number}\n` +
+        `Patient: ${activePatient.full_name}\n\n` +
+        `${lines}\n\n` +
+        `Net Bill: ₹${calc.net.toLocaleString("en-IN")}\n` +
+        `*Paid (${document.getElementById("bill-mode").value}): ₹${calc.paid.toLocaleString("en-IN")}*\n` +
+        `Balance Due: ₹${calc.due.toLocaleString("en-IN")}\n\n` +
         `_Thank you for visiting ${prof.clinic}_`;
 
       const url = formattedPhone
         ? `https://wa.me/${formattedPhone}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
+    }
+
+
+    // --------------------------------------------------------------
+    // PWA MANIFEST SETUP (INSTALLABLE ON IPAD / ANDROID / DESKTOP)
+    // --------------------------------------------------------------
+    (function setupPWAManifest() {
+      const manifest = {
+        name: "Excel Dental MRD & Voice Scribe",
+        short_name: "Excel Dental",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#102A4C",
+        theme_color: "#102A4C",
+        icons: [{
+          src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,4 92,27 92,73 50,96 8,73 8,27' fill='%23102A4C' stroke='%23C59B27' stroke-width='6'/><polygon points='50,14 83,32 83,68 50,86 17,68 17,32' fill='%230D7377'/></svg>",
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }]
+      };
+      const link = document.getElementById("pwa-manifest-link");
+      if (link) {
+        link.setAttribute("href", "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest)));
+      }
+    })();
+
+    // --------------------------------------------------------------
+    // PEDIATRIC PRIMARY DENTITION (51-85) & MIXED DENTITION MODE
+    // --------------------------------------------------------------
+    const UPPER_PRIMARY_FDI = ["55","54","53","52","51","61","62","63","64","65"];
+    const LOWER_PRIMARY_FDI = ["85","84","83","82","81","71","72","73","74","75"];
+    let dentitionMode = "permanent";
+
+    function setDentitionMode(mode) {
+      dentitionMode = mode;
+      ["permanent", "primary", "mixed"].forEach(function(m) {
+        const b = document.getElementById("dent-mode-" + m);
+        if (b) {
+          b.className = (m === mode)
+            ? "px-2.5 py-1 rounded font-bold bg-sapphire text-white cursor-pointer"
+            : "px-2.5 py-1 rounded font-semibold text-slate-700 hover:bg-white cursor-pointer";
+        }
+      });
+      const permBlock = document.getElementById("permanent-dentition-block");
+      const primBlock = document.getElementById("primary-dentition-block");
+      if (permBlock) permBlock.classList.toggle("hidden", mode === "primary");
+      if (primBlock) primBlock.classList.toggle("hidden", mode === "permanent");
+      renderOdontogramGrid();
+    }
+
+    // --------------------------------------------------------------
+    // ENDODONTIC WORKING LENGTH & OBTURATION RECORD (FORM MRD-06B)
+    // --------------------------------------------------------------
+    async function saveEndoRecord() {
+      if (!activePatient) {
+        alert("Please select or register a patient first.");
+        return;
+      }
+      const tooth = document.getElementById("endo-tooth").value.trim();
+      if (!tooth) {
+        alert("Please enter the Tooth FDI number for the endodontic record.");
+        return;
+      }
+      const canals = [
+        { canal: document.getElementById("endo-c1-name").value.trim(), ref: document.getElementById("endo-c1-ref").value.trim(), awl: document.getElementById("endo-c1-awl").value.trim(), rwl: document.getElementById("endo-c1-rwl").value.trim(), maf: document.getElementById("endo-c1-maf").value.trim() },
+        { canal: document.getElementById("endo-c2-name").value.trim(), ref: document.getElementById("endo-c2-ref").value.trim(), awl: document.getElementById("endo-c2-awl").value.trim(), rwl: document.getElementById("endo-c2-rwl").value.trim(), maf: document.getElementById("endo-c2-maf").value.trim() },
+        { canal: document.getElementById("endo-c3-name").value.trim(), ref: document.getElementById("endo-c3-ref").value.trim(), awl: document.getElementById("endo-c3-awl").value.trim(), rwl: document.getElementById("endo-c3-rwl").value.trim(), maf: document.getElementById("endo-c3-maf").value.trim() },
+        { canal: document.getElementById("endo-c4-name").value.trim(), ref: document.getElementById("endo-c4-ref").value.trim(), awl: document.getElementById("endo-c4-awl").value.trim(), rwl: document.getElementById("endo-c4-rwl").value.trim(), maf: document.getElementById("endo-c4-maf").value.trim() }
+      ].filter(c => c.canal && (c.awl || c.rwl || c.maf));
+
+      const payload = {
+        tooth: tooth,
+        protocol: document.getElementById("endo-type").value,
+        irrigant: document.getElementById("endo-irrigant").value.trim(),
+        obturation: document.getElementById("endo-obturation").value.trim(),
+        canals: canals
+      };
+
+      const ok = await saveNABHForm("ENDO_RECORD", "Form MRD-06B: Endodontic Working Length (Tooth " + tooth + ")", payload);
+      if (ok) {
+        alert("✅ Endodontic Working Length & Obturation Record saved for Tooth " + tooth + "!");
+      }
+    }
+
+    // --------------------------------------------------------------
+    // RVG X-RAY / INTRAORAL IMAGE COMPRESSOR & LIGHTBOX
+    // --------------------------------------------------------------
+    let pendingRadiologyImageData = "";
+
+    function handleRadiologyImageSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("rad-img-status");
+      const previewEl = document.getElementById("rad-img-preview");
+      statusEl.textContent = "Compressing image for cloud MRD...";
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 850;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingRadiologyImageData = canvas.toDataURL("image/jpeg", 0.78);
+          previewEl.src = pendingRadiologyImageData;
+          previewEl.classList.remove("hidden");
+          statusEl.textContent = "✅ Image ready (" + Math.round(pendingRadiologyImageData.length / 1024) + " KB compressed)";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --------------------------------------------------------------
+    // DENTAL LAB & PROSTHESIS TRACKING REGISTER
+    // --------------------------------------------------------------
+    let allLabOrders = [];
+
+    function fillActivePatientForLab() {
+      if (!activePatient) {
+        alert("Select a patient from the left queue first.");
+        return;
+      }
+      document.getElementById("lab-patient-name").value = `${activePatient.full_name} (${activePatient.mrd_number})`;
+    }
+
+    async function saveLabOrder() {
+      const patName = document.getElementById("lab-patient-name").value.trim();
+      const labName = document.getElementById("lab-name").value.trim();
+      if (!patName || !labName) {
+        alert("Please enter the Patient Name and Dental Lab Name.");
+        return;
+      }
+      const today = new Date().toISOString().split("T")[0];
+      const prof = getClinicProfile();
+      const details = {
+        clinic_id: prof.clinicId,
+        patient_id: activePatient ? activePatient.id : null,
+        patient_name: patName,
+        lab_name: labName,
+        prosthesis: document.getElementById("lab-prosthesis").value,
+        shade_tooth: document.getElementById("lab-shade").value.trim() || "-",
+        due_date: document.getElementById("lab-due-date").value || "ASAP",
+        cost_notes: document.getElementById("lab-cost-notes").value.trim(),
+        status: "Sent to Lab"
+      };
+
+      const { error } = await db
+        .from("clinic_registers")
+        .insert([{ log_type: "LAB_ORDER", log_date: today, details_json: details, recorded_by: prof.doctor }]);
+
+      if (error) {
+        alert("Error saving lab order: " + error.message);
+        return;
+      }
+      document.getElementById("lab-shade").value = "";
+      document.getElementById("lab-cost-notes").value = "";
+      alert("✅ Dental Lab Order logged & tracked!");
+      await loadRegisterLogs();
+    }
+
+    async function updateLabOrderStatus(regId, newStatus) {
+      const target = allLabOrders.find(x => x.id === regId);
+      if (!target) return;
+      const updated = Object.assign({}, target.details_json, { status: newStatus });
+      const { error } = await db
+        .from("clinic_registers")
+        .update({ details_json: updated })
+        .eq("id", regId);
+      if (error) {
+        alert("Error updating lab order: " + error.message);
+        return;
+      }
+      await loadRegisterLogs();
+    }
+
+    function sendLabOrderWhatsApp(regId) {
+      const item = allLabOrders.find(x => x.id === regId);
+      if (!item) return;
+      const d = item.details_json;
+      const prof = getClinicProfile();
+      const msg = `*DENTAL LAB WORK ORDER — ${prof.clinic}*\n` +
+        `Lab: ${d.lab_name}\n` +
+        `Patient: ${d.patient_name}\n` +
+        `Work: *${d.prosthesis}*\n` +
+        `Tooth & Shade: *${d.shade_tooth}*\n` +
+        `Required By: ${d.due_date}\n` +
+        `Notes: ${d.cost_notes || 'Standard protocol'}\n` +
+        `Doctor: ${prof.doctor}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderLabOrdersList() {
+      const container = document.getElementById("lab-orders-list");
+      if (!container) return;
+      if (allLabOrders.length === 0) {
+        container.innerHTML = `<p class="text-slate-400">No dental lab orders logged yet.</p>`;
+        return;
+      }
+      const badgeMap = {
+        "Sent to Lab": "bg-amber-100 text-amber-900 border-amber-300",
+        "Trial / Bisque": "bg-blue-100 text-blue-900 border-blue-300",
+        "Ready at Lab": "bg-purple-100 text-purple-900 border-purple-300",
+        "Delivered & Cemented": "bg-emerald-100 text-emerald-800 border-emerald-300"
+      };
+      container.innerHTML = allLabOrders.map(o => {
+        const d = o.details_json;
+        const st = d.status || "Sent to Lab";
+        const cls = badgeMap[st] || badgeMap["Sent to Lab"];
+        return `
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sapphire text-sm">${d.patient_name}</span>
+                <span class="text-xs font-semibold text-teal">→ ${d.lab_name}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full border font-bold ${cls}">${st}</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1"><strong>${d.prosthesis}</strong> • Tooth/Shade: <strong>${d.shade_tooth}</strong> • Due: ${d.due_date} ${d.cost_notes ? `• (${d.cost_notes})` : ''}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="updateLabOrderStatus('${o.id}', 'Trial / Bisque')" class="px-2 py-1 rounded bg-blue-100 text-blue-900 font-semibold text-[11px] cursor-pointer">Trial</button>
+              <button type="button" onclick="updateLabOrderStatus('${o.id}', 'Ready at Lab')" class="px-2 py-1 rounded bg-purple-100 text-purple-900 font-semibold text-[11px] cursor-pointer">Ready</button>
+              <button type="button" onclick="updateLabOrderStatus('${o.id}', 'Delivered & Cemented')" class="px-2 py-1 rounded bg-emerald-600 text-white font-semibold text-[11px] cursor-pointer">Delivered</button>
+              <button type="button" onclick="sendLabOrderWhatsApp('${o.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 text-emerald-700 font-bold text-[11px] cursor-pointer">📲 WhatsApp Lab</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --------------------------------------------------------------
+    // 6-MONTH RECALL & PENDING BALANCE DUE LIST
+    // --------------------------------------------------------------
+    async function refreshRecallAndDuesList() {
+      const container = document.getElementById("recall-dues-list");
+      if (!container || !db) return;
+      container.innerHTML = `<p class="text-slate-400">Scanning all patient balances and recall schedules...</p>`;
+
+      const { data: allForms } = await db.from("nabh_mrd_forms").select("*");
+      const forms = allForms || [];
+      const itemsHtml = [];
+
+      patients.forEach(p => {
+        const pBills = forms.filter(f => f.patient_id === p.id && f.form_type === "BILLING_INVOICE");
+        let dueSum = 0;
+        pBills.forEach(b => { dueSum += Number(b.form_data.balance_due || 0); });
+
+        if (dueSum > 0) {
+          const phone = (p.phone || "").replace(/\D/g, "");
+          const waPhone = phone.length === 10 ? "91" + phone : phone;
+          const prof = getClinicProfile();
+          const dueMsg = `Dear ${p.full_name}, gentle reminder from ${prof.clinic} regarding your pending dental treatment balance of ₹${dueSum.toLocaleString("en-IN")} (MRD: ${p.mrd_number}). Thank you!`;
+          const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(dueMsg)}` : `https://wa.me/?text=${encodeURIComponent(dueMsg)}`;
+          itemsHtml.push(`
+            <div class="p-2.5 rounded-lg border border-red-200 bg-red-50/60 flex flex-wrap items-center justify-between gap-2">
+              <span>💰 <strong>Pending Balance Due: ₹${dueSum.toLocaleString("en-IN")}</strong> — ${p.full_name} (${p.mrd_number} • Ph: ${p.phone || 'N/A'})</span>
+              <a href="${waUrl}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold text-[11px]">📲 Send Payment Reminder</a>
+            </div>
+          `);
+        }
+
+        // Check 6-month recall eligibility
+        const created = new Date(p.created_at);
+        const daysSince = Math.floor((Date.now() - created.getTime()) / (1000 * 60 * 60 * 24));
+        const phone = (p.phone || "").replace(/\D/g, "");
+        const waPhone = phone.length === 10 ? "91" + phone : phone;
+        const prof = getClinicProfile();
+        const recMsg = `Dear ${p.full_name}, it's time for your routine dental checkup & ultrasonic cleaning at ${prof.clinic} (MRD: ${p.mrd_number}). Reply to book your slot!`;
+        const recUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(recMsg)}` : `https://wa.me/?text=${encodeURIComponent(recMsg)}`;
+        itemsHtml.push(`
+          <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+            <span>🦷 <strong>Hygiene & Dental Recall (${daysSince} days since registration):</strong> ${p.full_name} (${p.mrd_number})</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="selectPatient('${p.id}'); useActivePatientForAppt();" class="px-2.5 py-1 rounded bg-sapphire text-white font-bold text-[11px] cursor-pointer">📅 Schedule Slot</button>
+              <a href="${recUrl}" target="_blank" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-emerald-700 font-bold text-[11px]">📲 Recall WhatsApp</a>
+            </div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = itemsHtml.length
+        ? itemsHtml.join("")
+        : `<p class="text-slate-400">No patients registered yet.</p>`;
+    }
+
+    // --------------------------------------------------------------
+    // CLINIC-WIDE DAILY REVENUE & CASH / UPI COLLECTION REPORT
+    // --------------------------------------------------------------
+    async function loadClinicRevenueReport() {
+      if (!db) return;
+      const filterDate = document.getElementById("rev-filter-date") ? document.getElementById("rev-filter-date").value : "";
+      const { data } = await db
+        .from("nabh_mrd_forms")
+        .select("*")
+        .eq("form_type", "BILLING_INVOICE");
+
+      const allBills = (data || []).filter(b => {
+        if (!filterDate) return true;
+        return (b.created_at || "").startsWith(filterDate);
+      });
+
+      let billed = 0, paid = 0, digital = 0, cash = 0;
+      allBills.forEach(b => {
+        const d = b.form_data || {};
+        const amtPaid = Number(d.amount_paid || 0);
+        billed += Number(d.net_payable || 0);
+        paid += amtPaid;
+        if ((d.payment_mode || "").toLowerCase().indexOf("cash") !== -1) {
+          cash += amtPaid;
+        } else {
+          digital += amtPaid;
+        }
+      });
+
+      if (document.getElementById("rev-tot-billed")) document.getElementById("rev-tot-billed").textContent = billed.toLocaleString("en-IN");
+      if (document.getElementById("rev-tot-paid")) document.getElementById("rev-tot-paid").textContent = paid.toLocaleString("en-IN");
+      if (document.getElementById("rev-tot-digital")) document.getElementById("rev-tot-digital").textContent = digital.toLocaleString("en-IN");
+      if (document.getElementById("rev-tot-cash")) document.getElementById("rev-tot-cash").textContent = cash.toLocaleString("en-IN");
     }
 
     async function loadRegisterLogs() {
@@ -4087,9 +4644,11 @@
 
       const allRows = data || [];
       allAppointments = allRows.filter(r => r.log_type === "APPOINTMENT");
+      allLabOrders = allRows.filter(r => r.log_type === "LAB_ORDER");
       renderAppointmentsList();
+      renderLabOrdersList();
 
-      const regOnly = allRows.filter(r => r.log_type !== "APPOINTMENT").slice(0, 12);
+      const regOnly = allRows.filter(r => r.log_type !== "APPOINTMENT" && r.log_type !== "LAB_ORDER").slice(0, 12);
       const container = document.getElementById("register-logs-list");
       if (regOnly.length === 0) {
         container.innerHTML = `<p class="text-slate-400">No autoclave, BMW, or incident logs entered yet.</p>`;
