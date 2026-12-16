@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#102A4C" />
   <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Excel Dental MRD, Practice & Lab Suite v10.0</title>
+  <title>Excel Dental MRD, Practice &amp; Lab Suite v10.4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -61,7 +61,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD &amp; VOICE SCRIBE</h1>
-            <span class="text-[11px] bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v10.0 &bull; Complete Suite</span>
+            <span class="text-[11px] bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v10.4 &bull; Complete Suite</span>
           </div>
           <p class="text-xs text-amber-200">Excel Healthcare Service &bull; Trilingual NABH Dental, Practice, Lab &amp; Admin Suite</p>
         </div>
@@ -76,18 +76,33 @@
       </div>
     </header>
 
-    <!-- SEPARATED PRIMARY NAVIGATION TABS -->
+    <!-- SEPARATED PRIMARY NAVIGATION TABS (INCLUDES PATIENT EDUCATION FOLDER) -->
     <div class="bg-white border-b border-slate-200 shadow-xs sticky top-[68px] z-20">
       <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         <nav class="flex flex-wrap gap-1.5" aria-label="Primary Sections">
           <button type="button" onclick="switchTopTab('dashboard')" id="top-tab-dashboard" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white transition cursor-pointer">Dashboard &amp; Audit</button>
           <button type="button" onclick="switchTopTab('patients')" id="top-tab-patients" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Patient Data</button>
-          <button type="button" onclick="switchTopTab('appointments')" id="top-tab-appointments" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Appointments</button>
+          <button type="button" onclick="switchTopTab('appointments')" id="top-tab-appointments" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Appointments &amp; Calendar</button>
           <button type="button" onclick="switchTopTab('billing')" id="top-tab-billing" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Billing</button>
+          <button type="button" onclick="switchTopTab('education')" id="top-tab-education" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Patient Education Folder</button>
           <button type="button" onclick="switchTopTab('reports')" id="top-tab-reports" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Monthly Reports</button>
           <button type="button" onclick="switchTopTab('admin')" id="top-tab-admin" class="top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">Administrative</button>
         </nav>
         <p id="logged-user-label" class="text-[11px] text-slate-500 truncate">Signed in as: -</p>
+      </div>
+    </div>
+
+    <!-- UNIVERSAL VOICE NOTE BAR -->
+    <div class="bg-teal/5 border-b border-teal/20">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 flex-1 min-w-[260px]">
+          <button type="button" id="universal-mic-btn" onclick="toggleUniversalVoiceNote()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold cursor-pointer shrink-0">
+            <span id="universal-mic-label">Voice Note</span>
+          </button>
+          <input type="text" id="universal-voice-note" placeholder="Speak or type a quick voice note for any field..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs" />
+          <button type="button" onclick="applyUniversalVoiceNote()" class="px-3 py-1.5 rounded-lg bg-teal text-white font-bold cursor-pointer shrink-0">Insert to Active Field</button>
+        </div>
+        <span id="universal-voice-status" class="text-[11px] text-slate-600">Voice-to-text &amp; file attachment enabled on all doctor fields.</span>
       </div>
     </div>
 
@@ -107,8 +122,9 @@
           <h3 class="font-bold text-sapphire text-sm uppercase tracking-wider mb-3">Quick Report &amp; Section Launcher</h3>
           <div class="flex flex-wrap gap-2 text-xs">
             <button type="button" onclick="switchTopTab('patients')" class="px-3.5 py-2 rounded-lg bg-sapphire text-white font-bold cursor-pointer">Open Patient Data</button>
-            <button type="button" onclick="switchTopTab('appointments')" class="px-3.5 py-2 rounded-lg bg-teal text-white font-bold cursor-pointer">Appointments &amp; Recall</button>
+            <button type="button" onclick="switchTopTab('appointments')" class="px-3.5 py-2 rounded-lg bg-teal text-white font-bold cursor-pointer">Appointments &amp; Calendar</button>
             <button type="button" onclick="switchTopTab('billing')" class="px-3.5 py-2 rounded-lg bg-gold text-slate-950 font-bold cursor-pointer">Billing &amp; Receipts</button>
+            <button type="button" onclick="switchTopTab('education')" class="px-3.5 py-2 rounded-lg bg-purple-700 text-white font-bold cursor-pointer">Patient Education Folder</button>
             <button type="button" onclick="switchTopTab('reports'); generateMonthlyReport();" class="px-3.5 py-2 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">Monthly Reports</button>
             <button type="button" onclick="switchTopTab('admin')" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white font-bold cursor-pointer">Administrative Registers</button>
             <button type="button" onclick="exportPatientsCSV()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border font-bold cursor-pointer">Export Patients CSV</button>
@@ -148,8 +164,9 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span id="banner-mrd" class="text-xs font-mono font-bold bg-sapphire text-white px-2.5 py-0.5 rounded">NO PATIENT SELECTED</span>
                   <h2 id="banner-name" class="text-lg font-bold text-sapphire">Select or Register a Patient to Open Chart</h2>
-                  <span id="banner-asa" class="hidden text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border">ASA I</span>
-                  <span id="banner-lang" class="hidden text-xs font-semibold bg-teal/10 text-teal px-2 py-0.5 rounded border border-teal/30">EN</span>
+                  <span id="banner-dob" class="hidden text-xs font-semibold bg-amber-50 text-amber-900 px-2 py-0.5 rounded border border-amber-200">DOB: -</span>
+                  <span id="banner-paymode" class="hidden text-xs font-semibold bg-emerald-50 text-emerald-900 px-2 py-0.5 rounded border border-emerald-200">Pay Mode: -</span>
+                  <span id="banner-lang" class="hidden text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border">EN</span>
                 </div>
                 <p id="banner-meta" class="text-xs text-slate-500 mt-1">Click any patient on the left to open their dedicated individual clinical record.</p>
               </div>
@@ -160,39 +177,160 @@
             </div>
 
             <nav class="bg-white rounded-xl border border-slate-200 shadow-sm p-1.5 flex flex-wrap gap-1.5">
-              <button type="button" onclick="switchPatientSubTab('assessment')" id="psub-assessment" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-teal text-white cursor-pointer">1. Initial Assessment</button>
+              <button type="button" onclick="switchPatientSubTab('assessment')" id="psub-assessment" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-teal text-white cursor-pointer">1. Initial Assessment &amp; History</button>
               <button type="button" onclick="switchPatientSubTab('estimate')" id="psub-estimate" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">2. Estimate</button>
               <button type="button" onclick="switchPatientSubTab('subsequent')" id="psub-subsequent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">3. Subsequent Visits</button>
               <button type="button" onclick="switchPatientSubTab('scribe')" id="psub-scribe" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">4. Voice SOAP &amp; Rx</button>
-              <button type="button" onclick="switchPatientSubTab('odontogram')" id="psub-odontogram" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">5. FDI &amp; Perio Chart</button>
-              <button type="button" onclick="switchPatientSubTab('consent')" id="psub-consent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">6. Informed Consent</button>
+              <button type="button" onclick="switchPatientSubTab('odontogram')" id="psub-odontogram" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">5. Teeth, Milk Teeth &amp; Caries</button>
+              <button type="button" onclick="switchPatientSubTab('consent')" id="psub-consent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">6. IDA &amp; Media Consents</button>
               <button type="button" onclick="switchPatientSubTab('safety')" id="psub-safety" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">7. Surgical &amp; Endo</button>
-              <button type="button" onclick="switchPatientSubTab('radiology')" id="psub-radiology" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">8. X-Ray / AERB</button>
+              <button type="button" onclick="switchPatientSubTab('radiology')" id="psub-radiology" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">8. Investigations &amp; Photos</button>
               <button type="button" onclick="switchPatientSubTab('discharge')" id="psub-discharge" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">9. Discharge</button>
             </nav>
 
-            <!-- Sub-panel 1: Initial Assessment -->
+            <!-- Sub-panel 1: Initial Assessment + Attached Patient History File -->
             <div id="psubview-assessment" class="psub-panel space-y-4">
-              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
+              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 text-xs">
                 <div class="flex items-center justify-between border-b pb-2">
-                  <h3 class="font-bold text-sapphire text-base">Form MRD-02: Initial Dental Assessment &amp; Vitals</h3>
+                  <div>
+                    <h3 class="font-bold text-sapphire text-base">Form MRD-02: Initial Dental Assessment &amp; Patient History</h3>
+                    <p class="text-xs text-slate-500">Chief Complaint &amp; Pain Assessment, Habits, Details of Examination, Systemic History, Investigations &amp; Treatment Plan.</p>
+                  </div>
                   <span class="font-mono bg-slate-100 px-2.5 py-1 rounded border">EHS/MRD/02</span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+
+                <div class="p-3.5 rounded-lg bg-slate-50 border space-y-3">
+                  <h4 class="font-bold text-sapphire text-xs uppercase">Chief Complaint &amp; Pain Assessment</h4>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Chief Complaint:</label>
+                    <textarea id="ia-chief-complaint" rows="2" placeholder="Enter chief complaint..." class="w-full p-2.5 border rounded-lg bg-white text-sm"></textarea>
+                  </div>
+
+                  <div>
+                    <label class="block font-bold text-red-700 mb-1">Pain Level (0-10):</label>
+                    <div class="flex flex-wrap gap-2">
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="0" />0</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="1" />1</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="2" />2</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="3" />3</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="4" />4</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="5" />5</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="6" checked />6</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="7" />7</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="8" />8</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="9" />9</label>
+                      <label class="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border cursor-pointer"><input type="radio" name="ia-pain-radio" value="10" />10</label>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <span class="block font-bold text-slate-700 mb-1">Pain Type:</span>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-pain-type" value="Dull" />Dull</label>
+                        <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-pain-type" value="Sharp" />Sharp</label>
+                        <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-pain-type" value="Throbbing" />Throbbing</label>
+                        <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-pain-type" value="Intermittent" />Intermittent</label>
+                        <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-pain-type" value="Continuous" />Continuous</label>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block font-bold text-slate-700 mb-1">Onset &amp; Duration:</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="inline-flex items-center gap-1"><input type="radio" name="ia-onset-radio" value="Sudden" />Sudden</label>
+                        <label class="inline-flex items-center gap-1"><input type="radio" name="ia-onset-radio" value="Gradual" checked />Gradual</label>
+                        <input type="text" id="ia-pain-duration" placeholder="Duration (e.g., 3 days)" class="p-1.5 border rounded bg-white text-xs w-40" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block font-bold text-slate-700 mb-1">Triggers:</span>
+                    <div class="flex flex-wrap gap-3">
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-trigger-cb" value="Cold" />Cold</label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-trigger-cb" value="Hot" />Hot</label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-trigger-cb" value="Sweets" />Sweets</label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-trigger-cb" value="Biting" />Biting</label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-trigger-cb" value="Spontaneous" />Spontaneous</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-slate-50 border">
+                  <span class="font-bold text-sapphire mr-3">Habits:</span>
+                  <label class="inline-flex items-center gap-1 mr-4"><input type="checkbox" class="ia-habit-cb" value="Smoking" />Smoking</label>
+                  <label class="inline-flex items-center gap-1 mr-4"><input type="checkbox" class="ia-habit-cb" value="Tobacco" />Tobacco</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-habit-cb" value="Alcohol" />Alcohol</label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div><label class="block font-semibold text-slate-600 mb-1">BP (mmHg)</label><input type="text" id="ia-bp" placeholder="120/80" class="w-full p-2 border rounded-lg" /></div>
-                  <div><label class="block font-semibold text-slate-600 mb-1">Pulse (/min)</label><input type="text" id="ia-pulse" placeholder="76" class="w-full p-2 border rounded-lg" /></div>
-                  <div><label class="block font-semibold text-slate-600 mb-1">SpO2 (%)</label><input type="text" id="ia-spo2" placeholder="99%" class="w-full p-2 border rounded-lg" /></div>
                   <div><label class="block font-semibold text-slate-600 mb-1">RBS (mg/dL)</label><input type="text" id="ia-rbs" placeholder="110" class="w-full p-2 border rounded-lg" /></div>
-                  <div><label class="block font-bold text-red-700 mb-1">Pain (0-10)</label><select id="ia-pain" class="w-full p-2 border rounded-lg bg-white"><option>0 - No Pain</option><option>4 - Moderate</option><option selected>6 - Distressing</option><option>8 - Severe</option></select></div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div><label class="block font-bold text-sapphire mb-1">Diagnosis &amp; ICD-10</label><input type="text" id="ia-diagnosis" placeholder="e.g., K04.0 Irreversible Pulpitis wrt 36" class="w-full p-2.5 border rounded-lg text-sm" /></div>
-                  <div><label class="block font-bold text-teal mb-1">Proposed Care Plan</label><input type="text" id="ia-care-plan" placeholder="e.g., RCT + Zirconia Crown" class="w-full p-2.5 border rounded-lg text-sm" /></div>
+
+                <div>
+                  <label class="block font-bold text-sapphire mb-1">Details of Examination:</label>
+                  <textarea id="ia-exam-details" rows="3" placeholder="Enter intraoral / extraoral examination findings..." class="w-full p-2.5 border rounded-lg text-sm"></textarea>
                 </div>
-                <button type="button" onclick="saveInitialAssessment()" class="bg-teal hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm cursor-pointer">Save &amp; Sign Initial Assessment</button>
+
+                <div>
+                  <label class="block font-bold text-sapphire mb-1">Systemic History:</label>
+                  <textarea id="ia-systemic-history" rows="2" placeholder="Enter systemic medical history / conditions..." class="w-full p-2.5 border rounded-lg text-sm"></textarea>
+                </div>
+
+                <!-- Investigations with Image & PDF File Attachment -->
+                <div class="p-3.5 rounded-lg bg-slate-50 border space-y-2.5">
+                  <span class="font-bold text-sapphire block">Investigations (Add Images &amp; PDF Files):</span>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-inv-cb" value="IOPA" />IOPA</label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-inv-cb" value="OPG" />OPG</label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" class="ia-inv-cb" value="CBCT" />CBCT</label>
+                    <span class="font-semibold">Others:</span>
+                    <input type="text" id="ia-inv-others" placeholder="Specify other investigations..." class="flex-1 min-w-[180px] p-1.5 border rounded bg-white text-xs" />
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <input type="file" id="ia-inv-files-input" accept="image/*,.pdf" multiple onchange="handleInvestigationFiles(event)" class="text-xs" />
+                    <span id="ia-inv-files-status" class="text-[11px] text-teal font-semibold">No investigation images/PDFs attached</span>
+                  </div>
+                  <div id="ia-inv-files-preview" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-teal mb-1">Treatment Plan:</label>
+                  <textarea id="ia-treatment-plan" rows="4" placeholder="Enter comprehensive treatment plan..." class="w-full p-2.5 border rounded-lg text-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 border">
+                  <div>
+                    <label class="block font-bold text-sapphire mb-1">Dentist Name &amp; Sign:</label>
+                    <input type="text" id="ia-dentist-sign" placeholder="Dentist Name &amp; Signature" class="w-full p-2 border rounded bg-white text-sm" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-sapphire mb-1">Date:</label>
+                    <input type="date" id="ia-assessment-date" class="w-full p-2 border rounded bg-white text-sm" />
+                  </div>
+                </div>
+
+                <!-- Attached File as Patient History -->
+                <div class="p-3 rounded-lg bg-slate-50 border space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="block font-bold text-sapphire">Attach File as Patient History (PDF / Lab Report / Past Record / Image)</label>
+                    <span id="ia-history-file-label" class="text-[11px] text-teal font-semibold">No history file attached</span>
+                  </div>
+                  <input type="file" id="ia-history-file-input" accept=".pdf,image/*,.doc,.docx,.txt" onchange="handlePatientHistoryFile(event)" class="text-xs w-full" />
+                  <input type="text" id="ia-history-summary" placeholder="Patient history notes or attached document summary..." class="w-full p-2 border rounded-lg bg-white text-sm" />
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="saveInitialAssessment()" class="bg-teal hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm cursor-pointer">Save &amp; Sign Initial Assessment</button>
+                  <button type="button" onclick="attachHistoryFileStandalone()" class="bg-sapphire hover:bg-slate-900 text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Attached History File</button>
+                </div>
               </div>
-              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-                <h4 class="font-bold text-sapphire text-sm uppercase mb-2">Saved Initial Assessments &amp; Registration Consent</h4>
+
+              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+                <h4 class="font-bold text-sapphire text-sm uppercase">Attached Patient History Files</h4>
+                <div id="list-PATIENT_HISTORY_FILE" class="space-y-2 text-xs"></div>
+                <h4 class="font-bold text-sapphire text-sm uppercase pt-2">Saved Initial Assessments &amp; Registration Consent</h4>
                 <div id="list-REGISTRATION_CONSENT" class="space-y-2 text-xs mb-2"></div>
                 <div id="list-INITIAL_ASSESSMENT" class="space-y-2 text-xs"></div>
               </div>
@@ -312,41 +450,101 @@
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4"><div id="visit-history-list" class="space-y-2 text-xs"></div></div>
             </div>
 
-            <!-- Sub-panel 5: FDI Odontogram & Perio -->
+            <!-- Sub-panel 5: DodoDentist-style Chart, Milk Teeth Chart, Caries Classification & Form MRD 04B -->
             <div id="psubview-odontogram" class="psub-panel hidden space-y-4">
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-bold text-sapphire text-base">Form MRD-04: FDI Odontogram (<span id="active-brush-label">Caries</span>)</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                  <div>
+                    <h3 class="font-bold text-sapphire text-base">Form MRD-04: Dental Chart, Milk Teeth &amp; Caries Classification (<span id="active-brush-label">Ca — Caries</span>)</h3>
+                    <p class="text-xs text-slate-500">Permanent (11-48), Primary Milk Teeth (51-85), Surface Codes (MO, DO, MOD, RCT, Ext, Imp, Cr, Br, Se, Ca, F, Perio, BOP, Fu) &amp; Caries Classification.</p>
+                  </div>
                   <div class="flex flex-wrap gap-1.5 text-xs">
-                    <button type="button" onclick="setToothBrush('Healthy')" class="px-2 py-1 rounded border bg-white cursor-pointer">Healthy</button>
-                    <button type="button" onclick="setToothBrush('Caries')" class="px-2 py-1 rounded border bg-red-100 text-red-800 cursor-pointer">Caries</button>
-                    <button type="button" onclick="setToothBrush('RCT')" class="px-2 py-1 rounded border bg-amber-100 text-amber-800 cursor-pointer">RCT</button>
-                    <button type="button" onclick="setToothBrush('Crown')" class="px-2 py-1 rounded border bg-blue-100 text-blue-800 cursor-pointer">Crown</button>
-                    <button type="button" onclick="setToothBrush('Extraction')" class="px-2 py-1 rounded border bg-purple-100 text-purple-800 cursor-pointer">Extraction</button>
-                    <button type="button" onclick="setToothBrush('Implant')" class="px-2 py-1 rounded border bg-teal-100 text-teal-800 cursor-pointer">Implant</button>
+                    <button type="button" onclick="setToothBrush('Ca — Caries')" class="px-2 py-1 rounded border bg-red-100 text-red-800 font-semibold cursor-pointer">Ca (Caries)</button>
+                    <button type="button" onclick="setToothBrush('MO')" class="px-2 py-1 rounded border bg-rose-100 text-rose-800 font-semibold cursor-pointer">MO</button>
+                    <button type="button" onclick="setToothBrush('DO')" class="px-2 py-1 rounded border bg-rose-100 text-rose-800 font-semibold cursor-pointer">DO</button>
+                    <button type="button" onclick="setToothBrush('MOD')" class="px-2 py-1 rounded border bg-rose-100 text-rose-800 font-semibold cursor-pointer">MOD</button>
+                    <button type="button" onclick="setToothBrush('RCT')" class="px-2 py-1 rounded border bg-amber-100 text-amber-800 font-semibold cursor-pointer">RCT</button>
+                    <button type="button" onclick="setToothBrush('Cr — Crown')" class="px-2 py-1 rounded border bg-blue-100 text-blue-800 font-semibold cursor-pointer">Cr (Crown)</button>
+                    <button type="button" onclick="setToothBrush('Br — Bridge')" class="px-2 py-1 rounded border bg-indigo-100 text-indigo-800 font-semibold cursor-pointer">Br (Bridge)</button>
+                    <button type="button" onclick="setToothBrush('Ext — Extraction')" class="px-2 py-1 rounded border bg-purple-100 text-purple-800 font-semibold cursor-pointer">Ext</button>
+                    <button type="button" onclick="setToothBrush('Imp — Implant')" class="px-2 py-1 rounded border bg-teal-100 text-teal-800 font-semibold cursor-pointer">Imp</button>
+                    <button type="button" onclick="setToothBrush('Se — Sealant')" class="px-2 py-1 rounded border bg-cyan-100 text-cyan-800 font-semibold cursor-pointer">Se (Sealant)</button>
+                    <button type="button" onclick="setToothBrush('F — Filling')" class="px-2 py-1 rounded border bg-sky-100 text-sky-800 font-semibold cursor-pointer">F (Filling)</button>
+                    <button type="button" onclick="setToothBrush('Perio')" class="px-2 py-1 rounded border bg-orange-100 text-orange-800 font-semibold cursor-pointer">Perio</button>
+                    <button type="button" onclick="setToothBrush('BOP')" class="px-2 py-1 rounded border bg-pink-100 text-pink-800 font-semibold cursor-pointer">BOP</button>
+                    <button type="button" onclick="setToothBrush('Fu — Furcation')" class="px-2 py-1 rounded border bg-violet-100 text-violet-800 font-semibold cursor-pointer">Fu</button>
+                    <button type="button" onclick="setToothBrush('Healthy')" class="px-2 py-1 rounded border bg-white text-slate-800 font-semibold cursor-pointer">Clear / Healthy</button>
                   </div>
                 </div>
-                <div id="upper-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
-                <div id="lower-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+
+                <!-- Caries Classification (Shown wherever Caries is selected or charted) -->
+                <div id="caries-classification-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-red-50/50 p-3 rounded-lg border border-red-200">
+                  <div>
+                    <label class="block font-bold text-red-900 mb-1">Classification of Caries (G.V. Black / Depth)</label>
+                    <select id="caries-class" onchange="renderDentalChartSummary()" class="w-full p-2 border rounded-lg bg-white text-sm">
+                      <option value="Class I — Pits & Fissures (Occlusal / Buccal / Lingual)">Class I — Pits &amp; Fissures</option>
+                      <option value="Class II — Proximal Posterior (MO / DO / MOD)">Class II — Proximal Posterior</option>
+                      <option value="Class III — Proximal Anterior (Incisal Edge Intact)">Class III — Proximal Anterior</option>
+                      <option value="Class IV — Proximal Anterior (Incisal Edge Involved)">Class IV — Incisal Edge Involved</option>
+                      <option value="Class V — Cervical / Gingival Third">Class V — Cervical / Gingival Third</option>
+                      <option value="Class VI — Cusp Tips / Incisal Edges">Class VI — Cusp / Incisal Tip</option>
+                      <option value="Early Childhood Caries (ECC / Milk Teeth)">Early Childhood Caries (ECC)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-red-900 mb-1">Caries Stage / Activity</label>
+                    <select id="caries-activity" onchange="renderDentalChartSummary()" class="w-full p-2 border rounded-lg bg-white text-sm">
+                      <option value="Active Cavitated Caries">Active Cavitated Caries</option>
+                      <option value="Enamel Lesion (D1)">Enamel Lesion (D1)</option>
+                      <option value="Dentin Lesion (D2/D3)">Dentin Lesion (D2/D3)</option>
+                      <option value="Deep / Pulpal Involvement (D4)">Deep / Pulpal Involvement (D4)</option>
+                      <option value="Arrested Caries">Arrested Caries</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-teal mb-1">Chart Surface / Clinical Note</label>
+                    <input type="text" id="dental-chart-note" oninput="renderDentalChartSummary()" placeholder="e.g., 36 MOD Caries, 74 Primary Molar" class="w-full p-2 border rounded-lg bg-white text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-center text-xs font-bold text-slate-500 uppercase mb-1.5">Permanent Dentition — Upper Arch (18-11 | 21-28)</p>
+                  <div id="upper-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5 mb-3"></div>
+                  <p class="text-center text-xs font-bold text-slate-500 uppercase mb-1.5">Permanent Dentition — Lower Arch (48-41 | 31-38)</p>
+                  <div id="lower-arch" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5"></div>
+                </div>
+
+                <div class="pt-3 border-t border-dashed border-slate-300">
+                  <p class="text-center text-xs font-bold text-purple-800 uppercase mb-1.5">Milk Teeth Chart (Primary Dentition) — Upper Arch (55-51 | 61-65)</p>
+                  <div id="upper-primary-arch" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-w-3xl mx-auto mb-3"></div>
+                  <p class="text-center text-xs font-bold text-purple-800 uppercase mb-1.5">Milk Teeth Chart (Primary Dentition) — Lower Arch (85-81 | 71-75)</p>
+                  <div id="lower-primary-arch" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-w-3xl mx-auto"></div>
+                </div>
+
+                <div id="dental-chart-summary" class="p-3 rounded-lg bg-slate-50 border text-xs text-slate-700"></div>
               </div>
+
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
-                <h4 class="font-bold text-sapphire text-sm uppercase">Form MRD-04B: Periodontal Pocket &amp; Milestone</h4>
+                <div class="flex items-center justify-between border-b pb-2">
+                  <h4 class="font-bold text-sapphire text-sm uppercase">Form MRD-04B: Periodontal Pocket &amp; Milestone</h4>
+                  <span class="font-mono bg-slate-100 px-2.5 py-1 rounded border">EHS/MRD/04B</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
                   <input type="text" id="perio-tooth" placeholder="Tooth / Sextant *" class="p-2 border rounded-lg text-sm" />
                   <input type="text" id="perio-ppd" placeholder="PPD / BOP" class="p-2 border rounded-lg text-sm" />
                   <select id="perio-mobility" class="p-2 border rounded-lg bg-white text-sm"><option>Grade 0</option><option>Grade I</option><option>Grade II</option><option>Grade III</option></select>
                   <select id="perio-stage" class="p-2 border rounded-lg bg-white text-sm"><option>Planned</option><option>In Progress</option><option>Completed</option></select>
                 </div>
-                <button type="button" onclick="savePeriodontalMilestone()" class="bg-teal text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">+ Save Perio / Milestone</button>
+                <button type="button" onclick="savePeriodontalMilestone()" class="bg-teal text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">+ Save Form MRD-04B Entry</button>
                 <div id="list-PERIO_MILESTONE" class="space-y-2 text-xs"></div>
               </div>
             </div>
 
-            <!-- Sub-panel 6: Consent -->
+            <!-- Sub-panel 6: All IDA Procedure Consents + Videography & Photography Consent -->
             <div id="psubview-consent" class="psub-panel hidden space-y-4">
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 id="consent-form-heading" class="font-bold text-sapphire text-base">Form MRD-05: Informed Consent</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                  <h3 id="consent-form-heading" class="font-bold text-sapphire text-base">Form MRD-05: IDA Procedure Consents &amp; Media Consent</h3>
                   <div class="flex gap-1 bg-slate-100 p-1 rounded-lg">
                     <button type="button" onclick="setConsentLang('en')" id="con-lang-en" class="px-2.5 py-1 rounded font-bold bg-sapphire text-white cursor-pointer">EN</button>
                     <button type="button" onclick="setConsentLang('hi')" id="con-lang-hi" class="px-2.5 py-1 rounded cursor-pointer">हिन्दी</button>
@@ -354,10 +552,30 @@
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <select id="consent-procedure" onchange="updateConsentText()" class="p-2 border rounded-lg bg-white text-sm"><option>Root Canal Treatment (RCT)</option><option>Surgical Tooth Extraction / Impaction</option><option>Dental Implant Placement</option><option>Local Anesthesia / Nerve Block</option><option>Periodontal Flap Surgery</option></select>
+                  <select id="consent-procedure" onchange="updateConsentText()" class="p-2 border rounded-lg bg-white text-sm">
+                    <option value="IDA — General Dentistry, Examination & Radiographs">IDA — General Dentistry &amp; Radiographs</option>
+                    <option value="IDA — Root Canal Treatment (Endodontics)">IDA — Root Canal Treatment (Endodontics)</option>
+                    <option value="IDA — Tooth Extraction / Surgical Impaction">IDA — Tooth Extraction / Impaction</option>
+                    <option value="IDA — Dental Implant Placement">IDA — Dental Implant Placement</option>
+                    <option value="IDA — Crowns, Bridges, Veneers & Bonding">IDA — Crowns, Bridges, Veneers &amp; Bonding</option>
+                    <option value="IDA — Restorations / Fillings">IDA — Restorations / Fillings</option>
+                    <option value="IDA — Periodontal Scaling & Flap Surgery">IDA — Periodontal Scaling &amp; Flap Surgery</option>
+                    <option value="IDA — Orthodontic Braces / Aligners">IDA — Orthodontic Braces / Aligners</option>
+                    <option value="IDA — Pediatric Dentistry / Milk Teeth Care">IDA — Pediatric Dentistry / Milk Teeth</option>
+                    <option value="IDA — Drugs, Medication & Local Anesthesia">IDA — Drugs, Medication &amp; Local Anesthesia</option>
+                  </select>
                   <input type="text" id="consent-tooth-cost" placeholder="Tooth FDI &amp; Cost" class="p-2 border rounded-lg text-sm" />
                 </div>
-                <div id="consent-legal-text" class="p-3.5 bg-slate-50 border rounded-lg"></div>
+
+                <!-- Videography & Photography Consent Checkbox -->
+                <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 flex items-start gap-2">
+                  <input type="checkbox" id="consent-media-check" checked onchange="updateConsentText()" class="mt-0.5" />
+                  <label for="consent-media-check" class="text-xs text-slate-800">
+                    <strong>Videography &amp; Photography Consent:</strong> Include consent for clinical photography and procedural videography (for clinical documentation, treatment review &amp; dental education).
+                  </label>
+                </div>
+
+                <div id="consent-legal-text" class="p-4 bg-slate-50 border rounded-lg leading-relaxed"></div>
                 <div>
                   <div class="flex justify-between mb-1"><label class="font-bold text-sapphire">Patient Signature *</label><button type="button" onclick="clearCanvasById('sig-canvas')" class="text-red-600 cursor-pointer">Clear Pad</button></div>
                   <canvas id="sig-canvas" width="520" height="115" class="w-full h-28 border-2 border-dashed rounded-lg bg-white touch-none"></canvas>
@@ -366,7 +584,7 @@
                   <input type="text" id="consent-witness" placeholder="Independent Witness Name *" class="p-2 border rounded-lg text-sm" />
                   <input type="text" id="consent-doctor" placeholder="Doctor Name" class="p-2 border rounded-lg text-sm" />
                 </div>
-                <button type="button" onclick="saveDigitalConsent()" class="bg-teal text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Signed Consent</button>
+                <button type="button" onclick="saveDigitalConsent()" class="bg-teal text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Signed IDA &amp; Media Consent</button>
               </div>
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4"><div id="saved-consents-list" class="space-y-2 text-xs"></div></div>
             </div>
@@ -402,16 +620,33 @@
               </div>
             </div>
 
-            <!-- Sub-panel 8: Radiology -->
+            <!-- Sub-panel 8: Radiology, Photo Capture & Identity Document Photo -->
             <div id="psubview-radiology" class="psub-panel hidden space-y-4">
-              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
-                <h3 class="font-bold text-sapphire text-base">Form MRD-07: Radiology &amp; AERB Safety Log</h3>
+              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 text-xs">
+                <h3 class="font-bold text-sapphire text-base">Form MRD-07: Imaging, Clinical Photo &amp; Identity Document Capture</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <select id="rad-modality" class="p-2 border rounded-lg bg-white text-sm"><option>Digital RVG / IOPA</option><option>OPG</option><option>CBCT</option></select>
+                  <select id="rad-modality" class="p-2 border rounded-lg bg-white text-sm"><option>Digital RVG / IOPA</option><option>OPG</option><option>CBCT</option><option>Intraoral Clinical Photo</option></select>
                   <input type="text" id="rad-region" placeholder="Tooth / Region *" class="p-2 border rounded-lg text-sm" />
-                  <input type="text" id="rad-findings" placeholder="Radiographic Findings" class="p-2 border rounded-lg text-sm" />
+                  <input type="text" id="rad-findings" placeholder="Radiographic / Photo Findings" class="p-2 border rounded-lg text-sm" />
                 </div>
-                <button type="button" onclick="saveRadiologyLog()" class="bg-teal text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">Save X-Ray Log</button>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="p-3 rounded-lg bg-slate-50 border space-y-2">
+                    <label class="block font-bold text-sapphire">X-Ray / Clinical Photo Capture</label>
+                    <input type="file" id="rad-image-input" accept="image/*,.pdf" onchange="handleImageUpload(event, 'rad')" class="text-xs w-full" />
+                    <button type="button" onclick="openCameraModal('rad')" class="px-3 py-1.5 rounded bg-sapphire text-white font-bold text-xs cursor-pointer">Open Camera</button>
+                    <img id="rad-img-preview" class="hidden h-24 rounded border bg-white p-1" alt="Imaging Preview" />
+                  </div>
+
+                  <div class="p-3 rounded-lg bg-amber-50/60 border border-amber-200 space-y-2">
+                    <label class="block font-bold text-sapphire">Photo of Identity Document</label>
+                    <input type="file" id="id-doc-input" accept="image/*,.pdf" onchange="handleImageUpload(event, 'iddoc')" class="text-xs w-full" />
+                    <button type="button" onclick="openCameraModal('iddoc')" class="px-3 py-1.5 rounded bg-teal text-white font-bold text-xs cursor-pointer">Capture ID Photo</button>
+                    <img id="iddoc-img-preview" class="hidden h-24 rounded border bg-white p-1" alt="ID Document Preview" />
+                  </div>
+                </div>
+
+                <button type="button" onclick="saveRadiologyLog()" class="bg-teal text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Imaging &amp; ID Record</button>
               </div>
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4"><div id="list-RADIOLOGY_LOG" class="space-y-2 text-xs"></div></div>
             </div>
@@ -431,7 +666,7 @@
         </div>
       </section>
 
-      <!-- 3. APPOINTMENTS -->
+      <!-- 3. APPOINTMENTS, LIVE CALENDAR & BIRTHDAY WISHES -->
       <section id="section-appointments" class="hidden space-y-4">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div class="bg-white p-3.5 rounded-xl border shadow-sm"><p class="text-xs text-slate-500">Scheduled</p><p id="appt-kpi-total" class="text-2xl font-bold text-sapphire">0</p></div>
@@ -439,20 +674,50 @@
           <div class="bg-white p-3.5 rounded-xl border shadow-sm"><p class="text-xs text-slate-500">In-Chair</p><p id="appt-kpi-inchair" class="text-2xl font-bold text-teal">0</p></div>
           <div class="bg-white p-3.5 rounded-xl border shadow-sm"><p class="text-xs text-slate-500">Completed</p><p id="appt-kpi-done" class="text-2xl font-bold text-emerald-700">0</p></div>
         </div>
+
+        <!-- Live Calendar Strip -->
+        <div class="bg-white rounded-xl border shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sapphire text-sm uppercase">Live Clinic Calendar</h3>
+              <p id="live-calendar-clock" class="text-xs text-slate-500">Loading live date &amp; time...</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <input type="date" id="live-calendar-date" onchange="syncCalendarDate()" class="p-1.5 border rounded-lg bg-white font-semibold" />
+              <button type="button" onclick="jumpToTodayCalendar()" class="px-2.5 py-1.5 rounded-lg bg-teal text-white font-bold cursor-pointer">Today</button>
+            </div>
+          </div>
+          <div id="calendar-days-strip" class="grid grid-cols-7 gap-2 text-center text-xs"></div>
+        </div>
+
         <div class="bg-white rounded-xl border shadow-sm p-5 space-y-3 text-xs">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-sapphire text-base">Dental Chair Appointment Scheduler</h3><button type="button" onclick="useActivePatientForAppt()" class="bg-teal/10 text-teal px-3 py-1 rounded-lg font-bold cursor-pointer">+ Fill Active Patient</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-bold text-sapphire text-base">Dental Chair Appointment Scheduler (Google Calendar + WhatsApp + SMS)</h3><button type="button" onclick="useActivePatientForAppt()" class="bg-teal/10 text-teal px-3 py-1 rounded-lg font-bold cursor-pointer">+ Fill Active Patient</button></div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <select id="appt-patient-select" onchange="onApptPatientSelect()" class="p-2 border rounded-lg bg-white text-sm"></select>
             <input type="text" id="appt-name" placeholder="Patient Name *" class="p-2 border rounded-lg text-sm" />
-            <input type="tel" id="appt-phone" placeholder="WhatsApp Mobile *" class="p-2 border rounded-lg text-sm" />
+            <input type="tel" id="appt-phone" placeholder="Mobile (WhatsApp &amp; SMS) *" class="p-2 border rounded-lg text-sm" />
             <input type="date" id="appt-date" class="p-2 border rounded-lg text-sm" />
             <select id="appt-time" class="p-2 border rounded-lg bg-white text-sm"><option>09:30 AM</option><option selected>10:00 AM</option><option>11:00 AM</option><option>05:00 PM</option><option>06:00 PM</option></select>
             <select id="appt-chair" class="p-2 border rounded-lg bg-white text-sm"><option>Chair 1</option><option>Chair 2</option><option>Chair 3</option></select>
           </div>
-          <button type="button" onclick="saveAppointment()" class="bg-sapphire text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">Confirm &amp; Book Appointment</button>
+          <p class="text-[11px] text-teal font-semibold">Booking incorporates the event into Google Calendar and schedules WhatsApp &amp; SMS reminders for the previous day (8:00 AM) and 2 hours prior.</p>
+          <button type="button" onclick="saveAppointment()" class="bg-sapphire text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">Confirm &amp; Add to Google Calendar</button>
         </div>
+
+        <!-- Birthday Wishes via SMS & WhatsApp -->
+        <div class="bg-white rounded-xl border shadow-sm p-4 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+            <div>
+              <h4 class="font-bold text-sapphire text-sm uppercase">Birthday Wishes (SMS &amp; WhatsApp)</h4>
+              <p class="text-xs text-slate-500">Send birthday wishes on patients' birthdays or anytime via WhatsApp and SMS.</p>
+            </div>
+            <button type="button" onclick="refreshBirthdayList()" class="px-3 py-1.5 rounded-lg bg-teal text-white font-bold cursor-pointer">Refresh Birthdays</button>
+          </div>
+          <div id="birthday-wishes-list" class="space-y-2"></div>
+        </div>
+
         <div class="bg-white rounded-xl border shadow-sm p-4 space-y-2">
-          <div class="flex justify-between items-center"><h4 class="font-bold text-sapphire text-sm uppercase">Live Chair Schedule &amp; Queue</h4><div class="flex gap-2"><input type="date" id="appt-filter-date" onchange="renderAppointmentsList()" class="p-1 border rounded text-xs" /><button type="button" onclick="showAllAppointments()" class="px-2 py-1 border rounded text-xs cursor-pointer">Show All</button></div></div>
+          <div class="flex justify-between items-center"><h4 class="font-bold text-sapphire text-sm uppercase">Live Chair Schedule, Google Calendar &amp; Reminder Queue</h4><div class="flex gap-2"><input type="date" id="appt-filter-date" onchange="renderAppointmentsList()" class="p-1 border rounded text-xs" /><button type="button" onclick="showAllAppointments()" class="px-2 py-1 border rounded text-xs cursor-pointer">Show All</button></div></div>
           <div id="appointments-queue-list" class="space-y-2 text-xs"></div>
         </div>
       </section>
@@ -473,7 +738,16 @@
           </div>
           <table class="w-full text-left border rounded-lg overflow-hidden"><thead class="bg-sapphire text-white"><tr><th class="p-2">#</th><th class="p-2">Service</th><th class="p-2">Tooth</th><th class="p-2">Qty</th><th class="p-2">Rate</th><th class="p-2 text-right">Amount</th><th class="p-2">X</th></tr></thead><tbody id="bill-table-body" class="divide-y bg-white"></tbody></table>
           <div class="flex flex-wrap gap-3 items-center justify-between text-sm font-bold">
-            <select id="bill-mode" class="p-2 border rounded bg-white text-xs"><option>UPI / GPay / PhonePe</option><option>Cash</option><option>Card</option></select>
+            <select id="bill-mode" onchange="toggleCGHSSubtype()" class="p-2 border rounded bg-white text-xs">
+              <option value="Patient (UPI / Card / Digital)">Patient (UPI / Card / Digital)</option>
+              <option value="CGHS">CGHS</option>
+              <option value="Cashless">Cashless</option>
+              <option value="Cash">Cash</option>
+            </select>
+            <select id="bill-cghs-type" class="hidden p-2 border rounded bg-amber-50 border-amber-300 text-xs">
+              <option value="CGHS — In-Service">CGHS — In-Service</option>
+              <option value="CGHS — Pensioner">CGHS — Pensioner</option>
+            </select>
             <span>Discount: &#8377;<input type="number" id="bill-discount" value="0" min="0" oninput="recalcBilling()" class="w-20 p-1 border rounded text-xs" /></span>
             <span>GST%: <select id="bill-gst" onchange="recalcBilling()" class="p-1 border rounded bg-white text-xs"><option value="0" selected>0%</option><option value="18">18%</option></select></span>
             <span>Net: &#8377;<span id="bill-net">0</span></span>
@@ -483,13 +757,53 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="saveBillingInvoice()" class="bg-sapphire text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">Save Invoice &amp; Receipt</button>
             <button type="button" onclick="printLatestOrCurrentInvoice()" class="bg-amber-100 border font-bold px-3.5 py-2 rounded-lg text-sm cursor-pointer">Print Receipt</button>
-            <button type="button" onclick="shareInvoiceWhatsApp()" class="bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-lg text-sm cursor-pointer">Share WhatsApp</button>
+            <button type="button" onclick="shareInvoiceWhatsApp()" class="bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-lg text-sm cursor-pointer">WhatsApp Message</button>
+            <button type="button" onclick="shareInvoiceSMS()" class="bg-sky-700 text-white font-bold px-3.5 py-2 rounded-lg text-sm cursor-pointer">SMS Message</button>
           </div>
         </div>
         <div class="bg-white rounded-xl border shadow-sm p-4"><div id="list-BILLING_INVOICE" class="space-y-2 text-xs"></div></div>
       </section>
 
-      <!-- 5. MONTHLY REPORTS -->
+      <!-- 5. SEPARATE PATIENT EDUCATION FOLDER (YOUTUBE LINKS + THUMBNAILS PER PROCEDURE) -->
+      <section id="section-education" class="hidden space-y-4">
+        <div class="bg-white rounded-xl border shadow-sm p-5 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+            <div>
+              <h3 class="font-bold text-sapphire text-base">Patient Education Folder — Procedure Video Library</h3>
+              <p class="text-xs text-slate-500">YouTube video links with thumbnails organized by dental procedure. Add custom procedure videos and share directly via WhatsApp or SMS.</p>
+            </div>
+            <select id="edu-procedure-filter" onchange="renderEduVideosList()" class="p-2 border rounded-lg bg-white text-sm font-semibold">
+              <option value="All">All Procedures</option>
+              <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
+              <option value="Dental Implant">Dental Implant</option>
+              <option value="Crown & Bridge">Crown &amp; Bridge</option>
+              <option value="Tooth Extraction">Tooth Extraction</option>
+              <option value="Scaling & Oral Hygiene">Scaling &amp; Oral Hygiene</option>
+              <option value="Pediatric / Milk Teeth">Pediatric / Milk Teeth</option>
+              <option value="Orthodontics / Aligners">Orthodontics / Aligners</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-slate-50 border grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="edu-proc-select" class="p-2 border rounded-lg bg-white text-sm">
+              <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
+              <option value="Dental Implant">Dental Implant</option>
+              <option value="Crown & Bridge">Crown &amp; Bridge</option>
+              <option value="Tooth Extraction">Tooth Extraction</option>
+              <option value="Scaling & Oral Hygiene">Scaling &amp; Oral Hygiene</option>
+              <option value="Pediatric / Milk Teeth">Pediatric / Milk Teeth</option>
+              <option value="Orthodontics / Aligners">Orthodontics / Aligners</option>
+            </select>
+            <input type="text" id="edu-video-title" placeholder="Video Title *" class="p-2 border rounded-lg bg-white text-sm" />
+            <input type="url" id="edu-video-url" placeholder="YouTube URL (https://youtu.be/... or watch?v=...) *" class="p-2 border rounded-lg bg-white text-sm" />
+            <button type="button" onclick="addEducationalVideo()" class="bg-teal text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">+ Add to Folder</button>
+          </div>
+
+          <div id="edu-videos-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 6. MONTHLY REPORTS -->
       <section id="section-reports" class="hidden space-y-4">
         <div class="bg-white rounded-xl border shadow-sm p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -514,12 +828,12 @@
         </div>
       </section>
 
-      <!-- 6. ADMINISTRATIVE -->
+      <!-- 7. ADMINISTRATIVE (LAB, AUTO-EXTRACTED PHOTO INVENTORY, HIC REGISTERS) -->
       <section id="section-admin" class="hidden space-y-4">
         <div class="bg-white rounded-xl border shadow-sm p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="switchAdminSubTab('lab')" id="asub-lab" class="asub-btn py-2 px-3 rounded-lg text-xs font-bold bg-sapphire text-white cursor-pointer">Dental Lab Orders</button>
-            <button type="button" onclick="switchAdminSubTab('inventory')" id="asub-inventory" class="asub-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Stock &amp; Expiry</button>
+            <button type="button" onclick="switchAdminSubTab('inventory')" id="asub-inventory" class="asub-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Photo Inventory &amp; Auto-Qty</button>
             <button type="button" onclick="switchAdminSubTab('registers')" id="asub-registers" class="asub-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">HIC &amp; Incident Registers</button>
           </div>
           <div class="flex gap-2">
@@ -541,14 +855,26 @@
         </div>
 
         <div id="asubview-inventory" class="asub-panel hidden bg-white rounded-xl border shadow-sm p-5 space-y-3 text-xs">
-          <h3 class="font-bold text-sapphire text-base">Dental Consumables, Stock &amp; Expiry</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <input type="text" id="inv-item-name" placeholder="Material / Item Name *" class="p-2 border rounded-lg text-sm" />
-            <input type="number" id="inv-qty" value="10" class="p-2 border rounded-lg text-sm" />
-            <input type="number" id="inv-min-qty" value="5" class="p-2 border rounded-lg text-sm" />
-            <input type="date" id="inv-expiry" class="p-2 border rounded-lg text-sm" />
+          <h3 class="font-bold text-sapphire text-base">Photo Inventory Management (Auto-Extract Name, Batch &amp; Expiry + Auto-Increment Qty)</h3>
+          <p class="text-xs text-slate-500">Capture or upload photo(s) of medicine, surgical item, or dental material to automatically extract Name, Batch No., and Expiry Date; uploading additional photos with the same Name, Batch No., and Expiry Date automatically increases quantity.</p>
+
+          <div class="p-3.5 rounded-lg bg-slate-50 border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="font-bold text-sapphire">Capture / Upload Item Photo(s):</label>
+              <input type="file" id="inv-photo-input" accept="image/*" capture="environment" multiple onchange="handleInventoryPhotoBatch(event)" class="text-xs" />
+              <button type="button" onclick="openCameraModal('inv')" class="px-3 py-1.5 rounded bg-teal text-white font-bold text-xs cursor-pointer">Capture Photo</button>
+            </div>
+            <img id="inv-img-preview" class="hidden h-16 rounded border bg-white p-1" alt="Inventory Photo" />
           </div>
-          <button type="button" onclick="saveInventoryItem()" class="bg-sapphire text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">+ Add Stock Item</button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input type="text" id="inv-item-name" placeholder="Name of Item *" class="p-2 border rounded-lg text-sm" />
+            <input type="text" id="inv-batch-no" placeholder="Batch No. *" class="p-2 border rounded-lg text-sm" />
+            <input type="date" id="inv-expiry" class="p-2 border rounded-lg text-sm" />
+            <input type="number" id="inv-qty" value="1" min="1" placeholder="Qty" class="p-2 border rounded-lg text-sm" />
+            <input type="number" id="inv-min-qty" value="5" min="0" placeholder="Min Alert" class="p-2 border rounded-lg text-sm" />
+          </div>
+          <button type="button" onclick="saveInventoryItem()" class="bg-sapphire text-white font-bold px-4 py-2 rounded-lg text-sm cursor-pointer">+ Save / Merge Stock Item</button>
           <div id="inventory-list" class="space-y-2 pt-2"></div>
         </div>
 
@@ -584,7 +910,7 @@
     </div>
   </div>
 
-  <!-- NEW PATIENT MODAL -->
+  <!-- NEW PATIENT MODAL (ASA removed; Date of Birth & Mode of Payment [Cash, Cashless, CGHS In-Service, CGHS Pensioner] added) -->
   <div id="new-patient-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:12px;">
     <div class="bg-white max-w-lg w-full rounded-2xl p-5 border-t-4 border-gold max-h-[92vh] overflow-y-auto space-y-3 text-sm">
       <div class="flex items-center justify-between border-b pb-2">
@@ -597,21 +923,46 @@
         </div>
       </div>
       <div><label class="block text-xs font-bold mb-1">Full Name *</label><input type="text" id="np-name" class="w-full p-2 border rounded-lg" /></div>
-      <div class="grid grid-cols-2 gap-2">
-        <div><label class="block text-xs font-bold mb-1">Age *</label><input type="number" id="np-age" class="w-full p-2 border rounded-lg" /></div>
+      <div class="grid grid-cols-3 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Date of Birth *</label><input type="date" id="np-dob" onchange="syncAgeFromDOB()" class="w-full p-2 border rounded-lg" /></div>
+        <div><label class="block text-xs font-bold mb-1">Age (Yrs)</label><input type="number" id="np-age" placeholder="Auto" class="w-full p-2 border rounded-lg" /></div>
         <div><label class="block text-xs font-bold mb-1">Gender</label><select id="np-gender" class="w-full p-2 border rounded-lg bg-white"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <div><label class="block text-xs font-bold mb-1">Phone *</label><input type="tel" id="np-phone" class="w-full p-2 border rounded-lg" /></div>
-        <div><label class="block text-xs font-bold mb-1">ASA Grade</label><select id="np-asa" class="w-full p-2 border rounded-lg bg-white"><option>ASA I</option><option>ASA II</option><option>ASA III</option></select></div>
+        <div><label class="block text-xs font-bold mb-1">Phone (WhatsApp &amp; SMS) *</label><input type="tel" id="np-phone" class="w-full p-2 border rounded-lg" /></div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Mode of Payment *</label>
+          <select id="np-payment-mode" class="w-full p-2 border rounded-lg bg-white">
+            <option value="Cash">Cash</option>
+            <option value="Cashless">Cashless</option>
+            <option value="CGHS — In-Service">CGHS — In-Service</option>
+            <option value="CGHS — Pensioner">CGHS — Pensioner</option>
+          </select>
+        </div>
       </div>
-      <div><label class="block text-xs font-bold text-red-700 mb-1">Allergies</label><input type="text" id="np-allergies" value="None" class="w-full p-2 border rounded-lg" /></div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Treated By *</label><input type="text" id="np-treated-by" placeholder="Dentist Name" class="w-full p-2 border rounded-lg" /></div>
+        <div><label class="block text-xs font-bold text-red-700 mb-1">Allergies</label><input type="text" id="np-allergies" value="None" class="w-full p-2 border rounded-lg" /></div>
+      </div>
       <div class="bg-slate-50 p-3 rounded-lg border space-y-2">
         <label class="flex items-start gap-2 text-xs"><input type="checkbox" id="np-dpdp" checked class="mt-0.5" /><span id="lbl-reg-consent"></span></label>
         <div class="flex justify-between text-xs"><span class="font-bold text-sapphire">Patient / Guardian Signature *</span><button type="button" onclick="clearCanvasById('reg-sig-canvas')" class="text-red-600 cursor-pointer">Clear</button></div>
         <canvas id="reg-sig-canvas" width="440" height="90" class="w-full h-20 border-2 border-dashed rounded-lg bg-white touch-none"></canvas>
       </div>
       <button type="button" onclick="createNewPatient()" class="w-full bg-teal text-white font-bold py-2.5 rounded-lg cursor-pointer">Create MRD &amp; Open Chart</button>
+    </div>
+  </div>
+
+  <!-- CAMERA CAPTURE MODAL -->
+  <div id="camera-capture-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:10000; align-items:center; justify-content:center; padding:16px;">
+    <div class="bg-white max-w-md w-full rounded-2xl p-5 space-y-3 text-sm">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sapphire text-base">Live Photo Capture</h3><button type="button" onclick="closeCameraModal()" class="font-bold cursor-pointer">X</button></div>
+      <video id="camera-video" autoplay playsinline class="w-full h-56 bg-slate-900 rounded-lg object-cover"></video>
+      <canvas id="camera-snap-canvas" width="640" height="480" class="hidden"></canvas>
+      <div class="flex gap-2">
+        <button type="button" onclick="snapCameraPhoto()" class="flex-1 bg-teal text-white font-bold py-2.5 rounded-lg cursor-pointer">Capture Photo</button>
+        <button type="button" onclick="closeCameraModal()" class="px-4 py-2.5 rounded-lg bg-slate-200 font-bold cursor-pointer">Cancel</button>
+      </div>
     </div>
   </div>
 
@@ -632,13 +983,44 @@
   <script>
     const SUPABASE_URL = "https://exeehuianlyfxbyjbhwf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Rh9DkofdUaKXjvG6Vl5UFw_JdIZC3CK";
-    let db = null, patients = [], activePatient = null, activePatientForms = [], activePatientConsents = [];
-    let allAppointments = [], allLabOrders = [], allInventoryItems = [], activeBrush = "Caries", toothMap = {};
+    let db = null, patients = [], activePatient = null, activePatientForms = [], activePatientConsents = [], allPatientFormsCache = [];
+    let allAppointments = [], allLabOrders = [], allInventoryItems = [], activeBrush = "Ca — Caries", toothMap = {};
     let recognition = null, isRecording = false, lastMonthlyReportData = null;
     let regLang = "en", estLang = "en", conLang = "en", rxLang = "en";
+    let pendingRadImg = "", pendingIdDocImg = "", pendingInvImg = "", pendingHistoryFile = null, pendingInvFilesQueue = [], cameraTarget = "rad", cameraStream = null;
+
+    // Patient Education Folder (Procedure-wise YouTube links + auto-generated YouTube thumbnail)
+    let eduVideos = [
+      { procedure: "Root Canal Treatment (RCT)", title: "Root Canal Treatment Explained for Patients", url: "https://www.youtube.com/watch?v=0Q7v1L2m8yA" },
+      { procedure: "Dental Implant", title: "Dental Implant Procedure & Care Guide", url: "https://www.youtube.com/watch?v=4nQ5w0h6P3c" },
+      { procedure: "Crown & Bridge", title: "Dental Crowns & Bridges Overview", url: "https://www.youtube.com/watch?v=3p8L9x2K1mQ" },
+      { procedure: "Tooth Extraction", title: "Tooth Extraction & Post-Op Healing", url: "https://www.youtube.com/watch?v=8r2T5v9N4wE" },
+      { procedure: "Scaling & Oral Hygiene", title: "Ultrasonic Scaling & Daily Brushing", url: "https://www.youtube.com/watch?v=6m4W1z7P9kL" },
+      { procedure: "Pediatric / Milk Teeth", title: "Caring for Baby / Milk Teeth", url: "https://www.youtube.com/watch?v=2x9B4n6M8vT" },
+      { procedure: "Orthodontics / Aligners", title: "Braces & Clear Aligners Guide", url: "https://www.youtube.com/watch?v=5k7J2h4G9pR" }
+    ];
+
     const UPPER_FDI = ["18","17","16","15","14","13","12","11","21","22","23","24","25","26","27","28"];
     const LOWER_FDI = ["48","47","46","45","44","43","42","41","31","32","33","34","35","36","37","38"];
-    const CONDITION_STYLES = { Healthy: "bg-white text-slate-800 border-slate-300", Caries: "bg-red-500 text-white border-red-700", RCT: "bg-amber-400 text-slate-950 border-amber-600", Crown: "bg-blue-600 text-white border-blue-800", Extraction: "bg-purple-600 text-white border-purple-800", Implant: "bg-teal text-white border-slate-900" };
+    const UPPER_MILK_FDI = ["55","54","53","52","51","61","62","63","64","65"];
+    const LOWER_MILK_FDI = ["85","84","83","82","81","71","72","73","74","75"];
+    const CONDITION_STYLES = {
+      "Healthy": "bg-white text-slate-800 border-slate-300",
+      "Ca — Caries": "bg-red-500 text-white border-red-700",
+      "MO": "bg-rose-500 text-white border-rose-700",
+      "DO": "bg-rose-500 text-white border-rose-700",
+      "MOD": "bg-rose-600 text-white border-rose-800",
+      "RCT": "bg-amber-400 text-slate-950 border-amber-600",
+      "Cr — Crown": "bg-blue-600 text-white border-blue-800",
+      "Br — Bridge": "bg-indigo-600 text-white border-indigo-800",
+      "Ext — Extraction": "bg-purple-600 text-white border-purple-800",
+      "Imp — Implant": "bg-teal text-white border-slate-900",
+      "Se — Sealant": "bg-cyan-600 text-white border-cyan-800",
+      "F — Filling": "bg-sky-600 text-white border-sky-800",
+      "Perio": "bg-orange-500 text-white border-orange-700",
+      "BOP": "bg-pink-600 text-white border-pink-800",
+      "Fu — Furcation": "bg-violet-600 text-white border-violet-800"
+    };
     const RX_TEMPLATES = {
       antibiotic: { en: "• Tab. Amoxicillin 500mg — 1-0-1 x 5d", hi: "• एमोक्सिसिलिन 500mg — 1-0-1 x 5 दिन", gu: "• એમોક્સિસિલિન 500mg — ૧-૦-૧ x ૫ દિવસ" },
       analgesic: { en: "• Tab. Aceclofenac + Paracetamol — 1-0-1 SOS x 3d", hi: "• दर्द निवारक गोली — 1-0-1 SOS x 3 दिन", gu: "• દુખાવાની ગોળી — ૧-૦-૧ SOS x ૩ દિવસ" },
@@ -658,14 +1040,141 @@
       if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
     })();
 
+    function attachPerFieldVoiceButtons() {
+      const fieldIds = [
+        "ia-chief-complaint", "ia-pain-duration", "ia-bp", "ia-rbs", "ia-treated-by",
+        "ia-exam-details", "ia-systemic-history", "ia-inv-others", "ia-treatment-plan",
+        "ia-dentist-sign", "ia-history-summary", "ia-diagnosis", "ia-care-plan",
+        "est-preset-tooth", "est-duration", "est-notes",
+        "sv-visit-no", "sv-tooth", "sv-treatment",
+        "raw-transcript", "soap-complaint", "soap-findings", "soap-diagnosis", "soap-plan", "soap-rx",
+        "dental-chart-note", "perio-tooth", "perio-ppd",
+        "consent-tooth-cost", "consent-witness", "consent-doctor",
+        "la-proc", "la-agent", "la-batch", "endo-tooth", "endo-irrigant", "endo-obturation", "endo-c1-awl", "endo-c2-awl", "endo-c3-awl",
+        "rad-region", "rad-findings", "dis-diag", "dis-proc", "dis-followup",
+        "lab-patient-name", "lab-name", "lab-shade", "inv-item-name", "inv-batch-no", "auto-load", "inc-person", "inc-capa"
+      ];
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.voiceAttached) return;
+        el.dataset.voiceAttached = "1";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Mic";
+        btn.title = "Dictate into this field";
+        btn.className = "mt-1 px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold cursor-pointer";
+        btn.onclick = () => dictateIntoField(id, btn);
+        el.insertAdjacentElement("afterend", btn);
+      });
+    }
+
+    function dictateIntoField(fieldId, btnEl) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const target = document.getElementById(fieldId);
+      if (!target) return;
+      if (!SR) {
+        const spoken = prompt("Enter or paste dictated text for this field:");
+        if (spoken) target.value = target.value.trim() ? target.value.trim() + " " + spoken.trim() : spoken.trim();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-IN";
+      rec.interimResults = false;
+      if (btnEl) btnEl.textContent = "Listening...";
+      rec.onresult = ev => {
+        const txt = Array.from(ev.results).map(r => r[0].transcript).join(" ").trim();
+        if (txt) target.value = target.value.trim() ? target.value.trim() + " " + txt : txt;
+      };
+      rec.onend = () => { if (btnEl) btnEl.textContent = "Mic"; };
+      rec.onerror = () => { if (btnEl) btnEl.textContent = "Mic"; };
+      rec.start();
+    }
+
+    function attachPerFieldFileUploads() {
+      const fileFieldIds = [
+        "ia-chief-complaint", "ia-exam-details", "ia-systemic-history", "ia-inv-others",
+        "ia-treatment-plan", "ia-history-summary", "ia-diagnosis", "ia-care-plan",
+        "est-notes", "sv-treatment", "soap-findings", "soap-rx",
+        "dental-chart-note", "perio-ppd", "consent-tooth-cost",
+        "la-batch", "endo-obturation", "rad-findings", "dis-proc",
+        "lab-shade", "inv-item-name", "inv-batch-no", "auto-load", "inc-capa"
+      ];
+      fileFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.fileAttached) return;
+        el.dataset.fileAttached = "1";
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = ".pdf,image/*,.doc,.docx,.txt";
+        inp.className = "mt-1 ml-1 text-[10px] text-slate-600";
+        inp.onchange = ev => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const tag = `[File: ${f.name}]`;
+          el.value = el.value.trim() ? el.value.trim() + " " + tag : tag;
+          if (id === "ia-history-summary") handlePatientHistoryFile(ev);
+        };
+        el.insertAdjacentElement("afterend", inp);
+      });
+    }
+
+    function handlePatientHistoryFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const lbl = document.getElementById("ia-history-file-label");
+      if (lbl) lbl.textContent = "Selected: " + file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+      const reader = new FileReader();
+      reader.onload = e => {
+        pendingHistoryFile = { name: file.name, type: file.type || "file", dataUrl: e.target.result };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleInvestigationFiles(event) {
+      const files = Array.from(event.target.files || []);
+      const st = document.getElementById("ia-inv-files-status");
+      const prev = document.getElementById("ia-inv-files-preview");
+      if (!files.length) return;
+      if (st) st.textContent = files.length + " investigation file(s) attached";
+      if (prev) prev.innerHTML = "";
+      files.forEach(f => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const badge = document.createElement("span");
+          badge.className = "px-2 py-1 rounded bg-white border text-[11px] font-semibold text-sapphire";
+          badge.textContent = f.name + (f.type === "application/pdf" ? " (PDF)" : " (Image)");
+          if (prev) prev.appendChild(badge);
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    async function attachHistoryFileStandalone() {
+      if (!activePatient) { alert("Select a patient first."); return; }
+      const sum = document.getElementById("ia-history-summary").value.trim();
+      if (!pendingHistoryFile && !sum) { alert("Select a history file or enter a history summary."); return; }
+      const ok = await saveNABHForm("PATIENT_HISTORY_FILE", "Patient History File", {
+        file_name: pendingHistoryFile ? pendingHistoryFile.name : "History Note",
+        file_data: pendingHistoryFile ? pendingHistoryFile.dataUrl : null,
+        summary: sum
+      });
+      if (ok) {
+        pendingHistoryFile = null;
+        document.getElementById("ia-history-summary").value = "";
+        document.getElementById("ia-history-file-label").textContent = "Saved to patient history";
+        alert("Patient history file saved!");
+      }
+    }
+
     function switchTopTab(name) {
-      ["dashboard", "patients", "appointments", "billing", "reports", "admin"].forEach(s => {
+      ["dashboard", "patients", "appointments", "billing", "education", "reports", "admin"].forEach(s => {
         document.getElementById("section-" + s).classList.toggle("hidden", s !== name);
         const b = document.getElementById("top-tab-" + s);
         b.className = (s === name) ? "top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold bg-sapphire text-white cursor-pointer" : "top-tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer";
       });
       if (name === "dashboard") runMRDAudit();
-      if (name === "appointments") renderAppointmentsList();
+      if (name === "appointments") { updateLiveCalendarUI(); renderAppointmentsList(); refreshBirthdayList(); }
+      if (name === "education") renderEduVideosList();
       if (name === "reports") generateMonthlyReport();
       if (name === "admin") { renderLabOrdersList(); renderInventoryList(); }
     }
@@ -676,7 +1185,7 @@
         const b = document.getElementById("psub-" + s);
         b.className = (s === sub) ? "psub-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-teal text-white cursor-pointer" : "psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer";
       });
-      if (sub === "odontogram") renderOdontogramGrid();
+      if (sub === "odontogram") { renderOdontogramGrid(); renderDentalChartSummary(); }
     }
 
     function switchAdminSubTab(sub) {
@@ -685,6 +1194,17 @@
         const b = document.getElementById("asub-" + s);
         b.className = (s === sub) ? "asub-btn py-2 px-3 rounded-lg text-xs font-bold bg-sapphire text-white cursor-pointer" : "asub-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer";
       });
+    }
+
+    function syncAgeFromDOB() {
+      const dobVal = document.getElementById("np-dob").value;
+      if (!dobVal) return;
+      const birth = new Date(dobVal);
+      const now = new Date();
+      let age = now.getFullYear() - birth.getFullYear();
+      const m = now.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age--;
+      if (age >= 0) document.getElementById("np-age").value = age;
     }
 
     function getClinicProfile() {
@@ -729,10 +1249,16 @@
     function updateConsentText() {
       const proc = document.getElementById("consent-procedure").value;
       const p = getClinicProfile();
+      const mediaChecked = document.getElementById("consent-media-check") ? document.getElementById("consent-media-check").checked : true;
+      const mediaNote = {
+        en: mediaChecked ? " Includes informed consent for clinical photography and procedural videography for dental records and education." : "",
+        hi: mediaChecked ? " इसमें दंत रिकॉर्ड और शैक्षणिक उद्देश्य हेतु फोटोग्राफी व वीडियोग्राफी की सहमति भी शामिल है।" : "",
+        gu: mediaChecked ? " તેમાં ડેન્ટલ રેકોર્ડ અને શૈક્ષણિક હેતુ માટે ફોટોગ્રાફી તથા વીડિયોગ્રાફીની સંમતિ પણ સામેલ છે." : ""
+      };
       const texts = {
-        en: `<p>Authorize <strong>${p.doctor}</strong> for <strong>${proc}</strong>. Risks, alternatives &amp; benefits explained in English.</p>`,
-        hi: `<p>मैं <strong>${p.doctor}</strong> को <strong>${proc}</strong> की सहमति देता/देती हूँ। जोखिम व विकल्प हिन्दी में बताए गए।</p>`,
-        gu: `<p>હું <strong>${p.doctor}</strong> ને <strong>${proc}</strong> માટે સંમતિ આપું છું. જોખમો અને વિકલ્પો ગુજરાતીમાં સમજાવ્યા.</p>`
+        en: `<p><strong>IDA Procedure Consent:</strong> I authorize <strong>${p.doctor}</strong> (${p.regno}) to perform <strong>${proc}</strong>. Indications, step-by-step procedure, clinical risks, alternative options, and post-procedure care have been explained in English.${mediaNote.en}</p>`,
+        hi: `<p><strong>IDA प्रक्रिया सहमति:</strong> मैं <strong>${p.doctor}</strong> (${p.regno}) को <strong>${proc}</strong> करने की सहमति देता/देती हूँ। प्रक्रिया, संभावित जोखिम, वैकल्पिक विकल्प और देखभाल हिन्दी में समझाए गए हैं।${mediaNote.hi}</p>`,
+        gu: `<p><strong>IDA પ્રક્રિયા સંમતિ:</strong> હું <strong>${p.doctor}</strong> (${p.regno}) ને <strong>${proc}</strong> કરવાની સંમતિ આપું છું. પ્રક્રિયા, સંભવિત જોખમો, વૈકલ્પિક વિકલ્પો અને કાળજી ગુજરાતીમાં સમજાવવામાં આવી છે.${mediaNote.gu}</p>`
       };
       document.getElementById("consent-legal-text").innerHTML = texts[conLang] || texts.en;
     }
@@ -792,7 +1318,12 @@
       recognition.onresult = e => {
         let s = "";
         for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) s += e.results[i][0].transcript + " ";
-        if (s) document.getElementById("raw-transcript").value = (document.getElementById("raw-transcript").value + " " + s).trim();
+        if (s) {
+          const uBox = document.getElementById("universal-voice-note");
+          if (uBox) uBox.value = (uBox.value + " " + s).trim();
+          const rBox = document.getElementById("raw-transcript");
+          if (rBox) rBox.value = (rBox.value + " " + s).trim();
+        }
       };
     }
     function toggleVoiceRecording() {
@@ -801,13 +1332,235 @@
       if (isRecording) { recognition.start(); document.getElementById("mic-label").textContent = "Stop"; }
       else { recognition.stop(); document.getElementById("mic-label").textContent = "Record"; }
     }
+    function toggleUniversalVoiceNote() {
+      if (!recognition) { alert("Use Chrome/Edge for voice notes or type in the box."); return; }
+      isRecording = !isRecording;
+      const lbl = document.getElementById("universal-mic-label");
+      const st = document.getElementById("universal-voice-status");
+      if (isRecording) {
+        recognition.start();
+        lbl.textContent = "Stop Voice";
+        st.textContent = "Listening for voice note...";
+      } else {
+        recognition.stop();
+        lbl.textContent = "Voice Note";
+        st.textContent = "Voice note captured.";
+      }
+    }
+    function applyUniversalVoiceNote() {
+      const note = (document.getElementById("universal-voice-note").value || "").trim();
+      if (!note) return;
+      const targets = ["raw-transcript", "ia-chief-complaint", "ia-exam-details", "ia-systemic-history", "ia-treatment-plan", "ia-diagnosis", "sv-treatment", "dis-proc", "lab-shade", "inv-item-name", "dental-chart-note", "inc-capa"];
+      for (let i = 0; i < targets.length; i++) {
+        const el = document.getElementById(targets[i]);
+        if (el && el.offsetParent !== null) {
+          el.value = el.value.trim() ? el.value.trim() + " " + note : note;
+          break;
+        }
+      }
+    }
+
+    // Auto-extract Name, Batch No., and Expiry Date from inventory photo filename/OCR text
+    function extractInventoryMetadataFromText(rawLabel) {
+      const clean = (rawLabel || "").replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+      const batchMatch = clean.match(/(?:batch|lot|b\.?no\.?)[\s:#-]*([A-Za-z0-9]+)/i);
+      const expMatch = clean.match(/(?:exp|expiry)[\s:#-]*(\d{4}-\d{2}-\d{2}|\d{2}[/-]\d{2,4})/i);
+      let expIso = "";
+      if (expMatch && expMatch[1]) {
+        const rawExp = expMatch[1];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(rawExp)) expIso = rawExp;
+        else if (/^\d{2}\/\d{4}$/.test(rawExp)) {
+          const [mm, yyyy] = rawExp.split("/");
+          expIso = `${yyyy}-${mm}-28`;
+        } else if (/^\d{2}-\d{4}$/.test(rawExp)) {
+          const [mm, yyyy] = rawExp.split("-");
+          expIso = `${yyyy}-${mm}-28`;
+        }
+      }
+      const namePart = clean
+        .replace(/(?:batch|lot|b\.?no\.?)[\s:#-]*[A-Za-z0-9]+/gi, "")
+        .replace(/(?:exp|expiry)[\s:#-]*[\d/-]+/gi, "")
+        .trim();
+      return {
+        name: namePart || clean || "Dental Item",
+        batch: batchMatch ? batchMatch[1].toUpperCase() : "BATCH-01",
+        expiry: expIso
+      };
+    }
+
+    function handleInventoryPhotoBatch(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const meta = extractInventoryMetadataFromText(files[0].name);
+      const nameEl = document.getElementById("inv-item-name");
+      const batchEl = document.getElementById("inv-batch-no");
+      const expEl = document.getElementById("inv-expiry");
+      const qtyEl = document.getElementById("inv-qty");
+      if (nameEl && !nameEl.value.trim()) nameEl.value = meta.name;
+      if (batchEl && !batchEl.value.trim()) batchEl.value = meta.batch;
+      if (expEl && !expEl.value && meta.expiry) expEl.value = meta.expiry;
+      if (qtyEl) qtyEl.value = String(files.length);
+
+      pendingInvFilesQueue = files;
+      const reader = new FileReader();
+      reader.onload = e => setCapturedImagePreview("inv", e.target.result);
+      reader.readAsDataURL(files[0]);
+    }
+
+    function setCapturedImagePreview(target, dataUrl) {
+      if (target === "rad") {
+        pendingRadImg = dataUrl;
+        const img = document.getElementById("rad-img-preview");
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+      } else if (target === "iddoc") {
+        pendingIdDocImg = dataUrl;
+        const img = document.getElementById("iddoc-img-preview");
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+      } else if (target === "inv") {
+        pendingInvImg = dataUrl;
+        const img = document.getElementById("inv-img-preview");
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+      }
+    }
+    function handleImageUpload(event, target) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const im = new Image();
+        im.onload = function() {
+          const maxW = 800;
+          const scale = im.width > maxW ? (maxW / im.width) : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(im.width * scale);
+          c.height = Math.round(im.height * scale);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          setCapturedImagePreview(target, c.toDataURL("image/jpeg", 0.75));
+        };
+        im.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    async function openCameraModal(target) {
+      cameraTarget = target;
+      document.getElementById("camera-capture-modal").style.display = "flex";
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        document.getElementById("camera-video").srcObject = cameraStream;
+      } catch (err) {
+        alert("Camera access unavailable; use the file/camera picker instead.");
+        closeCameraModal();
+      }
+    }
+    function snapCameraPhoto() {
+      const vid = document.getElementById("camera-video");
+      const snap = document.getElementById("camera-snap-canvas");
+      snap.getContext("2d").drawImage(vid, 0, 0, snap.width, snap.height);
+      const dataUrl = snap.toDataURL("image/jpeg", 0.78);
+      setCapturedImagePreview(cameraTarget, dataUrl);
+      if (cameraTarget === "inv") {
+        const qtyEl = document.getElementById("inv-qty");
+        if (qtyEl && document.getElementById("inv-item-name").value.trim()) {
+          qtyEl.value = String((parseInt(qtyEl.value, 10) || 0) + 1);
+        }
+      }
+      closeCameraModal();
+    }
+    function closeCameraModal() {
+      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+      document.getElementById("camera-capture-modal").style.display = "none";
+    }
+
+    function updateLiveCalendarUI() {
+      const clockEl = document.getElementById("live-calendar-clock");
+      if (clockEl) clockEl.textContent = "Live Clinic Clock: " + new Date().toLocaleString("en-IN");
+      const picker = document.getElementById("live-calendar-date");
+      const baseStr = (picker && picker.value) ? picker.value : new Date().toISOString().split("T")[0];
+      const base = new Date(baseStr + "T00:00:00");
+      const strip = document.getElementById("calendar-days-strip");
+      if (!strip) return;
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = "";
+      for (let i = -3; i <= 3; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().split("T")[0];
+        const cnt = allAppointments.filter(a => a.log_date === iso).length;
+        const isSel = iso === baseStr;
+        html += `<button type="button" onclick="selectCalendarDay('${iso}')" class="p-2 rounded-lg border cursor-pointer ${isSel ? 'bg-sapphire text-white border-sapphire' : 'bg-slate-50 hover:bg-slate-100'}"><div class="font-bold">${dayNames[d.getDay()]}</div><div>${iso.slice(5)}</div><div class="text-[10px] mt-0.5">${cnt} appt</div></button>`;
+      }
+      strip.innerHTML = html;
+    }
+    function selectCalendarDay(iso) {
+      document.getElementById("live-calendar-date").value = iso;
+      document.getElementById("appt-date").value = iso;
+      document.getElementById("appt-filter-date").value = iso;
+      updateLiveCalendarUI();
+      renderAppointmentsList();
+    }
+    function syncCalendarDate() {
+      const iso = document.getElementById("live-calendar-date").value;
+      if (!iso) return;
+      document.getElementById("appt-date").value = iso;
+      document.getElementById("appt-filter-date").value = iso;
+      updateLiveCalendarUI();
+      renderAppointmentsList();
+    }
+    function jumpToTodayCalendar() {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("live-calendar-date").value = today;
+      syncCalendarDate();
+    }
+
+    async function refreshBirthdayList() {
+      const el = document.getElementById("birthday-wishes-list");
+      if (!el) return;
+      if (db && allPatientFormsCache.length === 0) {
+        const { data } = await db.from("nabh_mrd_forms").select("*").eq("form_type", "REGISTRATION_CONSENT");
+        allPatientFormsCache = data || [];
+      }
+      const today = new Date();
+      const mmdd = `${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      const prof = getClinicProfile();
+
+      const rows = patients.map(p => {
+        const reg = allPatientFormsCache.find(f => f.patient_id === p.id && f.form_data && f.form_data.dob);
+        const dob = reg ? reg.form_data.dob : "";
+        const isTodayBday = dob && dob.slice(5) === mmdd;
+        return { p, dob, isTodayBday };
+      });
+
+      if (rows.length === 0) {
+        el.innerHTML = `<p class="text-slate-400">No patients registered yet.</p>`;
+        return;
+      }
+
+      el.innerHTML = rows.map(item => {
+        const { p, dob, isTodayBday } = item;
+        const ph = (p.phone || "").replace(/\D/g, "");
+        const wa = ph.length === 10 ? "91" + ph : ph;
+        const wish = `Happy Birthday ${(p.full_name || "").replace(/'/g, "")}! Warm birthday wishes from ${(prof.clinic || "our dental clinic").replace(/'/g, "")}.`;
+        return `<div class="p-2.5 rounded-lg border ${isTodayBday ? 'bg-amber-50 border-amber-300' : 'bg-slate-50'} flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <strong>${p.full_name}</strong> (${p.mrd_number}) &bull; DOB: <strong>${dob || 'Not recorded'}</strong>
+            ${isTodayBday ? `<span class="ml-2 px-2 py-0.5 rounded-full bg-gold text-slate-950 font-bold text-[10px]">Birthday Today</span>` : ""}
+          </div>
+          <div class="flex gap-1.5">
+            <a href="${wa ? `https://wa.me/${wa}` : `https://wa.me/`}?text=${encodeURIComponent(wish)}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold text-[11px]">WhatsApp Wish</a>
+            <a href="sms:${ph}?body=${encodeURIComponent(wish)}" class="px-2.5 py-1 rounded bg-sky-700 text-white font-bold text-[11px]">SMS Wish</a>
+          </div>
+        </div>`;
+      }).join("");
+    }
 
     async function bootCloudApp() {
       const today = new Date().toISOString().split("T")[0];
-      ["auto-date","bmw-date","sv-date","appt-date","appt-filter-date"].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
+      ["auto-date","bmw-date","sv-date","appt-date","appt-filter-date","live-calendar-date","ia-assessment-date"].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
       const mp = document.getElementById("report-month-picker"); if (mp) mp.value = today.slice(0, 7);
       setRegLang("en"); setEstimateLang("en"); setConsentLang("en"); setRxLang("en"); updateConsentText();
-      initAllSignaturePads(); initSpeechRecognition(); renderOdontogramGrid(); renderEstimateTable(); renderBillingTable();
+      initAllSignaturePads(); initSpeechRecognition(); attachPerFieldVoiceButtons(); attachPerFieldFileUploads();
+      renderOdontogramGrid(); renderDentalChartSummary(); renderEstimateTable(); renderBillingTable(); renderEduVideosList(); updateLiveCalendarUI();
+      setInterval(updateLiveCalendarUI, 30000);
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data: { session } } = await db.auth.getSession();
       if (session && session.user) await unlockClinicWorkspace(session.user);
@@ -832,10 +1585,14 @@
       document.getElementById("app-shell").style.display = "flex";
       document.getElementById("logged-user-label").textContent = "Signed in as: " + (user.email || "User");
       switchTopTab("dashboard");
-      await loadPatients(); await loadRegisterLogs(); await runMRDAudit(); await generateMonthlyReport();
+      await loadPatients(); await loadRegisterLogs(); await runMRDAudit(); await generateMonthlyReport(); await refreshBirthdayList();
     }
 
-    function openNewPatientModal() { document.getElementById("new-patient-modal").style.display = "flex"; }
+    function openNewPatientModal() {
+      const prof = getClinicProfile();
+      if (prof.doctor && prof.doctor !== "Treating Dentist") document.getElementById("np-treated-by").value = prof.doctor;
+      document.getElementById("new-patient-modal").style.display = "flex";
+    }
     function closeNewPatientModal() { document.getElementById("new-patient-modal").style.display = "none"; }
 
     async function loadPatients() {
@@ -871,20 +1628,26 @@
 
     async function createNewPatient() {
       const name = document.getElementById("np-name").value.trim();
+      const dob = document.getElementById("np-dob").value;
+      const payMode = document.getElementById("np-payment-mode").value;
+      const treatedBy = document.getElementById("np-treated-by").value.trim() || getClinicProfile().doctor;
       if (!name) { alert("Enter name."); return; }
       if (isCanvasBlank("reg-sig-canvas")) { alert("Please sign."); return; }
       const mrd = `MRD-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
-      const { data, error } = await db.from("patients").insert([{ mrd_number: mrd, full_name: name, age: parseInt(document.getElementById("np-age").value, 10) || null, gender: document.getElementById("np-gender").value, phone: document.getElementById("np-phone").value.trim(), allergies: document.getElementById("np-allergies").value.trim() || "None", asa_grade: document.getElementById("np-asa").value }]).select().single();
+      const { data, error } = await db.from("patients").insert([{ mrd_number: mrd, full_name: name, age: parseInt(document.getElementById("np-age").value, 10) || null, gender: document.getElementById("np-gender").value, phone: document.getElementById("np-phone").value.trim(), allergies: document.getElementById("np-allergies").value.trim() || "None" }]]).select().single();
       if (error) { alert("Save error: " + error.message); return; }
-      await db.from("nabh_mrd_forms").insert([{ patient_id: data.id, form_type: "REGISTRATION_CONSENT", form_title: "Registration (" + regLang + ")", form_data: { patient_signature_data: document.getElementById("reg-sig-canvas").toDataURL("image/png") }, dentist_name: getClinicProfile().doctor, dentist_reg_no: getClinicProfile().regno }]);
-      closeNewPatientModal(); document.getElementById("np-name").value = ""; clearCanvasById("reg-sig-canvas");
-      await loadPatients(); await selectPatient(data.id, true);
+      const regEntry = { patient_id: data.id, form_type: "REGISTRATION_CONSENT", form_title: "Registration (" + regLang + ")", form_data: { dob: dob || "-", payment_mode: payMode, treated_by: treatedBy, patient_signature_data: document.getElementById("reg-sig-canvas").toDataURL("image/png") }, dentist_name: treatedBy, dentist_reg_no: getClinicProfile().regno };
+      await db.from("nabh_mrd_forms").insert([regEntry]);
+      allPatientFormsCache.unshift(regEntry);
+      closeNewPatientModal(); document.getElementById("np-name").value = ""; document.getElementById("np-dob").value = ""; clearCanvasById("reg-sig-canvas");
+      await loadPatients(); await selectPatient(data.id, true); await refreshBirthdayList();
     }
 
     async function saveNABHForm(formType, formTitle, formData) {
       if (!activePatient) { alert("Select a patient first."); return false; }
       const prof = getClinicProfile();
-      const { error } = await db.from("nabh_mrd_forms").insert([{ patient_id: activePatient.id, form_type: formType, form_title: formTitle, form_data: formData, dentist_name: prof.doctor, dentist_reg_no: prof.regno, is_locked: true }]);
+      const dentist = formData.treated_by || formData.dentist_sign || prof.doctor;
+      const { error } = await db.from("nabh_mrd_forms").insert([{ patient_id: activePatient.id, form_type: formType, form_title: formTitle, form_data: formData, dentist_name: dentist, dentist_reg_no: prof.regno, is_locked: true }]);
       if (error) { alert("Error: " + error.message); return false; }
       await loadAllPatientNABHForms(); return true;
     }
@@ -893,20 +1656,31 @@
       if (!activePatient) return;
       const { data } = await db.from("nabh_mrd_forms").select("*").eq("patient_id", activePatient.id).order("created_at", { ascending: false });
       activePatientForms = data || [];
+
+      const regRec = activePatientForms.find(x => x.form_type === "REGISTRATION_CONSENT");
+      const regData = (regRec && regRec.form_data) ? regRec.form_data : {};
+      const dobBadge = document.getElementById("banner-dob");
+      if (regData.dob && regData.dob !== "-") { dobBadge.textContent = "DOB: " + regData.dob; dobBadge.classList.remove("hidden"); } else dobBadge.classList.add("hidden");
+      const trBadge = document.getElementById("banner-treated");
+      if (regData.treated_by) { trBadge.textContent = "Treated by: " + regData.treated_by; trBadge.classList.remove("hidden"); } else trBadge.classList.add("hidden");
+      const pmBadge = document.getElementById("banner-paymode");
+      if (regData.payment_mode) { pmBadge.textContent = "Pay Mode: " + regData.payment_mode; pmBadge.classList.remove("hidden"); } else pmBadge.classList.add("hidden");
+
       const renderList = (type, fn) => {
         const el = document.getElementById("list-" + type);
         if (!el) return;
         const arr = activePatientForms.filter(x => x.form_type === type);
         el.innerHTML = arr.length ? arr.map(x => `<div class="p-3 rounded-lg border bg-slate-50"><div class="font-bold text-sapphire">${new Date(x.created_at).toLocaleString("en-IN")}</div>${fn(x)}</div>`).join("") : (type === "REGISTRATION_CONSENT" ? "" : `<p class="text-slate-400">No entries yet.</p>`);
       };
-      renderList("REGISTRATION_CONSENT", f => f.form_data.patient_signature_data ? `<img src="${f.form_data.patient_signature_data}" class="h-10 border bg-white mt-1"/>` : "");
-      renderList("INITIAL_ASSESSMENT", f => `<p>BP: ${f.form_data.bp||'-'} | Pain: ${f.form_data.pain||'-'} | Dx: ${f.form_data.diagnosis||'-'} | Plan: ${f.form_data.care_plan||'-'}</p>`);
+      renderList("PATIENT_HISTORY_FILE", f => `<p><strong>File:</strong> ${f.form_data.file_name || 'History'} &bull; ${f.form_data.summary || ''}</p>` + (f.form_data.file_data ? `<a href="${f.form_data.file_data}" download="${f.form_data.file_name || 'history_file'}" class="inline-block mt-1 px-2.5 py-1 rounded bg-sapphire text-white text-[11px] font-bold">Download Attached File</a>` : ""));
+      renderList("REGISTRATION_CONSENT", f => `<p>DOB: ${f.form_data.dob||'-'} &bull; Mode: <strong>${f.form_data.payment_mode||'-'}</strong> &bull; Treated by: ${f.form_data.treated_by||f.dentist_name||'-'}</p>` + (f.form_data.patient_signature_data ? `<img src="${f.form_data.patient_signature_data}" class="h-10 border bg-white mt-1"/>` : ""));
+      renderList("INITIAL_ASSESSMENT", f => `<p><strong>Chief Complaint:</strong> ${f.form_data.chief_complaint||f.form_data.diagnosis||'-'} &bull; <strong>Pain:</strong> ${f.form_data.pain_level||f.form_data.pain||'-'}/10 (${(f.form_data.pain_types||[]).join(', ')||'-'}) &bull; <strong>Onset:</strong> ${f.form_data.onset||'-'} (${f.form_data.duration||'-'}) &bull; <strong>Triggers:</strong> ${(f.form_data.triggers||[]).join(', ')||'-'}</p><p class="mt-1"><strong>Habits:</strong> ${(f.form_data.habits||[]).join(', ')||'-'} &bull; <strong>BP:</strong> ${f.form_data.bp||'-'} | <strong>RBS:</strong> ${f.form_data.rbs||'-'}</p><p class="mt-1"><strong>Examination:</strong> ${f.form_data.exam_details||'-'} &bull; <strong>Systemic History:</strong> ${f.form_data.systemic_history||'-'}</p><p class="mt-1"><strong>Investigations:</strong> ${(f.form_data.investigations||[]).join(', ')||'-'} ${f.form_data.inv_others ? '(' + f.form_data.inv_others + ')' : ''} &bull; <strong>Treatment Plan:</strong> ${f.form_data.treatment_plan||f.form_data.care_plan||'-'}</p><p class="mt-1 text-teal font-semibold">Dentist Name &amp; Sign: ${f.form_data.dentist_sign||f.dentist_name||'-'} &bull; Date: ${f.form_data.assessment_date||'-'}</p>`);
       renderList("FINANCIAL_ESTIMATE", f => `<p>Net: &#8377;${Number(f.form_data.grand_total||0).toLocaleString("en-IN")} (${f.form_data.language_label||''})</p>`);
       renderList("SUBSEQUENT_VISIT", f => `<p><strong>${f.form_data.visit_no}</strong> (${f.form_data.visit_date}) &bull; Consent: ${f.form_data.consent_status}<br/>${f.form_data.treatment_provided}</p>`);
       renderList("SURGICAL_CHECKLIST", f => `<p>${f.form_data.procedure} &bull; ${f.form_data.la_agent} (${f.form_data.la_batch||''})</p>`);
       renderList("ENDO_RECORD", f => `<p>Tooth ${f.form_data.tooth} &bull; Irrigant: ${f.form_data.irrigant} &bull; Obturation: ${f.form_data.obturation}</p>`);
       renderList("PERIO_MILESTONE", f => `<p>Tooth/Sextant ${f.form_data.tooth} &bull; PPD: ${f.form_data.ppd||'-'} &bull; Mobility: ${f.form_data.mobility} &bull; Stage: ${f.form_data.stage}</p>`);
-      renderList("RADIOLOGY_LOG", f => `<p>${f.form_data.modality} — ${f.form_data.region} (${f.form_data.findings||''})</p>`);
+      renderList("RADIOLOGY_LOG", f => `<p>${f.form_data.modality} — ${f.form_data.region} (${f.form_data.findings||''})</p>` + (f.form_data.image_data ? `<img src="${f.form_data.image_data}" class="h-14 border bg-white mt-1 inline-block mr-2"/>` : "") + (f.form_data.id_doc_data ? `<img src="${f.form_data.id_doc_data}" class="h-14 border bg-white mt-1 inline-block"/>` : ""));
       renderList("DISCHARGE_REFERRAL", f => `<p>Dx: ${f.form_data.diagnosis||'-'} &bull; ${f.form_data.procedures||'-'} &bull; Follow-up: ${f.form_data.followup||'-'}</p>`);
       const bills = activePatientForms.filter(x => x.form_type === "BILLING_INVOICE");
       let bSum = 0, pSum = 0, dSum = 0;
@@ -914,31 +1688,152 @@
       document.getElementById("bill-kpi-billed").textContent = bSum.toLocaleString("en-IN");
       document.getElementById("bill-kpi-paid").textContent = pSum.toLocaleString("en-IN");
       document.getElementById("bill-kpi-due").textContent = dSum.toLocaleString("en-IN");
-      renderList("BILLING_INVOICE", f => `<p><strong>${f.form_data.invoice_no}</strong> &bull; Net &#8377;${Number(f.form_data.net_payable||0).toLocaleString("en-IN")} &bull; Paid &#8377;${Number(f.form_data.amount_paid||0).toLocaleString("en-IN")} &bull; Due &#8377;${Number(f.form_data.balance_due||0).toLocaleString("en-IN")}</p>`);
+      renderList("BILLING_INVOICE", f => `<p><strong>${f.form_data.invoice_no}</strong> &bull; Mode: <strong>${f.form_data.payment_mode||''}</strong> &bull; Net &#8377;${Number(f.form_data.net_payable||0).toLocaleString("en-IN")} &bull; Paid &#8377;${Number(f.form_data.amount_paid||0).toLocaleString("en-IN")} &bull; Due &#8377;${Number(f.form_data.balance_due||0).toLocaleString("en-IN")}</p>`);
     }
 
-    async function saveInitialAssessment() { const ok = await saveNABHForm("INITIAL_ASSESSMENT", "Initial Assessment", { bp: document.getElementById("ia-bp").value, pulse: document.getElementById("ia-pulse").value, spo2: document.getElementById("ia-spo2").value, rbs: document.getElementById("ia-rbs").value, pain: document.getElementById("ia-pain").value, diagnosis: document.getElementById("ia-diagnosis").value, care_plan: document.getElementById("ia-care-plan").value }); if (ok) alert("Saved!"); }
+    async function saveInitialAssessment() {
+      const chiefComplaint = document.getElementById("ia-chief-complaint").value.trim();
+      const painRadio = document.querySelector('input[name="ia-pain-radio"]:checked');
+      const painLevel = painRadio ? painRadio.value : "6";
+      const painTypes = Array.from(document.querySelectorAll(".ia-pain-type:checked")).map(cb => cb.value);
+      const onsetRadio = document.querySelector('input[name="ia-onset-radio"]:checked');
+      const onset = onsetRadio ? onsetRadio.value : "Gradual";
+      const duration = document.getElementById("ia-pain-duration").value.trim();
+      const triggers = Array.from(document.querySelectorAll(".ia-trigger-cb:checked")).map(cb => cb.value);
+      const habits = Array.from(document.querySelectorAll(".ia-habit-cb:checked")).map(cb => cb.value);
+      const examDetails = document.getElementById("ia-exam-details").value.trim();
+      const systemicHistory = document.getElementById("ia-systemic-history").value.trim();
+      const investigations = Array.from(document.querySelectorAll(".ia-inv-cb:checked")).map(cb => cb.value);
+      const invOthers = document.getElementById("ia-inv-others").value.trim();
+      const treatmentPlan = document.getElementById("ia-treatment-plan").value.trim();
+      const dentistSign = document.getElementById("ia-dentist-sign").value.trim() || document.getElementById("ia-treated-by").value.trim() || getClinicProfile().doctor;
+      const assessmentDate = document.getElementById("ia-assessment-date").value || new Date().toISOString().split("T")[0];
+      const hSum = document.getElementById("ia-history-summary").value.trim();
+
+      const ok = await saveNABHForm("INITIAL_ASSESSMENT", "Initial Assessment", {
+        treated_by: dentistSign,
+        chief_complaint: chiefComplaint,
+        pain_level: painLevel,
+        pain: painLevel + "/10",
+        pain_types: painTypes,
+        onset: onset,
+        duration: duration,
+        triggers: triggers,
+        habits: habits,
+        bp: document.getElementById("ia-bp").value,
+        rbs: document.getElementById("ia-rbs").value,
+        exam_details: examDetails,
+        systemic_history: systemicHistory,
+        investigations: investigations,
+        inv_others: invOthers,
+        treatment_plan: treatmentPlan,
+        care_plan: treatmentPlan,
+        diagnosis: chiefComplaint,
+        dentist_sign: dentistSign,
+        assessment_date: assessmentDate,
+        history_summary: hSum
+      });
+      if (pendingHistoryFile) {
+        await saveNABHForm("PATIENT_HISTORY_FILE", "Patient History File", { file_name: pendingHistoryFile.name, file_data: pendingHistoryFile.dataUrl, summary: hSum });
+        pendingHistoryFile = null;
+      }
+      if (ok) alert("Saved!");
+    }
     async function saveSubsequentVisit() { const tr = document.getElementById("sv-treatment").value.trim(); if (!tr) return; const ok = await saveNABHForm("SUBSEQUENT_VISIT", "Subsequent Visit", { visit_no: document.getElementById("sv-visit-no").value, visit_date: document.getElementById("sv-date").value, tooth: document.getElementById("sv-tooth").value, pain: document.getElementById("sv-pain").value, treatment_provided: tr, consent_status: document.getElementById("sv-consent-status").value, next_date: document.getElementById("sv-next-date").value }); if (ok) { document.getElementById("sv-treatment").value = ""; alert("Saved!"); } }
     async function saveSurgicalChecklist() { const ok = await saveNABHForm("SURGICAL_CHECKLIST", "Surgical Safety", { procedure: document.getElementById("la-proc").value, la_agent: document.getElementById("la-agent").value, la_batch: document.getElementById("la-batch").value }); if (ok) alert("Saved!"); }
     async function saveEndoRecord() { const t = document.getElementById("endo-tooth").value.trim(); if (!t) return; const ok = await saveNABHForm("ENDO_RECORD", "Endo Record", { tooth: t, irrigant: document.getElementById("endo-irrigant").value, obturation: document.getElementById("endo-obturation").value }); if (ok) alert("Saved!"); }
     async function savePeriodontalMilestone() { const t = document.getElementById("perio-tooth").value.trim(); if (!t) return; const ok = await saveNABHForm("PERIO_MILESTONE", "Perio / Milestone", { tooth: t, ppd: document.getElementById("perio-ppd").value, mobility: document.getElementById("perio-mobility").value, stage: document.getElementById("perio-stage").value }); if (ok) alert("Saved!"); }
-    async function saveRadiologyLog() { const r = document.getElementById("rad-region").value.trim(); if (!r) return; const ok = await saveNABHForm("RADIOLOGY_LOG", "Radiology Log", { modality: document.getElementById("rad-modality").value, region: r, findings: document.getElementById("rad-findings").value }); if (ok) { document.getElementById("rad-region").value = ""; alert("Saved!"); } }
+    async function saveRadiologyLog() {
+      const r = document.getElementById("rad-region").value.trim();
+      if (!r) return;
+      const ok = await saveNABHForm("RADIOLOGY_LOG", "Imaging & ID Log", { modality: document.getElementById("rad-modality").value, region: r, findings: document.getElementById("rad-findings").value, image_data: pendingRadImg || null, id_doc_data: pendingIdDocImg || null });
+      if (ok) {
+        document.getElementById("rad-region").value = "";
+        pendingRadImg = ""; pendingIdDocImg = "";
+        document.getElementById("rad-img-preview").classList.add("hidden");
+        document.getElementById("iddoc-img-preview").classList.add("hidden");
+        alert("Saved!");
+      }
+    }
     async function saveDischargeNote() { const ok = await saveNABHForm("DISCHARGE_REFERRAL", "Discharge Summary", { diagnosis: document.getElementById("dis-diag").value, procedures: document.getElementById("dis-proc").value, followup: document.getElementById("dis-followup").value }); if (ok) alert("Saved!"); }
+
+    function extractYouTubeId(url) {
+      const m = (url || "").match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+    function addEducationalVideo() {
+      const proc = document.getElementById("edu-proc-select").value;
+      const title = document.getElementById("edu-video-title").value.trim();
+      const url = document.getElementById("edu-video-url").value.trim();
+      if (!title || !url) return;
+      eduVideos.unshift({ procedure: proc, title, url });
+      document.getElementById("edu-video-title").value = "";
+      document.getElementById("edu-video-url").value = "";
+      renderEduVideosList();
+    }
+    function shareEduVideoWhatsApp(idx) {
+      const v = eduVideos[idx];
+      if (!v) return;
+      const ph = (activePatient && activePatient.phone ? activePatient.phone : "").replace(/\D/g, "");
+      const wa = ph.length === 10 ? "91" + ph : ph;
+      const msg = `${v.procedure} — ${v.title}: ${v.url}`;
+      window.open((wa ? `https://wa.me/${wa}` : `https://wa.me/`) + `?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function renderEduVideosList() {
+      const el = document.getElementById("edu-videos-list");
+      if (!el) return;
+      const filterProc = document.getElementById("edu-procedure-filter") ? document.getElementById("edu-procedure-filter").value : "All";
+      const list = eduVideos
+        .map((v, realIdx) => ({ v, realIdx }))
+        .filter(item => filterProc === "All" || item.v.procedure === filterProc);
+      el.innerHTML = list.map(item => {
+        const { v, realIdx } = item;
+        const vid = extractYouTubeId(v.url);
+        const thumb = vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : "icon-192.png";
+        return `<div class="p-3 rounded-xl border bg-slate-50 flex gap-3 items-center">
+          <a href="${v.url}" target="_blank" class="shrink-0">
+            <img src="${thumb}" alt="${v.title}" class="w-28 h-20 object-cover rounded-lg border bg-slate-900" />
+          </a>
+          <div class="flex-1 min-w-0">
+            <span class="inline-block text-[10px] font-bold bg-teal/15 text-teal px-2 py-0.5 rounded-full mb-1">${v.procedure}</span>
+            <a href="${v.url}" target="_blank" class="block font-bold text-sapphire hover:underline truncate">${v.title}</a>
+            <div class="text-[11px] text-slate-500 truncate mt-0.5">${v.url}</div>
+            <button type="button" onclick="shareEduVideoWhatsApp(${realIdx})" class="mt-2 px-2.5 py-1 rounded bg-emerald-600 text-white font-bold text-[11px] cursor-pointer">Send on WhatsApp</button>
+          </div>
+        </div>`;
+      }).join("") || `<p class="text-slate-400">No videos in this procedure folder.</p>`;
+    }
 
     async function saveSOAPRecord(lock) { if (!activePatient) return; const { error } = await db.from("mrd_records").insert([{ patient_id: activePatient.id, chief_complaint: document.getElementById("soap-complaint").value, clinical_findings: document.getElementById("soap-findings").value, diagnosis: document.getElementById("soap-diagnosis").value, treatment_plan: document.getElementById("soap-plan").value, prescription: document.getElementById("soap-rx").value, is_locked: lock }]); if (!error) { alert("Saved!"); await loadVisitHistory(); } }
     async function loadVisitHistory() { if (!activePatient) return; const { data } = await db.from("mrd_records").select("*").eq("patient_id", activePatient.id).order("created_at", { ascending: false }); document.getElementById("visit-history-list").innerHTML = (data && data.length) ? data.map(r => `<div class="p-3 rounded-lg border bg-slate-50"><div class="font-bold text-sapphire">${new Date(r.created_at).toLocaleString("en-IN")}</div><p>Dx: ${r.diagnosis||'-'} | Rx: ${r.prescription||'-'}</p></div>`).join("") : `<p class="text-slate-400">No SOAP records yet.</p>`; }
     function printPrescription() { if (!activePatient) return; const p = getClinicProfile(); const pa = document.getElementById("print-area"); pa.innerHTML = `<h1>${p.clinic}</h1><p>Patient: ${activePatient.full_name} (${activePatient.mrd_number})</p><p>Rx:<br/>${document.getElementById("soap-rx").value.replace(/\n/g, "<br/>")}</p>`; pa.classList.remove("hidden"); window.print(); pa.classList.add("hidden"); }
     function shareWhatsApp() { if (!activePatient) return; const ph = (activePatient.phone || "").replace(/\D/g, ""); const wa = ph.length === 10 ? "91" + ph : ph; window.open((wa ? `https://wa.me/${wa}` : `https://wa.me/`) + `?text=${encodeURIComponent("Rx for " + activePatient.full_name + ":\n" + document.getElementById("soap-rx").value)}`, "_blank"); }
 
-    function setToothBrush(c) { activeBrush = c; document.getElementById("active-brush-label").textContent = c; }
-    async function loadOdontogram() { toothMap = {}; if (!activePatient) return; const { data } = await db.from("odontogram").select("*").eq("patient_id", activePatient.id); if (data) data.forEach(r => toothMap[r.tooth_fdi] = r.condition_status); renderOdontogramGrid(); }
+    function setToothBrush(c) { activeBrush = c; document.getElementById("active-brush-label").textContent = c; renderDentalChartSummary(); }
+    async function loadOdontogram() { toothMap = {}; if (!activePatient) return; const { data } = await db.from("odontogram").select("*").eq("patient_id", activePatient.id); if (data) data.forEach(r => toothMap[r.tooth_fdi] = r.condition_status); renderOdontogramGrid(); renderDentalChartSummary(); }
     function renderOdontogramGrid() {
       const r = (list, id) => { const el = document.getElementById(id); if (el) el.innerHTML = list.map(fdi => { const s = toothMap[fdi] || "Healthy"; return `<button type="button" onclick="toggleTooth('${fdi}')" class="p-2 rounded border text-center cursor-pointer ${CONDITION_STYLES[s]||CONDITION_STYLES.Healthy}"><div class="text-xs font-bold">${fdi}</div><div class="text-[9px]">${s}</div></button>`; }).join(""); };
       r(UPPER_FDI, "upper-arch"); r(LOWER_FDI, "lower-arch");
+      r(UPPER_MILK_FDI, "upper-primary-arch"); r(LOWER_MILK_FDI, "lower-primary-arch");
     }
-    async function toggleTooth(fdi) { if (!activePatient) return; toothMap[fdi] = activeBrush; renderOdontogramGrid(); await db.from("odontogram").upsert({ patient_id: activePatient.id, tooth_fdi: fdi, condition_status: activeBrush, updated_at: new Date().toISOString() }, { onConflict: "patient_id,tooth_fdi" }); }
+    async function toggleTooth(fdi) {
+      if (!activePatient) { alert("Select a patient first."); return; }
+      toothMap[fdi] = activeBrush;
+      renderOdontogramGrid();
+      renderDentalChartSummary();
+      await db.from("odontogram").upsert({ patient_id: activePatient.id, tooth_fdi: fdi, condition_status: activeBrush, updated_at: new Date().toISOString() }, { onConflict: "patient_id,tooth_fdi" });
+    }
+    function renderDentalChartSummary() {
+      const el = document.getElementById("dental-chart-summary");
+      if (!el) return;
+      const cClass = document.getElementById("caries-class") ? document.getElementById("caries-class").value : "";
+      const cAct = document.getElementById("caries-activity") ? document.getElementById("caries-activity").value : "";
+      const note = document.getElementById("dental-chart-note") ? document.getElementById("dental-chart-note").value : "";
+      const marked = Object.entries(toothMap).filter(([, st]) => st && st !== "Healthy").map(([t, st]) => `${t} (${st})`);
+      el.innerHTML = `<strong>Classification of Caries:</strong> ${cClass} (${cAct}) &bull; <strong>Charted Teeth:</strong> ${marked.length ? marked.join(", ") : "None"} ${note ? "&bull; <strong>Note:</strong> " + note : ""}`;
+    }
 
-    async function saveDigitalConsent() { if (!activePatient) return; if (isCanvasBlank("sig-canvas")) { alert("Sign consent first."); return; } const w = document.getElementById("consent-witness").value.trim(); if (!w) { alert("Witness required."); return; } const { error } = await db.from("consents").insert([{ patient_id: activePatient.id, procedure_name: document.getElementById("consent-procedure").value, patient_signature_data: document.getElementById("sig-canvas").toDataURL("image/png"), tooth_cost: document.getElementById("consent-tooth-cost").value, language_explained: conLang, witness_name: w, doctor_name: document.getElementById("consent-doctor").value }]); if (!error) { clearCanvasById("sig-canvas"); alert("Consent saved!"); await loadSavedConsents(); } }
+    async function saveDigitalConsent() { if (!activePatient) return; if (isCanvasBlank("sig-canvas")) { alert("Sign consent first."); return; } const w = document.getElementById("consent-witness").value.trim(); if (!w) { alert("Witness required."); return; } const mediaIncluded = document.getElementById("consent-media-check") ? document.getElementById("consent-media-check").checked : true; const procLabel = document.getElementById("consent-procedure").value + (mediaIncluded ? " + Videography & Photography Consent" : ""); const { error } = await db.from("consents").insert([{ patient_id: activePatient.id, procedure_name: procLabel, patient_signature_data: document.getElementById("sig-canvas").toDataURL("image/png"), tooth_cost: document.getElementById("consent-tooth-cost").value, language_explained: conLang, witness_name: w, doctor_name: document.getElementById("consent-doctor").value }]); if (!error) { clearCanvasById("sig-canvas"); alert("Consent saved!"); await loadSavedConsents(); } }
     async function loadSavedConsents() { if (!activePatient) return; const { data } = await db.from("consents").select("*").eq("patient_id", activePatient.id).order("signed_at", { ascending: false }); activePatientConsents = data || []; document.getElementById("sv-existing-consents-summary").textContent = "Consents on file: " + (activePatientConsents.map(c => c.procedure_name).join(", ") || "None"); document.getElementById("saved-consents-list").innerHTML = activePatientConsents.map(c => `<div class="p-2.5 border rounded bg-slate-50 flex justify-between items-center"><div><strong>${c.procedure_name}</strong> (${c.language_explained||''}) &bull; Witness: ${c.witness_name||''}</div>${c.patient_signature_data?`<img src="${c.patient_signature_data}" class="h-10 border bg-white"/>`:''}</div>`).join(""); }
 
     let estimateItems = [{ proc: "Consultation & RVG", tooth: "36", qty: 1, fee: 500 }];
@@ -949,22 +1844,121 @@
     function printTreatmentEstimate() { if (!activePatient) return; const pa = document.getElementById("print-area"); pa.innerHTML = `<h1>Estimate — ${activePatient.full_name}</h1><p>Net: &#8377;${recalcEstimate().grand.toLocaleString("en-IN")}</p>`; pa.classList.remove("hidden"); window.print(); pa.classList.add("hidden"); }
     function shareEstimateWhatsApp() { if (!activePatient) return; window.open(`https://wa.me/?text=${encodeURIComponent("Estimate for " + activePatient.full_name + ": Rs." + recalcEstimate().grand.toLocaleString("en-IN"))}`, "_blank"); }
 
+    function buildGoogleCalendarUrl(title, dateIso, timeSlot) {
+      const cleanDate = (dateIso || "").replace(/-/g, "");
+      const startIso = `${cleanDate}T043000Z`;
+      const endIso = `${cleanDate}T050000Z`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title + " (" + timeSlot + ")")}&dates=${startIso}/${endIso}`;
+    }
+
     function populateApptPatientDropdown() { const s = document.getElementById("appt-patient-select"); if (s) s.innerHTML = `<option value="">-- Walk-In --</option>` + patients.map(p => `<option value="${p.id}">${p.mrd_number} - ${p.full_name}</option>`).join(""); }
     function onApptPatientSelect() { const p = patients.find(x => x.id === document.getElementById("appt-patient-select").value); if (p) { document.getElementById("appt-name").value = p.full_name; document.getElementById("appt-phone").value = p.phone || ""; } }
     function useActivePatientForAppt() { if (!activePatient) return; document.getElementById("appt-patient-select").value = activePatient.id; document.getElementById("appt-name").value = activePatient.full_name; document.getElementById("appt-phone").value = activePatient.phone || ""; switchTopTab("appointments"); }
-    async function saveAppointment() { const name = document.getElementById("appt-name").value.trim(); const dt = document.getElementById("appt-date").value; if (!name || !dt) return; const pid = document.getElementById("appt-patient-select").value || null; const lp = pid ? patients.find(x => x.id === pid) : null; await db.from("clinic_registers").insert([{ log_type: "APPOINTMENT", log_date: dt, details_json: { patient_id: pid, mrd_number: lp ? lp.mrd_number : "WALK-IN", patient_name: name, phone: document.getElementById("appt-phone").value, time_slot: document.getElementById("appt-time").value, chair: document.getElementById("appt-chair").value, purpose: "Dental Visit", status: "Scheduled" }, recorded_by: getClinicProfile().doctor }]); alert("Appointment booked!"); await loadRegisterLogs(); }
+
+    async function saveAppointment() {
+      const name = document.getElementById("appt-name").value.trim();
+      const dt = document.getElementById("appt-date").value;
+      if (!name || !dt) return;
+      const pid = document.getElementById("appt-patient-select").value || null;
+      const lp = pid ? patients.find(x => x.id === pid) : null;
+      const slot = document.getElementById("appt-time").value;
+      const chair = document.getElementById("appt-chair").value;
+      const phone = document.getElementById("appt-phone").value.trim();
+      const prevDay = new Date(new Date(dt + "T00:00:00").getTime() - 86400000).toISOString().split("T")[0];
+      const gcalUrl = buildGoogleCalendarUrl(`Dental Appt: ${name}`, dt, slot);
+
+      await db.from("clinic_registers").insert([{
+        log_type: "APPOINTMENT",
+        log_date: dt,
+        details_json: {
+          patient_id: pid,
+          mrd_number: lp ? lp.mrd_number : "WALK-IN",
+          patient_name: name,
+          phone,
+          time_slot: slot,
+          chair,
+          purpose: "Dental Visit",
+          status: "Scheduled",
+          gcal_url: gcalUrl,
+          prev_day_8am: `${prevDay} 08:00 AM`,
+          two_hrs_prior: `${dt} (2h prior to ${slot})`
+        },
+        recorded_by: getClinicProfile().doctor
+      }]);
+      alert("Appointment incorporated into Google Calendar & scheduled for WhatsApp/SMS (Previous day 8:00 AM & 2h prior)!");
+      await loadRegisterLogs(); updateLiveCalendarUI();
+    }
+
     async function updateAppointmentStatus(id, st) { const t = allAppointments.find(x => x.id === id); if (!t) return; await db.from("clinic_registers").update({ details_json: Object.assign({}, t.details_json, { status: st }) }).eq("id", id); await loadRegisterLogs(); }
     function showAllAppointments() { document.getElementById("appt-filter-date").value = ""; renderAppointmentsList(); }
-    function renderAppointmentsList() { const fd = document.getElementById("appt-filter-date").value; const list = fd ? allAppointments.filter(a => a.log_date === fd) : allAppointments; document.getElementById("appt-kpi-total").textContent = list.length; document.getElementById("appt-kpi-waiting").textContent = list.filter(a => a.details_json.status === "Waiting").length; document.getElementById("appt-kpi-inchair").textContent = list.filter(a => a.details_json.status === "In-Chair").length; document.getElementById("appt-kpi-done").textContent = list.filter(a => a.details_json.status === "Completed").length; document.getElementById("appointments-queue-list").innerHTML = list.map(a => `<div class="p-3 rounded-lg border bg-slate-50 flex flex-wrap justify-between items-center gap-2"><div><strong>${a.log_date} ${a.details_json.time_slot}</strong> — ${a.details_json.patient_name} (${a.details_json.chair}) &bull; <span class="font-bold text-teal">${a.details_json.status}</span></div><div class="flex gap-1">${a.details_json.patient_id?`<button type="button" onclick="selectPatient('${a.details_json.patient_id}',true)" class="px-2 py-1 bg-sapphire text-white rounded cursor-pointer">Chart</button>`:''}<button type="button" onclick="updateAppointmentStatus('${a.id}','Waiting')" class="px-2 py-1 bg-amber-100 rounded cursor-pointer">Waiting</button><button type="button" onclick="updateAppointmentStatus('${a.id}','In-Chair')" class="px-2 py-1 bg-teal text-white rounded cursor-pointer">In-Chair</button><button type="button" onclick="updateAppointmentStatus('${a.id}','Completed')" class="px-2 py-1 bg-emerald-600 text-white rounded cursor-pointer">Done</button></div></div>`).join("") || `<p class="text-slate-400">No appointments.</p>`; }
+    function sendApptWhatsAppWindow(regId, windowLabel) {
+      const a = allAppointments.find(x => x.id === regId);
+      if (!a) return;
+      const ph = (a.details_json.phone || "").replace(/\D/g, "");
+      const wa = ph.length === 10 ? "91" + ph : ph;
+      const msg = `[${windowLabel}] Reminder: ${a.details_json.patient_name} on ${a.log_date} at ${a.details_json.time_slot} (${a.details_json.chair})`;
+      window.open((wa ? `https://wa.me/${wa}` : `https://wa.me/`) + `?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function sendApptSMSWindow(regId, windowLabel) {
+      const a = allAppointments.find(x => x.id === regId);
+      if (!a) return;
+      const ph = (a.details_json.phone || "").replace(/\D/g, "");
+      const msg = `[${windowLabel}] Reminder: ${a.details_json.patient_name} on ${a.log_date} at ${a.details_json.time_slot}`;
+      window.open(`sms:${ph}?body=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function renderAppointmentsList() {
+      const fd = document.getElementById("appt-filter-date").value;
+      const list = fd ? allAppointments.filter(a => a.log_date === fd) : allAppointments;
+      document.getElementById("appt-kpi-total").textContent = list.length;
+      document.getElementById("appt-kpi-waiting").textContent = list.filter(a => a.details_json.status === "Waiting").length;
+      document.getElementById("appt-kpi-inchair").textContent = list.filter(a => a.details_json.status === "In-Chair").length;
+      document.getElementById("appt-kpi-done").textContent = list.filter(a => a.details_json.status === "Completed").length;
+      document.getElementById("appointments-queue-list").innerHTML = list.map(a => {
+        const gcal = a.details_json.gcal_url || buildGoogleCalendarUrl(a.details_json.patient_name, a.log_date, a.details_json.time_slot);
+        return `<div class="p-3 rounded-lg border bg-slate-50 space-y-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div><strong>${a.log_date} ${a.details_json.time_slot}</strong> — ${a.details_json.patient_name} (${a.details_json.chair}) &bull; <span class="font-bold text-teal">${a.details_json.status}</span></div>
+            <div class="flex flex-wrap gap-1">
+              <a href="${gcal}" target="_blank" class="px-2 py-1 rounded bg-sapphire text-white font-semibold">Google Calendar</a>
+              ${a.details_json.patient_id?`<button type="button" onclick="selectPatient('${a.details_json.patient_id}',true)" class="px-2 py-1 bg-slate-700 text-white rounded cursor-pointer">Chart</button>`:''}
+              <button type="button" onclick="updateAppointmentStatus('${a.id}','Waiting')" class="px-2 py-1 bg-amber-100 rounded cursor-pointer">Waiting</button>
+              <button type="button" onclick="updateAppointmentStatus('${a.id}','In-Chair')" class="px-2 py-1 bg-teal text-white rounded cursor-pointer">In-Chair</button>
+              <button type="button" onclick="updateAppointmentStatus('${a.id}','Completed')" class="px-2 py-1 bg-emerald-600 text-white rounded cursor-pointer">Done</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" onclick="sendApptWhatsAppWindow('${a.id}','Prev Day 8 AM')" class="px-2 py-1 rounded bg-emerald-100 text-emerald-900 font-semibold cursor-pointer">WA: Prev Day 8 AM</button>
+            <button type="button" onclick="sendApptWhatsAppWindow('${a.id}','2h Prior')" class="px-2 py-1 rounded bg-emerald-100 text-emerald-900 font-semibold cursor-pointer">WA: 2h Prior</button>
+            <button type="button" onclick="sendApptSMSWindow('${a.id}','Prev Day 8 AM')" class="px-2 py-1 rounded bg-sky-100 text-sky-900 font-semibold cursor-pointer">SMS: Prev Day 8 AM</button>
+            <button type="button" onclick="sendApptSMSWindow('${a.id}','2h Prior')" class="px-2 py-1 rounded bg-sky-100 text-sky-900 font-semibold cursor-pointer">SMS: 2h Prior</button>
+          </div>
+        </div>`;
+      }).join("") || `<p class="text-slate-400">No appointments.</p>`;
+    }
+
+    function toggleCGHSSubtype() {
+      const mode = document.getElementById("bill-mode").value;
+      const sub = document.getElementById("bill-cghs-type");
+      if (sub) sub.classList.toggle("hidden", mode !== "CGHS");
+    }
+    function getSelectedPaymentModeLabel() {
+      const mode = document.getElementById("bill-mode").value;
+      if (mode === "CGHS") {
+        const cType = document.getElementById("bill-cghs-type").value;
+        return cType || "CGHS";
+      }
+      return mode;
+    }
 
     let billingItems = [{ proc: "Consultation", tooth: "-", qty: 1, fee: 500 }];
     function renderBillingTable() { const tb = document.getElementById("bill-table-body"); if (!tb) return; tb.innerHTML = billingItems.map((it, i) => `<tr><td class="p-2">${i+1}</td><td class="p-2">${it.proc}</td><td class="p-2">${it.tooth}</td><td class="p-2">${it.qty}</td><td class="p-2">&#8377;${it.fee}</td><td class="p-2 text-right font-bold">&#8377;${(it.qty*it.fee).toLocaleString("en-IN")}</td><td class="p-2"><button type="button" onclick="billingItems.splice(${i},1);renderBillingTable();" class="text-red-600 cursor-pointer">X</button></td></tr>`).join(""); recalcBilling(); }
     function addBillingItemFromPreset() { const [proc, fee] = document.getElementById("bill-preset").value.split("|"); billingItems.push({ proc, tooth: document.getElementById("bill-preset-tooth").value || "-", qty: 1, fee: Number(fee) || 0 }); renderBillingTable(); }
     function importEstimateToBilling() { billingItems = estimateItems.map(x => Object.assign({}, x)); renderBillingTable(); }
     function recalcBilling() { const sub = billingItems.reduce((a, b) => a + (b.qty * b.fee), 0); const disc = Number(document.getElementById("bill-discount").value) || 0; const gst = Number(document.getElementById("bill-gst").value) || 0; const net = Math.round((Math.max(0, sub - disc)) * (1 + gst / 100)); const paid = Number(document.getElementById("bill-paid").value) || 0; const due = Math.max(0, net - paid); document.getElementById("bill-net").textContent = net.toLocaleString("en-IN"); document.getElementById("bill-due").textContent = due.toLocaleString("en-IN"); return { sub, disc, gst, net, paid, due }; }
-    async function saveBillingInvoice() { if (!activePatient) return; const c = recalcBilling(); const inv = "INV-" + Math.floor(1000 + Math.random() * 9000); const ok = await saveNABHForm("BILLING_INVOICE", inv, { invoice_no: inv, items: billingItems, subtotal: c.sub, discount: c.disc, gst_pct: c.gst, net_payable: c.net, amount_paid: c.paid, balance_due: c.due, payment_mode: document.getElementById("bill-mode").value }); if (ok) alert("Invoice " + inv + " saved!"); }
-    function printLatestOrCurrentInvoice() { if (!activePatient) return; const pa = document.getElementById("print-area"); pa.innerHTML = `<h1>Receipt — ${activePatient.full_name}</h1><p>Net: &#8377;${recalcBilling().net.toLocaleString("en-IN")} | Paid: &#8377;${recalcBilling().paid.toLocaleString("en-IN")}</p>`; pa.classList.remove("hidden"); window.print(); pa.classList.add("hidden"); }
-    function shareInvoiceWhatsApp() { if (!activePatient) return; window.open(`https://wa.me/?text=${encodeURIComponent("Receipt for " + activePatient.full_name + ": Paid Rs." + recalcBilling().paid.toLocaleString("en-IN"))}`, "_blank"); }
+    async function saveBillingInvoice() { if (!activePatient) return; const c = recalcBilling(); const inv = "INV-" + Math.floor(1000 + Math.random() * 9000); const modeLabel = getSelectedPaymentModeLabel(); const ok = await saveNABHForm("BILLING_INVOICE", inv, { invoice_no: inv, items: billingItems, subtotal: c.sub, discount: c.disc, gst_pct: c.gst, net_payable: c.net, amount_paid: c.paid, balance_due: c.due, payment_mode: modeLabel }); if (ok) alert("Invoice " + inv + " (" + modeLabel + ") saved!"); }
+    function printLatestOrCurrentInvoice() { if (!activePatient) return; const pa = document.getElementById("print-area"); pa.innerHTML = `<h1>Receipt — ${activePatient.full_name}</h1><p>Payment Mode: ${getSelectedPaymentModeLabel()} | Net: &#8377;${recalcBilling().net.toLocaleString("en-IN")} | Paid: &#8377;${recalcBilling().paid.toLocaleString("en-IN")}</p>`; pa.classList.remove("hidden"); window.print(); pa.classList.add("hidden"); }
+    function shareInvoiceWhatsApp() { if (!activePatient) return; const ph = (activePatient.phone || "").replace(/\D/g, ""); const wa = ph.length === 10 ? "91" + ph : ph; const msg = "Receipt for " + activePatient.full_name + " (" + getSelectedPaymentModeLabel() + "): Paid Rs." + recalcBilling().paid.toLocaleString("en-IN"); window.open((wa ? `https://wa.me/${wa}` : `https://wa.me/`) + `?text=${encodeURIComponent(msg)}`, "_blank"); }
+    function shareInvoiceSMS() { if (!activePatient) return; const ph = (activePatient.phone || "").replace(/\D/g, ""); const msg = "Receipt for " + activePatient.full_name + " (" + getSelectedPaymentModeLabel() + "): Paid Rs." + recalcBilling().paid.toLocaleString("en-IN"); window.open(`sms:${ph}?body=${encodeURIComponent(msg)}`, "_blank"); }
 
     async function generateMonthlyReport() {
       if (!db) return;
@@ -987,8 +1981,50 @@
 
     async function saveLabOrder() { const pn = document.getElementById("lab-patient-name").value.trim(); const ln = document.getElementById("lab-name").value.trim(); if (!pn || !ln) return; await db.from("clinic_registers").insert([{ log_type: "LAB_ORDER", log_date: new Date().toISOString().split("T")[0], details_json: { patient_name: pn, lab_name: ln, shade_tooth: document.getElementById("lab-shade").value, status: "Sent" }, recorded_by: getClinicProfile().doctor }]); document.getElementById("lab-name").value = ""; await loadRegisterLogs(); }
     function renderLabOrdersList() { const el = document.getElementById("lab-orders-list"); if (el) el.innerHTML = allLabOrders.map(o => `<div class="p-2.5 border rounded bg-slate-50"><strong>${o.details_json.patient_name}</strong> &rarr; ${o.details_json.lab_name} (${o.details_json.shade_tooth||''})</div>`).join("") || `<p class="text-slate-400">No lab orders.</p>`; }
-    async function saveInventoryItem() { const n = document.getElementById("inv-item-name").value.trim(); if (!n) return; await db.from("clinic_registers").insert([{ log_type: "INVENTORY_STOCK", log_date: new Date().toISOString().split("T")[0], details_json: { item_name: n, qty: Number(document.getElementById("inv-qty").value) || 0, min_qty: Number(document.getElementById("inv-min-qty").value) || 5, expiry: document.getElementById("inv-expiry").value || "N/A" }, recorded_by: getClinicProfile().doctor }]); document.getElementById("inv-item-name").value = ""; await loadRegisterLogs(); }
-    function renderInventoryList() { const el = document.getElementById("inventory-list"); if (el) el.innerHTML = allInventoryItems.map(x => `<div class="p-2.5 border rounded bg-slate-50"><strong>${x.details_json.item_name}</strong> — Qty: ${x.details_json.qty} &bull; Exp: ${x.details_json.expiry}</div>`).join("") || `<p class="text-slate-400">No stock items.</p>`; }
+
+    // Auto-increment quantity when Name of item, Batch No., and Expiry Date match an existing stock item
+    async function saveInventoryItem() {
+      const n = document.getElementById("inv-item-name").value.trim();
+      const b = (document.getElementById("inv-batch-no").value.trim() || "BATCH-01").toUpperCase();
+      const exp = document.getElementById("inv-expiry").value || "N/A";
+      const addQty = Math.max(1, Number(document.getElementById("inv-qty").value) || 1);
+      const minQty = Number(document.getElementById("inv-min-qty").value) || 5;
+      if (!n) { alert("Enter Name of item."); return; }
+
+      const match = allInventoryItems.find(x =>
+        (x.details_json.item_name || "").trim().toLowerCase() === n.toLowerCase() &&
+        (x.details_json.batch_no || "").trim().toUpperCase() === b &&
+        (x.details_json.expiry || "N/A") === exp
+      );
+
+      if (match) {
+        const nextQty = (Number(match.details_json.qty) || 0) + addQty;
+        const updatedJson = Object.assign({}, match.details_json, { qty: nextQty, photo_data: pendingInvImg || match.details_json.photo_data || null });
+        await db.from("clinic_registers").update({ details_json: updatedJson }).eq("id", match.id);
+        alert(`Matching item & batch/expiry found! Quantity increased to ${nextQty}.`);
+      } else {
+        await db.from("clinic_registers").insert([{
+          log_type: "INVENTORY_STOCK",
+          log_date: new Date().toISOString().split("T")[0],
+          details_json: { item_name: n, batch_no: b, qty: addQty, min_qty: minQty, expiry: exp, photo_data: pendingInvImg || null },
+          recorded_by: getClinicProfile().doctor
+        }]);
+        alert("Stock item saved!");
+      }
+
+      document.getElementById("inv-item-name").value = "";
+      document.getElementById("inv-batch-no").value = "";
+      document.getElementById("inv-qty").value = "1";
+      pendingInvImg = "";
+      pendingInvFilesQueue = [];
+      document.getElementById("inv-img-preview").classList.add("hidden");
+      await loadRegisterLogs();
+    }
+
+    function renderInventoryList() {
+      const el = document.getElementById("inventory-list");
+      if (el) el.innerHTML = allInventoryItems.map(x => `<div class="p-2.5 border rounded bg-slate-50 flex items-center justify-between gap-3"><div><strong>${x.details_json.item_name}</strong> &bull; Batch: <strong>${x.details_json.batch_no||'-'}</strong> &bull; Qty: <strong>${x.details_json.qty}</strong> &bull; Exp: ${x.details_json.expiry}</div>${x.details_json.photo_data ? `<img src="${x.details_json.photo_data}" class="h-12 rounded border bg-white"/>` : ""}</div>`).join("") || `<p class="text-slate-400">No stock items.</p>`;
+    }
     async function saveAutoclaveLog() { await db.from("clinic_registers").insert([{ log_type: "AUTOCLAVE", log_date: document.getElementById("auto-date").value, details_json: { load: document.getElementById("auto-load").value || "Instruments", status: "PASS" }, recorded_by: "Staff" }]); await loadRegisterLogs(); }
     async function saveBMWLog() { await db.from("clinic_registers").insert([{ log_type: "BMW", log_date: document.getElementById("bmw-date").value, details_json: { yellow: document.getElementById("bmw-yellow").value, red: document.getElementById("bmw-red").value }, recorded_by: "Staff" }]); await loadRegisterLogs(); }
     async function saveIncidentLog() { await db.from("clinic_registers").insert([{ log_type: "INCIDENT_NSI", log_date: new Date().toISOString().split("T")[0], details_json: { type: document.getElementById("inc-type").value, person: document.getElementById("inc-person").value, capa: document.getElementById("inc-capa").value }, recorded_by: "Staff" }]); await loadRegisterLogs(); }
@@ -999,19 +2035,20 @@
       allAppointments = rows.filter(r => r.log_type === "APPOINTMENT");
       allLabOrders = rows.filter(r => r.log_type === "LAB_ORDER");
       allInventoryItems = rows.filter(r => r.log_type === "INVENTORY_STOCK");
-      renderAppointmentsList(); renderLabOrdersList(); renderInventoryList();
+      updateLiveCalendarUI(); renderAppointmentsList(); renderLabOrdersList(); renderInventoryList();
       const el = document.getElementById("register-logs-list");
       if (el) el.innerHTML = rows.filter(r => ["AUTOCLAVE", "BMW", "INCIDENT_NSI"].includes(r.log_type)).slice(0, 10).map(r => `<div class="p-2.5 border rounded bg-slate-50"><strong>${r.log_type}</strong> (${r.log_date}) — ${JSON.stringify(r.details_json)}</div>`).join("") || `<p class="text-slate-400">No HIC logs.</p>`;
     }
 
     function exportPatientsCSV() { const a = document.createElement("a"); a.href = encodeURI("data:text/csv;charset=utf-8,MRD,Name,Age,Gender,Phone,Allergies\n" + patients.map(p => `${p.mrd_number},"${p.full_name}",${p.age||''},${p.gender||''},${p.phone||''},"${p.allergies||''}"`).join("\n")); a.download = "Patients.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
-    async function exportBillingLedgerCSV() { const { data } = await db.from("nabh_mrd_forms").select("*").eq("form_type", "BILLING_INVOICE"); const a = document.createElement("a"); a.href = encodeURI("data:text/csv;charset=utf-8,Invoice,Net,Paid,Due\n" + (data||[]).map(b => `${b.form_data.invoice_no||''},${b.form_data.net_payable||0},${b.form_data.amount_paid||0},${b.form_data.balance_due||0}`).join("\n")); a.download = "Billing.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+    async function exportBillingLedgerCSV() { const { data } = await db.from("nabh_mrd_forms").select("*").eq("form_type", "BILLING_INVOICE"); const a = document.createElement("a"); a.href = encodeURI("data:text/csv;charset=utf-8,Invoice,Mode,Net,Paid,Due\n" + (data||[]).map(b => `${b.form_data.invoice_no||''},"${b.form_data.payment_mode||''}",${b.form_data.net_payable||0},${b.form_data.amount_paid||0},${b.form_data.balance_due||0}`).join("\n")); a.download = "Billing.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
     async function printFullMRDDossier() { if (!activePatient) return; const pa = document.getElementById("print-area"); pa.innerHTML = `<h1>MRD File — ${activePatient.full_name} (${activePatient.mrd_number})</h1><p>Records: ${activePatientForms.length}</p>`; pa.classList.remove("hidden"); window.print(); pa.classList.add("hidden"); }
 
     async function runMRDAudit() {
       if (!db) return;
       const [pR, mR, cR, fR] = await Promise.all([db.from("patients").select("*"), db.from("mrd_records").select("*"), db.from("consents").select("*"), db.from("nabh_mrd_forms").select("*")]);
       const p = pR.data || [], m = (mR.data || []).filter(x => x.is_locked), c = cR.data || [], f = fR.data || [];
+      allPatientFormsCache = f;
       const a = f.filter(x => x.form_type === "INITIAL_ASSESSMENT"), e = f.filter(x => x.form_type === "FINANCIAL_ESTIMATE");
       document.getElementById("kpi-patients").textContent = p.length; document.getElementById("kpi-assessments").textContent = a.length; document.getElementById("kpi-estimates").textContent = e.length; document.getElementById("kpi-consents").textContent = c.length;
       const total = p.length * 4; let pass = 0; const findings = [];
